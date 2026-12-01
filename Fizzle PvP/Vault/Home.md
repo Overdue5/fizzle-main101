@@ -1,0 +1,37 @@
+# Fizzle PvP
+
+RunUO 3.0 (.NET 8) shard, **T2A era** (`Expansion.None`, Felucca only), built to play like a **[[Sphere Style|Sphere]]** PvP shard.
+
+## Start here
+- [[Sphere Style]]: what the shard should feel like, and which settings make it so
+- [[How RunUO Works]]: the engine in one page
+- [[Running the Server]] · [[Staff Commands]] · [[To-Do]] · [[About This Vault]]
+- Changelog: `Changelog` folder (newest [[2026-11-30]])
+
+## Guides (how things work)
+| | |
+|---|---|
+| [[Gumps]] | Windows, buttons, text entry, pages, full example |
+| [[Commands]] | Making `[commands`, `[props`, `[CommandProperty]` |
+| [[Items]] | Making items, double-click, stacking |
+| [[Mobiles]] | Players, monsters, AI types |
+| [[Timers]] | Delays, repeating timers, cooldowns |
+| [[Targets]] | Targeting cursors |
+| [[EventSink]] | Login, save, death hooks |
+| [[Serialization & Saves]] | Save versions without breaking the world |
+| [[Packets & Networking]] | Why the client does odd things |
+| [[Hues, Sounds & Animations]] | Reference tables |
+| [[Access Levels]] | Who can do what |
+
+## Systems (what's on this shard)
+**Combat tuning:** [[Combat Config]] · [[INX Weapon Table]] · [[Spell Config]] · [[Bandage Config]] · [[Regen System]] · [[Spell Range]] · [[Delayed Poison]] · [[Paralysis]] · [[Field Spells]] · [[Fame & Karma]]
+**PvP feel:** [[Target Assist]] · [[FastTurn]] · [[LOS System]] · [[Stamina & Movement]] · [[Potions]]
+**World:** [[Metals & Ores]] · [[Stones]] · [[Veteran System]] · [[Shrink System]] · [[Old-Style Menus]] · [[Display Tweaks]] · [[Admin Tools]] · [[House Front Yard]] · [[House Access]] · [[Loot Levels]] · [[Skill Emotes]] · [[Pet Emotes]] · [[Region Controller]] · [[Online List]] · [[Town Guards]] · [[Ethereal Mounts]] · [[NewGate]]
+**Monsters & rewards:** [[Wind Souls]] · [[Lord Shield]]
+Index of every custom folder: [[Custom Systems]]
+
+## Paths
+- Server: `C:\Users\gavin\Desktop\Fizzle PvP`
+- UO client data: `C:\Users\gavin\Desktop\7.0.20.0`
+- Custom scripts: `Fizzle PvP\Scripts\Custom\`
+- Live combat config: `Distribution\Release\Data\CombatConfig.xml`, `SpellConfig.xml`

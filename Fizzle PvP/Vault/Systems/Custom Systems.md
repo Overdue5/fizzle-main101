@@ -1,0 +1,52 @@
+# Custom Systems
+
+#system #index
+
+Everything under `Scripts/Custom/`, plus the custom config files in `Scripts/Misc/`.
+
+| Folder / file | What it does | Note |
+|---|---|---|
+| AdminCommands | AddFence, AddSign, ArmorShow, MultiTele, TestDummy | [[Admin Tools]] |
+| CombatRange | Spell range 17 | [[Spell Range]] |
+| FameKarma | Karma name colours, random creature karma, PvP fame/karma | [[Fame & Karma]] |
+| FastTurn | Smooth turning | [[FastTurn]] |
+| FieldRules | Field durations, caster immunity, top field wins | [[Field Spells]] |
+| HueBrowser | `[rarehues` | [[Admin Tools#Rare Hues browser]] |
+| LOSSystem | Line-of-sight blockers | [[LOS System]] |
+| Metals | Metal table: skill and AR for all 23 ores | [[Metals & Ores]] |
+| BloodyBandage | Bloody bandage left after a successful bandage | [[Bandage Config#Bloody bandages]] |
+| Menus | Old-style craft / polymorph / summon / release menus | [[Old-Style Menus]] |
+| Monsters/WindMonsters | Ten trade-themed wind soul monsters and their decaying drops | [[Wind Souls]] |
+| Mounts | Earth & Frost steeds | [[Admin Tools#Earth & Frost Steeds]] |
+| Mounts/Ethereal | The six ethereal mounts (Horse, Llama, Ostard, Zostrich, Polarbear, Beetle) | [[Ethereal Mounts]] |
+| OnlineList | `[on` / `[online` player list (online A–Z, then offline in grey) and player-to-player messages | [[Online List]] |
+| Potions | Mana potions, Essence Dust | [[Potions]] |
+| Rewards/LordSheild | Chaos / Order shield at 10,000 fame, grows by absorbing souls | [[Lord Shield]] |
+| RegenGump | `[regen` | [[Regen System]] |
+| SaveBanner | World save banner | [[Display Tweaks#Save Banner]] |
+| ShrinkSystem | Pet statues | [[Shrink System]] |
+| Stones | Bank, resurrection, travel | [[Stones]] |
+| NewGate | Animated gate (0x4BCB–0x4BD8) | [[NewGate]] |
+| TargetAssist | No-delay macros | [[Target Assist]] |
+| VeteranSystem | Playtime ranks, veteran coins | [[Veteran System]] |
+| XmlSpawner2 | Spawner engine (docs in its `Docs` folder) | |
+| CreatureNames.cs, ItemName.cs, Plural.cs, VendorGreetings.cs | Display | [[Display Tweaks]] |
+| DelayedPoison.cs | Retired slow poison | [[Delayed Poison]] |
+| FullSpellbook.cs, PvPStone.cs, WorldSpawnOrb.cs | Staff / test items | [[Admin Tools]] |
+| `Misc/CombatConfig.cs`, `CombatPresets.cs`, `Gumps/CombatConfigGump.cs` | `[combat` | [[Combat Config]] |
+| `Misc/SpellConfig.cs` | Casting rules | [[Spell Config]] |
+| `Misc/BandageConfig.cs` | Bandages | [[Bandage Config]] |
+| `Misc/LootPack.cs` | Rarer magic weapon / armor levels | [[Loot Levels]] |
+| RegionInABox | Custom Regions in a Box (Region Controller stone), from Imagine Nation | [[Region Controller]] |
+| PetEmotes | Hungry / grunt / poop emotes for tamed animals and mounts, horse dung | [[Pet Emotes]] |
+| `Misc/SkillEmotes.cs` | Red overhead emotes for crafting, taming, poisoning | [[Skill Emotes]] |
+| `Misc/InxWeaponTable.cs` | Imagine Nation weapon stats for the INX 2 preset | [[INX Weapon Table]] |
+| `Multis/BaseHouse.cs`, `Regions/HouseRegion.cs` | Lock down / secure on the tile row in front of houses | [[House Front Yard]] |
+| `Regions/GuardedRegion.cs` | Guards can be called on monsters in town | [[Town Guards]] |
+| Guards | Guards swing before their insta-kill | [[Town Guards]] |
+| `Regions/HouseRegion.cs`, `Doors/HouseDoors.cs`, `Doors/BaseDoor.cs` | Monsters enter houses; manual door close always works | [[House Access]] |
+| `Misc/Titles.cs`, `Misc/Notoriety.cs`, `Corpses/Corpse.cs` | Noble ranks, Sphere name colours, corpse label colours | [[Display Tweaks]] |
+| `Spells/Base/Spell.cs`, `MagerySpell.cs` | Target-first casting, walk while casting | [[Sphere Style]] |
+| `Mobiles/PlayerMobile.cs`, `Spells/First/MagicArrow.cs`, `BaseExplosionPotion.cs` | Cast while paralyzed; only other players' damage or an arrowed explosion potion frees you | [[Paralysis]] |
+
+Making a new one? Copy the **System** template, and see [[How RunUO Works]].

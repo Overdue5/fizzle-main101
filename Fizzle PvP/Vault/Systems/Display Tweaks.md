@@ -1,0 +1,77 @@
+# Display Tweaks
+
+#system #ui
+
+Small changes to how things look and read.
+
+## Notoriety colours
+`Misc/Notoriety.cs`. Name colours use the Sphere palette.
+| Notoriety | Hue | Stock |
+|---|---|---|
+| Innocent (blue) | 0x63 | 0x59 |
+| Ally (green) | 0x44 | 0x3F |
+| Enemy (orange) | 0x2B | 0x90 |
+| Murderer (red) | 0x26 | 0x22 |
+| Criminal / attackable (grey) | 0x3B2 | same |
+| Invulnerable (yellow) | 0x35 | same |
+
+**Evil NPCs are red:** wild (not tamed, not summoned) creatures and NPCs are coloured by karma: red at −800 or below, grey at 100 or below (ImagineNation rules, tunable; with the switch off, any negative karma is red). See [[Fame & Karma]]. Code: `MobileNotoriety` in `Misc/Notoriety.cs`.
+
+**No yellow NPC names:** town criers, healers and invulnerable NPCs (quest givers) no longer get `NameHue = 0x35`; they show blue like every other NPC. Quest NPCs are still unkillable. Old saves are cleared on load (`BaseCreature`, `TownCrier`, `Healer` deserialize). Files: `Mobiles/BaseCreature.cs`, `Mobiles/Townfolk/TownCrier.cs`, `Mobiles/Healers/Healer.cs`, `Mobiles/Healers/PricedHealer.cs`.
+
+## Corpse labels
+`Items/Misc/Corpses/Corpse.cs`. A creature's corpse is labelled in the colour its name had in life: red for murderous monsters (`AlwaysMurderer`, animated dead, summoned monsters), blue for innocents (`InitialInnocent`, e.g. wisps and healers), grey for everything else. Player corpses keep the notoriety colour. Only the label changes; looting still uses `CorpseNotoriety`.
+
+## Hidden self-click
+`Misc/CurrentExpansion.cs` sets `Mobile.DisableHiddenSelfClick = false`, so clicking yourself while hidden shows your full name along with the veteran tag. Stock RunUO hid the name, which left only the vet tag showing.
+
+## NPC speech font
+`Mobile.SayTo( Mobile, int )` (Server) now resolves the cliloc number and sends it as ASCII through `PrivateOverheadMessage`, the same font as every other label. Stock sent it as a localized message the client draws in its own unicode font, e.g. a player vendor's "Ah! it feels good to be working again." Player vendors speak in grey (`SpeechHue = 0x3B2`). If a cliloc can't be found it falls back to the old packet.
+
+## Party messages
+Party system messages ("Name : joined the party.", "Name has rejoined the party.", invites, party-wide notices) are sent through `Mobile.SendLocalizedMessage`, so they show as plain grey `System` text in the shard font like every other message. They used to go out as raw cliloc packets, which the client drew in its own font and colour. Code: `Party.SendSystemToAll` in `Scripts/Engines/Party/Party.cs`. Party *chat* (what players type) is unchanged.
+
+## Noble ranks
+`Misc/Titles.cs`, `PlayerMobile.GetFamePrefix`. Players get a rank before their name by fame (single click and mouse-over), and the paperdoll title reads e.g. "The Dread Baron Gavin" from 10,000 fame. `Titles.MaxFame` is raised to **25,000**. The name refreshes when the rank changes (`Mobile.GetFamePrefix`, Server).
+| Fame | Male | Female |
+|---|---|---|
+| 8,000 | Sir | Dame |
+| 10,000 | Lord | Lady |
+| 12,500 | Baron | Baroness |
+| 15,000 | Viscount | Viscountess |
+| 17,500 | Earl | Countess |
+| 20,000 | Duke | Duchess |
+| 22,500 | Prince | Princess |
+| 25,000 | King | Queen |
+
+Reaching Lord/Lady offers the [[Lord Shield]].
+
+## Item labels (`ItemName.cs`)
+Equippable items used to answer a single-click with the client-drawn equipment info packet (0xBF.0x10), which can't be styled. Now they send normal labels, with tags stacked above the name:
+```
+(blessed)
+(exceptional)
+(poison charges: 4)
+a bronze platemail tunic crafted by Gavin
+```
+`BracketAttributes = true` wraps the attribute line in brackets.
+
+## Creature names (`CreatureNames.cs`)
+"a dire wolf" displays as **"Dire Wolf"**, "an orc lord" as **"Orc Lord"**. Small words stay lowercase ("Lord of the Dead"), and names that already have capitals are left alone. Only the display changes; saves and spawners are untouched. `Enabled = true`.
+
+## Plurals (`Plural.cs`)
+Stack labels read naturally: "empty bottle", "2 empty bottles", "500 nightshade" (reagents don't take an s), "suits of plate". It handles tiledata's inconsistent names (ingots are stored plural, bottles singular).
+
+## Player vendors
+- **Name colour:** player vendors no longer have the yellow (0x35) name; `NameHue = -1` lets notoriety colour them blue like regular vendors. Vendors from older saves are fixed on load. Code: `Scripts/Mobiles/Vendors/PlayerVendor.cs`.
+- **Charge:** a flat **500 gold per UO day** (`PlayerVendor.FlatChargePerDay`), taken from the vendor's account then held gold. A UO day is 2 real hours, so that is 6,000 gold per real day. Stock was 20 + 1 per 500 gold of listed items over 500.
+- **Set Name:** the owner gump (double-click your vendor) has a **Set Name** button under See Goods. It asks for the new name in a text prompt (20 characters max, checked by `NameVerification`) and reopens the gump. Code: `PlayerVendorOwnerGump` in `Scripts/Gumps/PlayerVendorGumps.cs`; rename and shop-name prompts now reopen the T2A gump instead of the AoS one.
+
+## Vendor greetings (`VendorGreetings.cs`)
+Each trade has five of its own lines when hailed (smiths sound like smiths). It walks up the class tree, so subclasses inherit lines. Adding a trade is one `Add()` call.
+
+## Save Banner (`SaveBanner/SaveBannerGump.cs`)
+A small banner in the top-left after every world save, showing how long it took. It stays **6 s**, at offset (10, 10). It can't be clicked, dragged or closed, and is sent *after* the save finishes so it doesn't sit in the send queue behind the freeze.
+
+## Face on double-click
+Double-clicking another player turns you to face them, then opens their paperdoll as usual. Skipped while you're frozen, paralyzed or turned to stone. Code: `PlayerMobile.OnDoubleClick`.

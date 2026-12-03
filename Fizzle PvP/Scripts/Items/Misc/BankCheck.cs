@@ -81,7 +81,8 @@ namespace Server.Items
 
 		public override void OnSingleClick( Mobile from )
 		{
-			from.Send( new MessageLocalizedAffix( Serial, ItemID, MessageType.Label, 0x3B2, 3, 1041361, "", AffixType.Append, String.Concat( " ", m_Worth.ToString() ), "" ) ); // A bank check:
+			// Fizzle: plain grey label in the shard font, with commas ("A bank check: 25,000").
+			LabelToAffix( from, 1041361, AffixType.Append, String.Concat( " ", Server.Misc.Plural.Number( m_Worth ) ) ); // A bank check:
 		}
 
 		public override void OnDoubleClick( Mobile from )

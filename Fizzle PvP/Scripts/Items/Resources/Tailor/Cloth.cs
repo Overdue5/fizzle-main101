@@ -59,7 +59,7 @@ namespace Server.Items
 		{
 			int number = (Amount == 1) ? 1049124 : 1049123;
 
-			from.Send( new MessageLocalized( Serial, ItemID, MessageType.Regular, 0x3B2, 3, number, "", Amount.ToString() ) );
+			LabelTo( from, number, Server.Misc.Plural.Number( Amount ) ); // Fizzle: shard font, commas
 		}
 		
 		public bool Scissor( Mobile from, Scissors scissors )

@@ -6,7 +6,7 @@ RunUO 3.0 (.NET 8) shard, **T2A era** (`Expansion.None`, Felucca only), built to
 - [[Sphere Style]]: what the shard should feel like, and which settings make it so
 - [[How RunUO Works]]: the engine in one page
 - [[Running the Server]] · [[Staff Commands]] · [[To-Do]] · [[About This Vault]]
-- Changelog: `Changelog` folder (newest [[2026-11-30]])
+- Changelog: `Changelog` folder (newest [[2026-12-03]])
 
 ## Guides (how things work)
 | | |

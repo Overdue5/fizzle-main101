@@ -62,6 +62,12 @@ a bronze platemail tunic crafted by Gavin
 ## Plurals (`Plural.cs`)
 Stack labels read naturally: "empty bottle", "2 empty bottles", "500 nightshade" (reagents don't take an s), "suits of plate". It handles tiledata's inconsistent names (ingots are stored plural, bottles singular).
 
+## Commas in numbers
+Amounts of 1,000 or more get commas: "1,000 gold coins", "25,000 cloth", "Price: 1,000" on player vendors, "A bank check: 25,000", bolts of cloth and commodity deeds. Everything goes through `Plural.Number` (`Scripts/Custom/Plural.cs`), which `Plural.Format` uses for every stack label. Player vendor prices (`VendorItem.FormattedPrice`) used to get commas only from ML on.
+
+## One label font
+Every item label should be grey ASCII text in the shard font. A few items sent their own raw cliloc or unicode packet instead, which the client draws in its own whitish font. These now go through `LabelTo` / `LabelToAffix`: bank check, cloth, uncut cloth, bolt of cloth, completed treasure map, key description. Quest-only corpses from later eras (Uzeraan, militia fighter) still use the old packet.
+
 ## Player vendors
 - **Name colour:** player vendors no longer have the yellow (0x35) name; `NameHue = -1` lets notoriety colour them blue like regular vendors. Vendors from older saves are fixed on load. Code: `Scripts/Mobiles/Vendors/PlayerVendor.cs`.
 - **Charge:** a flat **500 gold per UO day** (`PlayerVendor.FlatChargePerDay`), taken from the vendor's account then held gold. A UO day is 2 real hours, so that is 6,000 gold per real day. Stock was 20 + 1 per 500 gold of listed items over 500.

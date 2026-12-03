@@ -109,9 +109,9 @@ namespace Server.Items
 				string args;
 
 				if ( m_Commodity.Name == null )
-					args = String.Format( "#{0}\t{1}", ( m_Commodity is ICommodity ) ? ((ICommodity)m_Commodity).DescriptionNumber : m_Commodity.LabelNumber, m_Commodity.Amount );
+					args = String.Format( "#{0}\t{1}", ( m_Commodity is ICommodity ) ? ((ICommodity)m_Commodity).DescriptionNumber : m_Commodity.LabelNumber, Server.Misc.Plural.Number( m_Commodity.Amount ) );
 				else
-					args = String.Format( "{0}\t{1}", m_Commodity.Name, m_Commodity.Amount );
+					args = String.Format( "{0}\t{1}", m_Commodity.Name, Server.Misc.Plural.Number( m_Commodity.Amount ) );
 
 				list.Add( 1060658, args ); // ~1_val~: ~2_val~
 			}
@@ -130,9 +130,9 @@ namespace Server.Items
 				string args;
 
 				if ( m_Commodity.Name == null )
-					args = String.Format( "#{0}\t{1}", ( m_Commodity is ICommodity ) ? ((ICommodity)m_Commodity).DescriptionNumber : m_Commodity.LabelNumber, m_Commodity.Amount );
+					args = String.Format( "#{0}\t{1}", ( m_Commodity is ICommodity ) ? ((ICommodity)m_Commodity).DescriptionNumber : m_Commodity.LabelNumber, Server.Misc.Plural.Number( m_Commodity.Amount ) );
 				else
-					args = String.Format( "{0}\t{1}", m_Commodity.Name, m_Commodity.Amount );
+					args = String.Format( "{0}\t{1}", m_Commodity.Name, Server.Misc.Plural.Number( m_Commodity.Amount ) );
 
 				LabelTo( from, 1060658, args ); // ~1_val~: ~2_val~
 			}

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using Server;
 
 namespace Server.Misc
@@ -97,6 +98,12 @@ namespace Server.Misc
 			return reverse;
 		}
 
+		/// <summary>A whole number with thousands commas: 1000 gives "1,000", 25000 "25,000".</summary>
+		public static string Number( int value )
+		{
+			return value.ToString( "#,0", CultureInfo.InvariantCulture );
+		}
+
 		/// <summary>
 		/// The label for an item: the singular alone at one or fewer,
 		/// "{amount} {plural}" above that.
@@ -104,12 +111,12 @@ namespace Server.Misc
 		public static string Format( int amount, string name )
 		{
 			if ( name == null || name.Length == 0 )
-				return ( amount > 1 ? amount.ToString() : String.Empty );
+				return ( amount > 1 ? Number( amount ) : String.Empty );
 
 			if ( amount <= 1 )
 				return Singularize( name );
 
-			return String.Concat( amount.ToString(), " ", Pluralize( name ) );
+			return String.Concat( Number( amount ), " ", Pluralize( name ) );
 		}
 
 		/// <summary>

@@ -38,10 +38,8 @@ namespace Server.Mobiles
 		{
 			get
 			{
-				if ( Core.ML )
-					return m_Price.ToString( "N0", CultureInfo.GetCultureInfo( "en-US" ) );
-
-				return m_Price.ToString();
+				// Fizzle: always with commas ("1,000"); stock only did this from ML on.
+				return Server.Misc.Plural.Number( m_Price );
 			}
 		}
 

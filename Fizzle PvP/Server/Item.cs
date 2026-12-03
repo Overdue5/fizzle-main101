@@ -4569,7 +4569,7 @@ namespace Server
 						if ( m_Amount <= 1 )
 							ns.Send( new MessageLocalized( m_Serial, m_ItemID, MessageType.Label, ClilocLabelHue, 3, LabelNumber, "", "" ) );
 						else // prefix the count and let the client name it
-							ns.Send( new MessageLocalizedAffix( m_Serial, m_ItemID, MessageType.Label, ClilocLabelHue, 3, LabelNumber, "", AffixType.Prepend, $"{m_Amount} ", "" ) );
+							ns.Send( new MessageLocalizedAffix( m_Serial, m_ItemID, MessageType.Label, ClilocLabelHue, 3, LabelNumber, "", AffixType.Prepend, Server.Misc.Plural.Number( m_Amount ) + " ", "" ) );
 					}
 					else
 					{

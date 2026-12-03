@@ -62,7 +62,7 @@ namespace Server.Items
 		{
 			int number = (Amount == 1) ? 1049122 : 1049121;
 
-			from.Send( new MessageLocalized( Serial, ItemID, MessageType.Label, 0x3B2, 3, number, "", (Amount * 50).ToString() ) );
+			LabelTo( from, number, Server.Misc.Plural.Number( Amount * 50 ) ); // Fizzle: shard font, commas
 		}
 	}
 }

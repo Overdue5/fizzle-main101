@@ -6,7 +6,7 @@
 Groundwork for shard events. **No games exist yet**: this is the NPC, the gump and an on/off switch, so you can see how it looks before games are added.
 
 **Event Master** NPC (`[add EventMaster`):
-- Stands still (`CantWalk`), can't be hurt, bardable or provoked.
+- Stands still and never turns: it uses a do-nothing AI (`StandStillAI`) so it keeps facing the way it was placed (set `Direction` with `[props`). Can't be hurt, bardable or provoked.
 - Single-click shows **(Event Master)** in yellow above a **blue** name, picked at random from a list of names (Azrael, Kaelith, Thorne, Draven…).
 - Double-click (within 4 tiles, in line of sight) opens the event gump: stone frame, crossed swords, scrolling rules text and three buttons: **Join Game**, **Cancel**, **How to Play**.
 - **How to Play** opens its own page with **Back** and **Close**.

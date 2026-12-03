@@ -58,6 +58,26 @@ namespace Server.Mobiles
 		{
 		}
 
+		/* The vendor AI turns the NPC to face whoever speaks to it and when it
+		 * "wanders" in place. A do-nothing AI keeps it facing the way a GM set it.
+		 */
+		private StandStillAI m_StillAI;
+
+		protected override BaseAI ForcedAI
+		{
+			get
+			{
+				if ( m_StillAI == null )
+					m_StillAI = new StandStillAI( this );
+
+				return m_StillAI;
+			}
+		}
+
+		public override void Turn( int iTurnSteps )
+		{
+		}
+
 		public override bool IsInvulnerable{ get{ return true; } }
 		public override bool InitialInnocent{ get{ return true; } }	// blue name
 		public override bool CanBeDamaged(){ return false; }
@@ -162,6 +182,24 @@ namespace Server.Mobiles
 
 			// No event survives a restart, so make sure the outfit matches.
 			Timer.DelayCall( TimeSpan.Zero, new TimerCallback( UpdateOutfit ) );
+		}
+	}
+
+	/// <summary>An AI that never moves, turns or reacts: the NPC stays as placed.</summary>
+	public class StandStillAI : BaseAI
+	{
+		public StandStillAI( BaseCreature m ) : base( m )
+		{
+		}
+
+		public override bool Think()
+		{
+			return true;
+		}
+
+		public override bool HandlesOnSpeech( Mobile from )
+		{
+			return false;
 		}
 	}
 }

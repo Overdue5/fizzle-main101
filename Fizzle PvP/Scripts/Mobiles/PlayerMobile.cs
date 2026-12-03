@@ -734,6 +734,12 @@ namespace Server.Mobiles
 				UpdateResistances();
 		}
 
+		/// <summary>Fizzle: a starving player only regenerates health up to half (HungerSystem).</summary>
+		public override bool CanRegenHits
+		{
+			get{ return base.CanRegenHits && HungerSystem.CanRegenHits( this ); }
+		}
+
 		public override int GetMaxResistance( ResistanceType type )
 		{
 			if ( AccessLevel > AccessLevel.Player )

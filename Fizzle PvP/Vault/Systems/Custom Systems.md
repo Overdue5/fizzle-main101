@@ -9,6 +9,7 @@ Everything under `Scripts/Custom/`, plus the custom config files in `Scripts/Mis
 | AdminCommands | AddFence, AddSign, ArmorShow, MultiTele, TestDummy | [[Admin Tools]] |
 | CombatRange | Spell range 17 | [[Spell Range]] |
 | EventSystem | Event Master NPC, event gump, `[EventStart` / `[EventStop` (no games yet) | [[Event System]] |
+| FoodSystem | Hunger: eat every 24 h online; starving hurts down to half health and halves skill gain; `[HungerTarget`, `[SetHunger`, `[HungerTick`, `[HungerSpeed`, `[HungerStaff` | [[Hunger System]] |
 | FameKarma | Karma name colours, random creature karma, PvP fame/karma | [[Fame & Karma]] |
 | FastTurn | Smooth turning | [[FastTurn]] |
 | FieldRules | Field durations, caster immunity, top field wins | [[Field Spells]] |

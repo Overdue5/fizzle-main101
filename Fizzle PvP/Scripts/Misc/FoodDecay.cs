@@ -25,7 +25,7 @@ namespace Server.Misc
 		{
 			foreach ( NetState state in NetState.Instances )
 			{
-				HungerDecay( state.Mobile );
+				// Fizzle: hunger is handled by Custom/FoodSystem/HungerSystem.cs (24 h, not 100 min).
 				ThirstDecay( state.Mobile );
 			}
 		}

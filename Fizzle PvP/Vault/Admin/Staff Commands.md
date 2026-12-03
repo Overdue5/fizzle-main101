@@ -20,7 +20,9 @@ Prefix is **`.`** (Sphere style). Staff can still use **`[`** as well; players o
 | `[shrink` | GM | Shrink any creature → [[Shrink System]] |
 | `[rarehues` / `[huechart` | GM | Hue browser |
 | `[mtele` / `[multitele` | Counselor | Repeating teleport |
+| `[hungertarget`, `[sethunger`, `[hungertick`, `[hungerspeed`, `[hungerstaff` | Admin | Test the [[Hunger System]] |
 | `[veteran` / `[rank` / `[playtime` | Player | Playtime rank → [[Veteran System]] |
+| `[hunger` | Player | Your own hunger and how long until it changes → [[Hunger System]] |
 
 ## Things to `[add`
 `pvpstone` · `fullspellbook` · `worldspawnorb` · `travelstone` · `bankstone` · `resurrectionstone` · `testdummy` · `shrinkpotion` / `greatershrinkpotion` / `advancedshrinkpotion` · `lessermanapotion` / `manapotion` / `totalmanapotion` · `essencedust` · `earthsteed` / `froststeed`

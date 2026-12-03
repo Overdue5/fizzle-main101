@@ -142,6 +142,8 @@ namespace Server.Misc
 			if ( from is BaseCreature && ((BaseCreature)from).Controlled )
 				gc *= 2;
 
+			gc = HungerSystem.ScaleGain( from, gc ); // Fizzle: half gain while starving
+
 			if ( from.Alive && ( ( gc >= Utility.RandomDouble() && AllowGain( from, skill, amObj ) ) || skill.Base < 10.0 ) )
 				Gain( from, skill );
 

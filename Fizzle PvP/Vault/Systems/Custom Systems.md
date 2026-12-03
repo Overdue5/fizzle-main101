@@ -20,6 +20,7 @@ Everything under `Scripts/Custom/`, plus the custom config files in `Scripts/Mis
 | Monsters/WindMonsters | Ten trade-themed wind soul monsters and their decaying drops | [[Wind Souls]] |
 | Mounts | Earth & Frost steeds | [[Admin Tools#Earth & Frost Steeds]] |
 | Mounts/Ethereal | The six ethereal mounts (Horse, Llama, Ostard, Zostrich, Polarbear, Beetle) | [[Ethereal Mounts]] |
+| Mounts/HuedMounts | 15 coloured llamas, zos and orns (Snow, Ice, Fire, Desert, Forest), random hue, 15% stronger | [[Hued Mounts]] |
 | OnlineList | `[on` / `[online` player list (online A–Z, then offline in grey) and player-to-player messages | [[Online List]] |
 | Potions | Mana potions, Essence Dust | [[Potions]] |
 | Rewards/LordSheild | Chaos / Order shield at 10,000 fame, grows by absorbing souls | [[Lord Shield]] |

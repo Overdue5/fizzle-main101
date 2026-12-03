@@ -69,7 +69,9 @@ namespace Server.Engines.Harvest
 			// The digging effect
 			oreAndStone.EffectActions = new int[]{ 11 };
 			oreAndStone.EffectSounds = new int[]{ 0x125, 0x126 };
-			oreAndStone.EffectCounts = new int[]{ 1 };
+			// Fizzle: swings before the dig resolves, picked at random (not skill based):
+			// 1 swing 25%, 2 swings 37.5%, 3 swings 37.5%. Each swing animates and plays a sound.
+			oreAndStone.EffectCounts = new int[]{ 1, 1, 2, 2, 2, 3, 3, 3 };
 			oreAndStone.EffectDelay = TimeSpan.FromSeconds( 1.6 );
 			oreAndStone.EffectSoundDelay = TimeSpan.FromSeconds( 0.9 );
 

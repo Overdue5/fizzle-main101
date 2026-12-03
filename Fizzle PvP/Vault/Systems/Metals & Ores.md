@@ -40,6 +40,7 @@ All numbers live in one table: `Scripts/Custom/Metals/Metals.cs`. Mining, smithi
 
 **Rules**
 - Ore spots are 1×1 tiles: each tile has its own fixed metal (by location), so step one tile for a new spot. Each holds 10–34 ore and respawns in 10–20 min. Was 8×8 areas.
+- Each dig takes 1–3 swings before it resolves, each with the dig animation and sound: 1 swing 25%, 2 swings 37.5%, 3 swings 37.5%. Random, not skill based (`EffectCounts` in `Mining.cs`, 1.6 s per swing). Was always 1.
 - Example: a plate piece (base 40) is 40 AR in iron, 56 in valorite, 74 in void (regular quality).
 - Vein weights must add to exactly 100. The engine does not scale them: anything past 100 can never be picked (Void could not be mined until 2026-12-02). Iron was trimmed 37.50 → 37.36.
 - Every coloured vein has a 10% chance per dig of giving iron instead (`HarvestVein` fallback 0.1, was 0.5). Below the requirement you always get iron.

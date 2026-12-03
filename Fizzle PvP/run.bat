@@ -17,7 +17,7 @@ set "MAG=%ESC%[38;2;170;170;170m"
 set "ROOT=%~dp0"
 set "CONFIG=Release"
 set "OUTDIR=%ROOT%Distribution\%CONFIG%"
-set "DATAPATH=C:\Users\gavin\Desktop\7.0.20.0"
+set "DATAPATH=C:\Users\alber\OneDrive\Desktop\7.0.20.0"
 
 cls
 echo.

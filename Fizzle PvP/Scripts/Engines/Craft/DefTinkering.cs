@@ -385,15 +385,19 @@ namespace Server.Engines.Craft
 			AddSubRes( typeof( CopperIngot ),	1044025, 45.0, 1044036, 1044268 );
 			AddSubRes( typeof( BronzeIngot ),	1044026, 50.0, 1044036, 1044268 );
 			AddSubRes( typeof( GoldIngot ),	1044027, 55.0, 1044036, 1044268 );
+			AddSubRes( typeof( SnowIngot ),	"Snow", 57.5, 1044268 );
 			AddSubRes( typeof( AgapiteIngot ),	1044028, 60.0, 1044036, 1044268 );
 			AddSubRes( typeof( VeriteIngot ),	1044029, 65.0, 1044036, 1044268 );
 			AddSubRes( typeof( ValoriteIngot ),	1044030, 70.0, 1044036, 1044268 );
+			AddSubRes( typeof( AcidIngot ),	"Acid", 71.5, 1044268 );
 			// Shard metals -- named by string, they have no cliloc. Skill from Metals.cs.
 			AddSubRes( typeof( IceIngot ),	"Ice", 73.0, 1044268 );
 			AddSubRes( typeof( BlackrockIngot ),	"Blackrock", 76.0, 1044268 );
+			AddSubRes( typeof( FireIngot ),	"Fire", 77.5, 1044268 );
 			AddSubRes( typeof( MithrilIngot ),	"Mithril", 79.0, 1044268 );
 			AddSubRes( typeof( BloodstoneIngot ),	"Bloodstone", 82.0, 1044268 );
 			AddSubRes( typeof( MoltenIngot ),	"Molten", 85.0, 1044268 );
+			AddSubRes( typeof( BastileIngot ),	"Bastile", 86.0, 1044268 );
 			AddSubRes( typeof( EverboomIngot ),	"Everboom", 86.5, 1044268 );
 			AddSubRes( typeof( RunicSteelIngot ),	"Runic Steel", 88.0, 1044268 );
 			AddSubRes( typeof( TitansteelIngot ),	"Titansteel", 90.0, 1044268 );

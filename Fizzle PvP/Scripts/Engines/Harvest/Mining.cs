@@ -41,9 +41,9 @@ namespace Server.Engines.Harvest
 			#region Mining for ore and stone
 			HarvestDefinition oreAndStone = m_OreAndStone = new HarvestDefinition();
 
-			// Resource banks are every 8x8 tiles
-			oreAndStone.BankWidth = 8;
-			oreAndStone.BankHeight = 8;
+			// Fizzle: resource banks are every 1x1 tile -- step one tile for a new spot (ImagineNation)
+			oreAndStone.BankWidth = 1;
+			oreAndStone.BankHeight = 1;
 
 			// Every bank holds from 10 to 34 ore
 			oreAndStone.MinTotal = 10;
@@ -84,58 +84,69 @@ namespace Server.Engines.Harvest
 			res = new HarvestResource[]
 				{
 					new HarvestResource( 00.0, 00.0, 100.0, 1007072, typeof( IronOre ),			typeof( Granite ) ),
-					new HarvestResource( 35.0, -5.0, 75.0, 1007073, typeof( DullCopperOre ),	typeof( DullCopperGranite ),	typeof( DullCopperElemental ) ),
-					new HarvestResource( 40.0, 0.0, 80.0, 1007074, typeof( ShadowIronOre ),	typeof( ShadowIronGranite ),	typeof( ShadowIronElemental ) ),
-					new HarvestResource( 45.0, 5.0, 85.0, 1007075, typeof( CopperOre ),	typeof( CopperGranite ),	typeof( CopperElemental ) ),
-					new HarvestResource( 50.0, 10.0, 90.0, 1007076, typeof( BronzeOre ),	typeof( BronzeGranite ),	typeof( BronzeElemental ) ),
-					new HarvestResource( 55.0, 15.0, 95.0, 1007077, typeof( GoldOre ),	typeof( GoldGranite ),	typeof( GoldenElemental ) ),
-					new HarvestResource( 60.0, 20.0, 100.0, 1007078, typeof( AgapiteOre ),	typeof( AgapiteGranite ),	typeof( AgapiteElemental ) ),
-					new HarvestResource( 65.0, 25.0, 105.0, 1007079, typeof( VeriteOre ),	typeof( VeriteGranite ),	typeof( VeriteElemental ) ),
-					new HarvestResource( 70.0, 30.0, 110.0, 1007080, typeof( ValoriteOre ),	typeof( ValoriteGranite ),	typeof( ValoriteElemental ) ),
+					new HarvestResource( 35.0, 35.0, 100.0, 1007073, typeof( DullCopperOre ),	typeof( DullCopperGranite ),	typeof( DullCopperElemental ) ),
+					new HarvestResource( 40.0, 40.0, 100.0, 1007074, typeof( ShadowIronOre ),	typeof( ShadowIronGranite ),	typeof( ShadowIronElemental ) ),
+					new HarvestResource( 45.0, 45.0, 100.0, 1007075, typeof( CopperOre ),	typeof( CopperGranite ),	typeof( CopperElemental ) ),
+					new HarvestResource( 50.0, 50.0, 100.0, 1007076, typeof( BronzeOre ),	typeof( BronzeGranite ),	typeof( BronzeElemental ) ),
+					new HarvestResource( 55.0, 55.0, 100.0, 1007077, typeof( GoldOre ),	typeof( GoldGranite ),	typeof( GoldenElemental ) ),
+					new HarvestResource( 60.0, 60.0, 100.0, 1007078, typeof( AgapiteOre ),	typeof( AgapiteGranite ),	typeof( AgapiteElemental ) ),
+					new HarvestResource( 65.0, 65.0, 100.0, 1007079, typeof( VeriteOre ),	typeof( VeriteGranite ),	typeof( VeriteElemental ) ),
+					new HarvestResource( 70.0, 70.0, 100.0, 1007080, typeof( ValoriteOre ),	typeof( ValoriteGranite ),	typeof( ValoriteElemental ) ),
 					// Shard metals above valorite, all guarded by valorite elementals.
-					new HarvestResource( 73.0, 33.0, 113.0, "You dig some ice ore and put it in your backpack.", typeof( IceOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
-					new HarvestResource( 76.0, 36.0, 116.0, "You dig some blackrock ore and put it in your backpack.", typeof( BlackrockOre ), typeof( BlackrockGranite ), typeof( ValoriteElemental ) ),
-					new HarvestResource( 79.0, 39.0, 119.0, "You dig some mithril ore and put it in your backpack.", typeof( MithrilOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
-					new HarvestResource( 82.0, 42.0, 122.0, "You dig some bloodstone ore and put it in your backpack.", typeof( BloodstoneOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
-					new HarvestResource( 85.0, 45.0, 125.0, "You dig some molten ore and put it in your backpack.", typeof( MoltenOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
-					new HarvestResource( 86.5, 46.5, 126.5, "You dig some everboom ore and put it in your backpack.", typeof( EverboomOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
-					new HarvestResource( 88.0, 48.0, 128.0, "You dig some runic steel ore and put it in your backpack.", typeof( RunicSteelOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
-					new HarvestResource( 90.0, 50.0, 130.0, "You dig some titansteel ore and put it in your backpack.", typeof( TitansteelOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
-					new HarvestResource( 92.0, 52.0, 132.0, "You dig some solarite ore and put it in your backpack.", typeof( SolariteOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
-					new HarvestResource( 93.0, 53.0, 133.0, "You dig some kryptonite ore and put it in your backpack.", typeof( KryptoniteOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
-					new HarvestResource( 94.0, 54.0, 134.0, "You dig some aqualis ore and put it in your backpack.", typeof( AqualisOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
-					new HarvestResource( 96.0, 56.0, 136.0, "You dig some sacratus ore and put it in your backpack.", typeof( SacratusOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
-					new HarvestResource( 98.0, 58.0, 138.0, "You dig some soulsteel ore and put it in your backpack.", typeof( SoulsteelOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
-					new HarvestResource( 100.0, 60.0, 140.0, "You dig some void ore and put it in your backpack.", typeof( VoidOre ), typeof( Granite ), typeof( ValoriteElemental ) )
+					new HarvestResource( 73.0, 73.0, 100.0, "You dig some ice ore and put it in your backpack.", typeof( IceOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
+					new HarvestResource( 76.0, 76.0, 100.0, "You dig some blackrock ore and put it in your backpack.", typeof( BlackrockOre ), typeof( BlackrockGranite ), typeof( ValoriteElemental ) ),
+					new HarvestResource( 79.0, 79.0, 100.0, "You dig some mithril ore and put it in your backpack.", typeof( MithrilOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
+					new HarvestResource( 82.0, 82.0, 100.0, "You dig some bloodstone ore and put it in your backpack.", typeof( BloodstoneOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
+					new HarvestResource( 85.0, 85.0, 100.0, "You dig some molten ore and put it in your backpack.", typeof( MoltenOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
+					new HarvestResource( 86.5, 86.5, 100.0, "You dig some everboom ore and put it in your backpack.", typeof( EverboomOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
+					new HarvestResource( 88.0, 88.0, 100.0, "You dig some runic steel ore and put it in your backpack.", typeof( RunicSteelOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
+					new HarvestResource( 90.0, 90.0, 100.0, "You dig some titansteel ore and put it in your backpack.", typeof( TitansteelOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
+					new HarvestResource( 92.0, 92.0, 100.0, "You dig some solarite ore and put it in your backpack.", typeof( SolariteOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
+					new HarvestResource( 93.0, 93.0, 100.0, "You dig some kryptonite ore and put it in your backpack.", typeof( KryptoniteOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
+					new HarvestResource( 94.0, 94.0, 100.0, "You dig some aqualis ore and put it in your backpack.", typeof( AqualisOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
+					new HarvestResource( 96.0, 96.0, 100.0, "You dig some sacratus ore and put it in your backpack.", typeof( SacratusOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
+					new HarvestResource( 98.0, 98.0, 100.0, "You dig some soulsteel ore and put it in your backpack.", typeof( SoulsteelOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
+					new HarvestResource( 100.0, 100.0, 100.0, "You dig some void ore and put it in your backpack.", typeof( VoidOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
+					// Metals added 2026-12-02, appended so the res[] numbers above do not move.
+					new HarvestResource( 77.5, 77.5, 100.0, "You dig some fire ore and put it in your backpack.", typeof( FireOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
+					new HarvestResource( 71.5, 71.5, 100.0, "You dig some acid ore and put it in your backpack.", typeof( AcidOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
+					new HarvestResource( 86.0, 86.0, 100.0, "You dig some bastile ore and put it in your backpack.", typeof( BastileOre ), typeof( Granite ), typeof( ValoriteElemental ) ),
+					new HarvestResource( 57.5, 57.5, 100.0, "You dig some snow ore and put it in your backpack.", typeof( SnowOre ), typeof( Granite ), typeof( GoldenElemental ) )
 				};
 
-			// Vein weights from the 2026-11-30 metal table. They add to 100.14, the
-			// engine scales them, so each real chance is a hair above its number.
+			// Vein weights from the 2026-11-30 metal table. They must add to exactly 100:
+			// the engine does not scale them, so anything past 100 is unreachable (Void was).
+			// Iron trimmed 37.50 -> 37.36, then -> 28.70 for Snow, Acid, Fire and Bastile (2026-12-02). Colored veins fall back to iron 10%
+			// of the time (was 50%). Skill range is required skill -> 100, so a GM always succeeds.
 			veins = new HarvestVein[]
 				{
-					new HarvestVein( 37.50, 0.0, res[0], null   ), // Iron
-					new HarvestVein( 13.50, 0.5, res[1], res[0] ), // Dull Copper
-					new HarvestVein( 10.50, 0.5, res[2], res[0] ), // Shadow Iron
-					new HarvestVein( 08.50, 0.5, res[3], res[0] ), // Copper
-					new HarvestVein( 07.00, 0.5, res[4], res[0] ), // Bronze
-					new HarvestVein( 05.50, 0.5, res[5], res[0] ), // Gold
-					new HarvestVein( 04.25, 0.5, res[6], res[0] ), // Agapite
-					new HarvestVein( 03.25, 0.5, res[7], res[0] ), // Verite
-					new HarvestVein( 02.25, 0.5, res[8], res[0] ), // Valorite
-					new HarvestVein( 01.75, 0.5, res[9], res[0] ), // Ice
-					new HarvestVein( 01.50, 0.5, res[10], res[0] ), // Blackrock
-					new HarvestVein( 01.00, 0.5, res[11], res[0] ), // Mithril
-					new HarvestVein( 00.75, 0.5, res[12], res[0] ), // Bloodstone
-					new HarvestVein( 00.60, 0.5, res[13], res[0] ), // Molten
-					new HarvestVein( 00.52, 0.5, res[14], res[0] ), // Everboom
-					new HarvestVein( 00.45, 0.5, res[15], res[0] ), // Runic Steel
-					new HarvestVein( 00.35, 0.5, res[16], res[0] ), // Titansteel
-					new HarvestVein( 00.25, 0.5, res[17], res[0] ), // Solarite
-					new HarvestVein( 00.22, 0.5, res[18], res[0] ), // Kryptonite
-					new HarvestVein( 00.20, 0.5, res[19], res[0] ), // Aqualis
-					new HarvestVein( 00.15, 0.5, res[20], res[0] ), // Sacratus
-					new HarvestVein( 00.10, 0.5, res[21], res[0] ), // Soulsteel
-					new HarvestVein( 00.05, 0.5, res[22], res[0] )  // Void
+					new HarvestVein( 28.70, 0.0, res[0], null   ), // Iron
+					new HarvestVein( 13.50, 0.1, res[1], res[0] ), // Dull Copper
+					new HarvestVein( 10.50, 0.1, res[2], res[0] ), // Shadow Iron
+					new HarvestVein( 08.50, 0.1, res[3], res[0] ), // Copper
+					new HarvestVein( 07.00, 0.1, res[4], res[0] ), // Bronze
+					new HarvestVein( 05.50, 0.1, res[5], res[0] ), // Gold
+					new HarvestVein( 04.85, 0.1, res[26], res[0] ), // Snow
+					new HarvestVein( 04.25, 0.1, res[6], res[0] ), // Agapite
+					new HarvestVein( 03.25, 0.1, res[7], res[0] ), // Verite
+					new HarvestVein( 02.25, 0.1, res[8], res[0] ), // Valorite
+					new HarvestVein( 02.00, 0.1, res[24], res[0] ), // Acid
+					new HarvestVein( 01.75, 0.1, res[9], res[0] ), // Ice
+					new HarvestVein( 01.50, 0.1, res[10], res[0] ), // Blackrock
+					new HarvestVein( 01.25, 0.1, res[23], res[0] ), // Fire
+					new HarvestVein( 01.00, 0.1, res[11], res[0] ), // Mithril
+					new HarvestVein( 00.75, 0.1, res[12], res[0] ), // Bloodstone
+					new HarvestVein( 00.60, 0.1, res[13], res[0] ), // Molten
+					new HarvestVein( 00.56, 0.1, res[25], res[0] ), // Bastile
+					new HarvestVein( 00.52, 0.1, res[14], res[0] ), // Everboom
+					new HarvestVein( 00.45, 0.1, res[15], res[0] ), // Runic Steel
+					new HarvestVein( 00.35, 0.1, res[16], res[0] ), // Titansteel
+					new HarvestVein( 00.25, 0.1, res[17], res[0] ), // Solarite
+					new HarvestVein( 00.22, 0.1, res[18], res[0] ), // Kryptonite
+					new HarvestVein( 00.20, 0.1, res[19], res[0] ), // Aqualis
+					new HarvestVein( 00.15, 0.1, res[20], res[0] ), // Sacratus
+					new HarvestVein( 00.10, 0.1, res[21], res[0] ), // Soulsteel
+					new HarvestVein( 00.05, 0.1, res[22], res[0] )  // Void
 				};
 
 			oreAndStone.Resources = res;

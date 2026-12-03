@@ -29,6 +29,11 @@ namespace Server.Items
 		Void,
 		Everboom,
 		Kryptonite,
+		// Added 2026-12-02. Always append new metals here: the number is saved on items.
+		Fire,
+		Acid,
+		Bastile,
+		Snow,
 
 		RegularLeather = 101,
 		SpinedLeather,
@@ -486,6 +491,11 @@ namespace Server.Items
 				new CraftResourceInfo( 2070, 0, "Void",	CraftAttributeInfo.Blackrock,	CraftResource.Void,	typeof( VoidIngot ),	typeof( VoidOre ),	typeof( Granite ) ),
 				new CraftResourceInfo( 2281, 0, "Everboom",	CraftAttributeInfo.Blackrock,	CraftResource.Everboom,	typeof( EverboomIngot ),	typeof( EverboomOre ),	typeof( Granite ) ),
 				new CraftResourceInfo( 2253, 0, "Kryptonite",	CraftAttributeInfo.Blackrock,	CraftResource.Kryptonite,	typeof( KryptoniteIngot ),	typeof( KryptoniteOre ),	typeof( Granite ) ),
+				// Metals added 2026-12-02, enum order.
+				new CraftResourceInfo( 1185, 0, "Fire",	CraftAttributeInfo.Blackrock,	CraftResource.Fire,	typeof( FireIngot ),	typeof( FireOre ),	typeof( Granite ) ),
+				new CraftResourceInfo( 1272, 0, "Acid",	CraftAttributeInfo.Valorite,	CraftResource.Acid,	typeof( AcidIngot ),	typeof( AcidOre ),	typeof( Granite ) ),
+				new CraftResourceInfo( 1559, 0, "Bastile",	CraftAttributeInfo.Blackrock,	CraftResource.Bastile,	typeof( BastileIngot ),	typeof( BastileOre ),	typeof( Granite ) ),
+				new CraftResourceInfo( 1153, 0, "Snow",	CraftAttributeInfo.Golden,	CraftResource.Snow,	typeof( SnowIngot ),	typeof( SnowOre ),	typeof( Granite ) ),
 			};
 
 		private static CraftResourceInfo[] m_ScaleInfo = new CraftResourceInfo[]
@@ -593,7 +603,7 @@ namespace Server.Items
 		/// </summary>
 		public static CraftResourceType GetType( CraftResource resource )
 		{
-			if ( resource >= CraftResource.Iron && resource <= CraftResource.Kryptonite )
+			if ( resource >= CraftResource.Iron && resource <= CraftResource.Snow )
 				return CraftResourceType.Metal;
 
 			if ( resource >= CraftResource.RegularLeather && resource <= CraftResource.BarbedLeather )
@@ -727,6 +737,14 @@ namespace Server.Items
 				return CraftResource.Everboom;
 			else if ( info.Level == 22 )
 				return CraftResource.Kryptonite;
+			else if ( info.Level == 23 )
+				return CraftResource.Fire;
+			else if ( info.Level == 24 )
+				return CraftResource.Acid;
+			else if ( info.Level == 25 )
+				return CraftResource.Bastile;
+			else if ( info.Level == 26 )
+				return CraftResource.Snow;
 
 			return CraftResource.None;
 		}
@@ -782,6 +800,10 @@ namespace Server.Items
 		public static readonly OreInfo Void	= new OreInfo( 20, 2070, "Void" );
 		public static readonly OreInfo Everboom	= new OreInfo( 21, 2281, "Everboom" );
 		public static readonly OreInfo Kryptonite	= new OreInfo( 22, 2253, "Kryptonite" );
+		public static readonly OreInfo Fire	= new OreInfo( 23, 1185, "Fire" );
+		public static readonly OreInfo Acid	= new OreInfo( 24, 1272, "Acid" );
+		public static readonly OreInfo Bastile	= new OreInfo( 25, 1559, "Bastile" );
+		public static readonly OreInfo Snow	= new OreInfo( 26, 1153, "Snow" );
 
 		private int m_Level;
 		private int m_Hue;

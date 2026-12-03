@@ -12,7 +12,7 @@ namespace Server.Misc
 		 * Example:
 		 *  private static string CustomPath = @"C:\Program Files\Ultima Online";
 		 */
-		private static string CustomPath = @"C:\Users\gavin\Desktop\7.0.20.0";
+		private static string CustomPath = @"C:\Users\alber\OneDrive\Desktop\7.0.20.0";
 
 		/* Common default paths for cross-platform compatibility.
 		 * Add your UO data directory paths here.

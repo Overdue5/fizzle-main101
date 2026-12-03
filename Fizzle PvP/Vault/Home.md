@@ -27,11 +27,11 @@ RunUO 3.0 (.NET 8) shard, **T2A era** (`Expansion.None`, Felucca only), built to
 **Combat tuning:** [[Combat Config]] · [[INX Weapon Table]] · [[Spell Config]] · [[Bandage Config]] · [[Regen System]] · [[Spell Range]] · [[Delayed Poison]] · [[Paralysis]] · [[Field Spells]] · [[Fame & Karma]]
 **PvP feel:** [[Target Assist]] · [[FastTurn]] · [[LOS System]] · [[Stamina & Movement]] · [[Potions]]
 **World:** [[Metals & Ores]] · [[Stones]] · [[Veteran System]] · [[Shrink System]] · [[Old-Style Menus]] · [[Display Tweaks]] · [[Admin Tools]] · [[House Front Yard]] · [[House Access]] · [[Loot Levels]] · [[Skill Emotes]] · [[Pet Emotes]] · [[Region Controller]] · [[Online List]] · [[Town Guards]] · [[Ethereal Mounts]] · [[NewGate]]
-**Monsters & rewards:** [[Wind Souls]] · [[Lord Shield]]
+**Monsters & rewards:** [[Wind Souls]] · [[Lord Shield]] · [[Event System]]
 Index of every custom folder: [[Custom Systems]]
 
 ## Paths
-- Server: `C:\Users\gavin\Desktop\Fizzle PvP`
-- UO client data: `C:\Users\gavin\Desktop\7.0.20.0`
+- Server: `C:\Users\alber\OneDrive\Desktop\Fizzle PvP`
+- UO client data: `C:\Users\alber\OneDrive\Desktop\7.0.20.0`
 - Custom scripts: `Fizzle PvP\Scripts\Custom\`
 - Live combat config: `Distribution\Release\Data\CombatConfig.xml`, `SpellConfig.xml`

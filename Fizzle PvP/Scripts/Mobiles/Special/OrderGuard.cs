@@ -18,7 +18,11 @@ namespace Server.Mobiles
 		[Constructable]
 		public OrderGuard()
 		{
+			// Fizzle: good karma so the random karma roll never makes them red; they show blue.
+			Karma = GoodKarma;
 		}
+
+		private const int GoodKarma = 5000;
 
 		public OrderGuard( Serial serial ) : base( serial )
 		{
@@ -36,6 +40,10 @@ namespace Server.Mobiles
 			base.Deserialize( reader );
 
 			int version = reader.ReadInt();
+
+			// Fizzle: guards spawned before the fix rolled negative karma; reset them.
+			if ( Karma <= 0 )
+				Karma = GoodKarma;
 		}
 	}
 }

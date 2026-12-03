@@ -1251,4 +1251,164 @@ namespace Server.Items
 			return new KryptoniteIngot();
 		}
 	}
+
+	public class FireOre : BaseOre
+	{
+		[Constructable]
+		public FireOre() : this( 1 )
+		{
+		}
+
+		[Constructable]
+		public FireOre( int amount ) : base( CraftResource.Fire, amount )
+		{
+			Name = "fire ore";
+		}
+
+		public FireOre( Serial serial ) : base( serial )
+		{
+		}
+
+		public override void Serialize( GenericWriter writer )
+		{
+			base.Serialize( writer );
+
+			writer.Write( (int) 0 ); // version
+		}
+
+		public override void Deserialize( GenericReader reader )
+		{
+			base.Deserialize( reader );
+
+			int version = reader.ReadInt();
+
+			if ( Name == null )
+				Name = "fire ore";
+		}
+
+		public override BaseIngot GetIngot()
+		{
+			return new FireIngot();
+		}
+	}
+
+	public class AcidOre : BaseOre
+	{
+		[Constructable]
+		public AcidOre() : this( 1 )
+		{
+		}
+
+		[Constructable]
+		public AcidOre( int amount ) : base( CraftResource.Acid, amount )
+		{
+			Name = "acid ore";
+		}
+
+		public AcidOre( Serial serial ) : base( serial )
+		{
+		}
+
+		public override void Serialize( GenericWriter writer )
+		{
+			base.Serialize( writer );
+
+			writer.Write( (int) 0 ); // version
+		}
+
+		public override void Deserialize( GenericReader reader )
+		{
+			base.Deserialize( reader );
+
+			int version = reader.ReadInt();
+
+			if ( Name == null )
+				Name = "acid ore";
+		}
+
+		public override BaseIngot GetIngot()
+		{
+			return new AcidIngot();
+		}
+	}
+
+	public class BastileOre : BaseOre
+	{
+		[Constructable]
+		public BastileOre() : this( 1 )
+		{
+		}
+
+		[Constructable]
+		public BastileOre( int amount ) : base( CraftResource.Bastile, amount )
+		{
+			Name = "bastile ore";
+		}
+
+		public BastileOre( Serial serial ) : base( serial )
+		{
+		}
+
+		public override void Serialize( GenericWriter writer )
+		{
+			base.Serialize( writer );
+
+			writer.Write( (int) 0 ); // version
+		}
+
+		public override void Deserialize( GenericReader reader )
+		{
+			base.Deserialize( reader );
+
+			int version = reader.ReadInt();
+
+			if ( Name == null )
+				Name = "bastile ore";
+		}
+
+		public override BaseIngot GetIngot()
+		{
+			return new BastileIngot();
+		}
+	}
+
+	public class SnowOre : BaseOre
+	{
+		[Constructable]
+		public SnowOre() : this( 1 )
+		{
+		}
+
+		[Constructable]
+		public SnowOre( int amount ) : base( CraftResource.Snow, amount )
+		{
+			Name = "snow ore";
+		}
+
+		public SnowOre( Serial serial ) : base( serial )
+		{
+		}
+
+		public override void Serialize( GenericWriter writer )
+		{
+			base.Serialize( writer );
+
+			writer.Write( (int) 0 ); // version
+		}
+
+		public override void Deserialize( GenericReader reader )
+		{
+			base.Deserialize( reader );
+
+			int version = reader.ReadInt();
+
+			if ( Name == null )
+				Name = "snow ore";
+		}
+
+		public override BaseIngot GetIngot()
+		{
+			return new SnowIngot();
+		}
+	}
 }

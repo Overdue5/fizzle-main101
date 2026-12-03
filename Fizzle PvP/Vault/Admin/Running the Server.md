@@ -15,7 +15,7 @@ Double-click `run.bat` in the server folder. It:
 | Build output | `Distribution\Release\` |
 | Saves | `Distribution\Release\Saves\` |
 | Logs | `Distribution\Release\Logs\` |
-| UO data files | `C:\Users\gavin\Desktop\7.0.20.0` |
+| UO data files | `C:\Users\alber\OneDrive\Desktop\7.0.20.0` |
 
 ## Gotchas
 - `Data\bodyTable.cfg` must sit next to `RunUO.dll`. Without it every `Body.IsHuman` check fails (paperdolls, equipment, hair, potion animations break).

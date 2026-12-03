@@ -8,12 +8,13 @@ Everything under `Scripts/Custom/`, plus the custom config files in `Scripts/Mis
 |---|---|---|
 | AdminCommands | AddFence, AddSign, ArmorShow, MultiTele, TestDummy | [[Admin Tools]] |
 | CombatRange | Spell range 17 | [[Spell Range]] |
+| EventSystem | Event Master NPC, event gump, `[EventStart` / `[EventStop` (no games yet) | [[Event System]] |
 | FameKarma | Karma name colours, random creature karma, PvP fame/karma | [[Fame & Karma]] |
 | FastTurn | Smooth turning | [[FastTurn]] |
 | FieldRules | Field durations, caster immunity, top field wins | [[Field Spells]] |
 | HueBrowser | `[rarehues` | [[Admin Tools#Rare Hues browser]] |
 | LOSSystem | Line-of-sight blockers | [[LOS System]] |
-| Metals | Metal table: skill and AR for all 23 ores | [[Metals & Ores]] |
+| Metals | Metal table: skill and AR for all 27 ores | [[Metals & Ores]] |
 | BloodyBandage | Bloody bandage left after a successful bandage | [[Bandage Config#Bloody bandages]] |
 | Menus | Old-style craft / polymorph / summon / release menus | [[Old-Style Menus]] |
 | Monsters/WindMonsters | Ten trade-themed wind soul monsters and their decaying drops | [[Wind Souls]] |

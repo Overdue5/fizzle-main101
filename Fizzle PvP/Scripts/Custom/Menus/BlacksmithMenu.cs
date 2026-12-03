@@ -61,14 +61,18 @@ namespace Server.Menus.ItemLists
 				typeof( CopperIngot ),
 				typeof( BronzeIngot ),
 				typeof( GoldIngot ),
+				typeof( SnowIngot ),
 				typeof( AgapiteIngot ),
 				typeof( VeriteIngot ),
 				typeof( ValoriteIngot ),
+				typeof( AcidIngot ),
 				typeof( IceIngot ),
 				typeof( BlackrockIngot ),
+				typeof( FireIngot ),
 				typeof( MithrilIngot ),
 				typeof( BloodstoneIngot ),
 				typeof( MoltenIngot ),
+				typeof( BastileIngot ),
 				typeof( EverboomIngot ),
 				typeof( RunicSteelIngot ),
 				typeof( TitansteelIngot ),
@@ -88,14 +92,18 @@ namespace Server.Menus.ItemLists
 				0x96D,	// Copper
 				0x972,	// Bronze
 				0x8A5,	// Gold
+				1153,	// Snow
 				0x979,	// Agapite
 				0x89F,	// Verite
 				0x8AB,	// Valorite
+				1272,	// Acid
 				1152,	// Ice
 				1175,	// Blackrock
+				1185,	// Fire
 				1560,	// Mithril
 				1398,	// Bloodstone
 				2773,	// Molten
+				1559,	// Bastile
 				2281,	// Everboom
 				2871,	// Runic Steel
 				2825,	// Titansteel
@@ -164,14 +172,18 @@ namespace Server.Menus.ItemLists
 				"Copper",
 				"Bronze",
 				"Gold",
+				"Snow",
 				"Agapite",
 				"Verite",
 				"Valorite",
+				"Acid",
 				"Ice",
 				"Blackrock",
+				"Fire",
 				"Mithril",
 				"Bloodstone",
 				"Molten",
+				"Bastile",
 				"Everboom",
 				"Runic Steel",
 				"Titansteel",

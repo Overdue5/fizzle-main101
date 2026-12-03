@@ -4042,6 +4042,7 @@ namespace Server.Items
 							break;
 						}
 						case CraftResource.Gold:
+						case CraftResource.Snow:
 						{
 							Identified = true;
 							DurabilityLevel = WeaponDurabilityLevel.Indestructible;
@@ -4087,6 +4088,9 @@ namespace Server.Items
 						case CraftResource.Void:
 						case CraftResource.Everboom:
 						case CraftResource.Kryptonite:
+						case CraftResource.Acid:
+						case CraftResource.Fire:
+						case CraftResource.Bastile:
 						{
 							Identified = true;
 							DurabilityLevel = WeaponDurabilityLevel.Indestructible;

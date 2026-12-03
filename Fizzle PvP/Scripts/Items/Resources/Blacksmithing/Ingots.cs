@@ -917,4 +917,144 @@ namespace Server.Items
 				Name = "kryptonite ingot";
 		}
 	}
+
+	public class FireIngot : BaseIngot
+	{
+		[Constructable]
+		public FireIngot() : this( 1 )
+		{
+		}
+
+		[Constructable]
+		public FireIngot( int amount ) : base( CraftResource.Fire, amount )
+		{
+			Name = "fire ingot";
+		}
+
+		public FireIngot( Serial serial ) : base( serial )
+		{
+		}
+
+		public override void Serialize( GenericWriter writer )
+		{
+			base.Serialize( writer );
+
+			writer.Write( (int) 0 ); // version
+		}
+
+		public override void Deserialize( GenericReader reader )
+		{
+			base.Deserialize( reader );
+
+			int version = reader.ReadInt();
+
+			if ( Name == null )
+				Name = "fire ingot";
+		}
+	}
+
+	public class AcidIngot : BaseIngot
+	{
+		[Constructable]
+		public AcidIngot() : this( 1 )
+		{
+		}
+
+		[Constructable]
+		public AcidIngot( int amount ) : base( CraftResource.Acid, amount )
+		{
+			Name = "acid ingot";
+		}
+
+		public AcidIngot( Serial serial ) : base( serial )
+		{
+		}
+
+		public override void Serialize( GenericWriter writer )
+		{
+			base.Serialize( writer );
+
+			writer.Write( (int) 0 ); // version
+		}
+
+		public override void Deserialize( GenericReader reader )
+		{
+			base.Deserialize( reader );
+
+			int version = reader.ReadInt();
+
+			if ( Name == null )
+				Name = "acid ingot";
+		}
+	}
+
+	public class BastileIngot : BaseIngot
+	{
+		[Constructable]
+		public BastileIngot() : this( 1 )
+		{
+		}
+
+		[Constructable]
+		public BastileIngot( int amount ) : base( CraftResource.Bastile, amount )
+		{
+			Name = "bastile ingot";
+		}
+
+		public BastileIngot( Serial serial ) : base( serial )
+		{
+		}
+
+		public override void Serialize( GenericWriter writer )
+		{
+			base.Serialize( writer );
+
+			writer.Write( (int) 0 ); // version
+		}
+
+		public override void Deserialize( GenericReader reader )
+		{
+			base.Deserialize( reader );
+
+			int version = reader.ReadInt();
+
+			if ( Name == null )
+				Name = "bastile ingot";
+		}
+	}
+
+	public class SnowIngot : BaseIngot
+	{
+		[Constructable]
+		public SnowIngot() : this( 1 )
+		{
+		}
+
+		[Constructable]
+		public SnowIngot( int amount ) : base( CraftResource.Snow, amount )
+		{
+			Name = "snow ingot";
+		}
+
+		public SnowIngot( Serial serial ) : base( serial )
+		{
+		}
+
+		public override void Serialize( GenericWriter writer )
+		{
+			base.Serialize( writer );
+
+			writer.Write( (int) 0 ); // version
+		}
+
+		public override void Deserialize( GenericReader reader )
+		{
+			base.Deserialize( reader );
+
+			int version = reader.ReadInt();
+
+			if ( Name == null )
+				Name = "snow ingot";
+		}
+	}
 }

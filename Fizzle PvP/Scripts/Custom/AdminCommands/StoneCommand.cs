@@ -33,7 +33,7 @@ namespace Server.Custom
         }
 
         private static Dictionary<Mobile, StoneState> m_Stoned = new Dictionary<Mobile, StoneState>();
-        private static string SavePath = Path.Combine( "Saves", Path.Combine( "Stone", "Stoned.bin" ) );
+        private static string SavePath = Core.SavePath( "Stone", "Stoned.bin" );
 
         public static bool IsStoned( Mobile m )
         {

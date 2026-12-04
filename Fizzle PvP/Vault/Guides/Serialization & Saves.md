@@ -55,7 +55,7 @@ Systems that need their settings to survive a restart write their own file. [[Co
 > For anything kept in `Data/CombatConfig.xml`, the **value in the XML wins** over the number in the `.cs` file. Changing `SwingSpeedScalar = 1.0` in code does nothing if the XML already has a value. Change it with `[combat` instead, or edit the XML.
 
 ## Save files
-`Distribution\Release\Saves\` holds `Accounts`, `Items`, `Mobiles`, `Guilds` and `Regions`. **Back up this folder** before big changes. If a bad script corrupts loading, you can roll back to a copy.
+`Saves\World\` (top-level folder, next to `RunUO.sln`) holds `Accounts`, `Items`, `Mobiles`, `Guilds` and `Regions`. **Back up this folder** before big changes. If a bad script corrupts loading, you can roll back to a copy. Automatic backups are in `Saves\Backups\Automatic\`. In code, build save paths with `Core.SavePath( "Folder", "File.bin" )`, never a relative `"Saves/..."` string.
 
 ## Commands
 `[save` saves now · `[bgsave` saves in the background. Your [[Display Tweaks#Save Banner|save banner]] shows when a save finishes and how long it took.

@@ -7,11 +7,17 @@ namespace Server.Mobiles
 {
 	public class SBProvisioner : SBInfo
 	{
-		private List<GenericBuyInfo> m_BuyInfo = new InternalBuyInfo();
-		private IShopSellInfo m_SellInfo = new InternalSellInfo();
+		private List<GenericBuyInfo> m_BuyInfo;
+		private IShopSellInfo m_SellInfo;
 
 		public SBProvisioner()
 		{
+			// One roll per vendor so the buy-back is always half of what this
+			// provisioner sells the deed for.
+			int guildDeedPrice = GuildDeedPrice();
+
+			m_BuyInfo = new InternalBuyInfo( guildDeedPrice );
+			m_SellInfo = new InternalSellInfo( guildDeedPrice / 2 );
 		}
 
 		public override IShopSellInfo SellInfo { get { return m_SellInfo; } }
@@ -19,7 +25,11 @@ namespace Server.Mobiles
 
 		public class InternalBuyInfo : List<GenericBuyInfo>
 		{
-			public InternalBuyInfo()
+			public InternalBuyInfo() : this( GuildDeedPrice() )
+			{
+			}
+
+			public InternalBuyInfo( int guildDeedPrice )
 			{
 				#region Salvage Bag
 				if( Core.ML )
@@ -102,13 +112,25 @@ namespace Server.Mobiles
 				}
 
 				if( !Guild.NewGuildSystem )
-					Add( new GenericBuyInfo( "1041055", typeof( GuildDeed ), 12450, 20, 0x14F0, 0 ) );
+					Add( new GenericBuyInfo( "1041055", typeof( GuildDeed ), guildDeedPrice, 20, 0x14F0, 0 ) );
 			}
+		}
+
+		// Each provisioner rolls its own guild deed price, 30,000-35,000 gold
+		// in steps of 50. Rerolled when the vendor is created or the server restarts.
+		// Selling a deed back pays half of that vendor's price.
+		private static int GuildDeedPrice()
+		{
+			return Utility.RandomMinMax( 600, 700 ) * 50;
 		}
 
 		public class InternalSellInfo : GenericSellInfo
 		{
-			public InternalSellInfo()
+			public InternalSellInfo() : this( GuildDeedPrice() / 2 )
+			{
+			}
+
+			public InternalSellInfo( int guildDeedSellPrice )
 			{
 				Add( typeof( Arrow ), 1 );
 				Add( typeof( Bolt ), 2 );
@@ -167,7 +189,7 @@ namespace Server.Mobiles
 				Add( typeof( SilverEarrings ), 10 );
 
 				if( !Guild.NewGuildSystem )
-					Add( typeof( GuildDeed ), 6225 );
+					Add( typeof( GuildDeed ), guildDeedSellPrice );
 			}
 		}
 	}

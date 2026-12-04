@@ -99,10 +99,18 @@ Distribution/
 │       ├── RunUO.pdb      # Debug symbols
 │       ├── Data/          # Configuration files
 │       ├── Scripts/       # Game content scripts
-│       ├── Saves/         # World save files (created at runtime)
-│       ├── Logs/          # Server log files (created at runtime)
 │       ├── zlib32.dll     # Compression library (32-bit)
 │       └── zlib64.dll     # Compression library (64-bit)
+```
+
+Everything the server writes goes to the top-level `Saves/` folder (next to
+`RunUO.sln`), so rebuilds never touch it:
+
+```
+Saves/
+├── World/     # Live world save (Mobiles, Items, Accounts, ...)
+├── Backups/   # Automatic/ and Crashed/ backups
+└── Logs/      # Command logs, crash reports, spawn logs
 ```
 
 ### Configuration

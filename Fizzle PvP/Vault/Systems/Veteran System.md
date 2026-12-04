@@ -37,5 +37,5 @@ Code: `Scripts/Custom/VeteranSystem/`. Change the ladder in the `Ranks` array.
 | Paid to | bank box. Tops up any existing stack anywhere in the bank (any bag) first, then starts new stacks in the bank; 60,000 per stack |
 | Message | "Thank you for your support! You have been rewarded N veteran coins, placed in your bank!" (hue 1266) |
 | Sound | gold coin drop (0x2E6) plays with the message |
-| Saved | hours already paid per character in `Saves/VeteranSystem/CoinHours.bin` |
+| Saved | hours already paid per character in `Saves/World/VeteranSystem/CoinHours.bin` |
 | Start | a character seen for the first time starts from their current playtime, so only hours played after the update pay |

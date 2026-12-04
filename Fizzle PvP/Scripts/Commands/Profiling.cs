@@ -27,7 +27,7 @@ namespace Server.Commands
 		{
 			try
 			{
-				using ( StreamWriter sw = new StreamWriter( "profiles.log", true ) )
+				using ( StreamWriter sw = new StreamWriter( Path.Combine( Core.LogsDirectory, "profiles.log" ), true ) )
 				{
 					sw.WriteLine( "# Dump on {0:f}", DateTime.Now );
 					sw.WriteLine( "# Core profiling for " + Core.ProfileTime );
@@ -76,7 +76,7 @@ namespace Server.Commands
 		{
 			try
 			{
-				using ( StreamWriter sw = new StreamWriter( "timerdump.log", true ) )
+				using ( StreamWriter sw = new StreamWriter( Path.Combine( Core.LogsDirectory, "timerdump.log" ), true ) )
 					Timer.DumpInfo( sw );
 			}
 			catch
@@ -132,7 +132,7 @@ namespace Server.Commands
 		[Description( "Generates a log file detailing all item and mobile types in the world." )]
 		public static void CountObjects_OnCommand( CommandEventArgs e )
 		{
-			using ( StreamWriter op = new StreamWriter( "objects.log" ) )
+			using ( StreamWriter op = new StreamWriter( Path.Combine( Core.LogsDirectory, "objects.log" ) ) )
 			{
 				Hashtable table = new Hashtable();
 
@@ -187,7 +187,7 @@ namespace Server.Commands
 					op.WriteLine( "{0}\t{1:F2}%\t{2}", de.Value, (100 * (int)de.Value) / (double)World.Mobiles.Count, de.Key );
 			}
 
-			e.Mobile.SendMessage( "Object table has been generated. See the file : <runuo root>/objects.log" );
+			e.Mobile.SendMessage( "Object table has been generated. See the file : Saves/Logs/objects.log" );
 		}
 
 		[Usage( "TraceExpanded" )]
@@ -245,7 +245,7 @@ namespace Server.Commands
 
 			try
 			{
-				using ( StreamWriter op = new StreamWriter( "expandedItems.log", true ) )
+				using ( StreamWriter op = new StreamWriter( Path.Combine( Core.LogsDirectory, "expandedItems.log" ), true ) )
 				{
 					string[] names = new string[]
 					{
@@ -310,7 +310,7 @@ namespace Server.Commands
 				parms[1] += item.Amount;
 			}
 
-			using ( StreamWriter op = new StreamWriter( "internal.log" ) )
+			using ( StreamWriter op = new StreamWriter( Path.Combine( Core.LogsDirectory, "internal.log" ) ) )
 			{
 				op.WriteLine( "# {0} items found", totalCount );
 				op.WriteLine( "# {0} different types", table.Count );
@@ -342,7 +342,7 @@ namespace Server.Commands
 			{
 				ArrayList types = new ArrayList();
 
-				using ( BinaryReader bin = new BinaryReader( new FileStream( String.Format( "Saves/{0}/{0}.tdb", type ), FileMode.Open, FileAccess.Read, FileShare.Read ) ) )
+				using ( BinaryReader bin = new BinaryReader( new FileStream( Core.SavePath( type, type + ".tdb" ), FileMode.Open, FileAccess.Read, FileShare.Read ) ) )
 				{
 					int count = bin.ReadInt32();
 
@@ -354,7 +354,7 @@ namespace Server.Commands
 
 				Hashtable table = new Hashtable();
 
-				using ( BinaryReader bin = new BinaryReader( new FileStream( String.Format( "Saves/{0}/{0}.idx", type ), FileMode.Open, FileAccess.Read, FileShare.Read ) ) )
+				using ( BinaryReader bin = new BinaryReader( new FileStream( Core.SavePath( type, type + ".idx" ), FileMode.Open, FileAccess.Read, FileShare.Read ) ) )
 				{
 					int count = bin.ReadInt32();
 
@@ -385,7 +385,7 @@ namespace Server.Commands
 
 				list.Sort( new CountSorter() );
 
-				using ( StreamWriter op = new StreamWriter( opFile ) )
+				using ( StreamWriter op = new StreamWriter( Path.Combine( Core.LogsDirectory, opFile ) ) )
 				{
 					op.WriteLine( "# Profile of world {0}", type );
 					op.WriteLine( "# Generated on {0}", DateTime.Now );

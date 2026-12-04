@@ -123,7 +123,7 @@ namespace Server.Misc
 
 		private static string FilePath
 		{
-			get { return Path.Combine( Core.BaseDirectory, "Saves", "RegenRates.cfg" ); }
+			get { return Core.SavePath( "RegenRates.cfg" ); }
 		}
 
 		public static void Save()

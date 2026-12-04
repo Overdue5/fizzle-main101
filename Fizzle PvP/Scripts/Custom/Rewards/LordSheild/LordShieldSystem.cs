@@ -51,7 +51,7 @@ namespace Server.Items
         //  WHO HAS CLAIMED (saved to Saves/LordShield/Claimed.bin)
         // -----------------------------------------------------------------
         private static List<int> m_Claimed = new List<int>();
-        private static string SavePath = Path.Combine( "Saves", Path.Combine( "LordShield", "Claimed.bin" ) );
+        private static string SavePath = Core.SavePath( "LordShield", "Claimed.bin" );
 
         public static void Configure()
         {

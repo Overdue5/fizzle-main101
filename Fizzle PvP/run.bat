@@ -75,8 +75,34 @@ if not exist "%OUTDIR%\Data\bodyTable.cfg" (
     exit /b 1
 )
 
-if not exist "%OUTDIR%\Saves" mkdir "%OUTDIR%\Saves"
-if not exist "%OUTDIR%\Logs"  mkdir "%OUTDIR%\Logs"
+rem Everything the server writes lives in the top-level Saves folder:
+rem   Saves\World    live world save (Mobiles, Items, Accounts, ...)
+rem   Saves\Backups  automatic + crash backups
+rem   Saves\Logs     command logs, crash reports, spawn logs
+set "SAVES=%ROOT%Saves"
+if not exist "%SAVES%\World"   mkdir "%SAVES%\World"
+if not exist "%SAVES%\Backups" mkdir "%SAVES%\Backups"
+if not exist "%SAVES%\Logs"    mkdir "%SAVES%\Logs"
+
+rem One-time move of files older builds left in the build folder.
+if exist "%OUTDIR%\Saves" (
+    if exist "%SAVES%\World\Mobiles\Mobiles.bin" (
+        echo %WRN%[WARN]%C0% Old saves found in %OUTDIR%\Saves but %SAVES%\World already has a save.
+        echo        Leaving the old folder alone. Delete it once you've checked it.
+    ) else (
+        echo %DIM%[i]%C0% Moving saves to %SAVES%\World
+        robocopy "%OUTDIR%\Saves" "%SAVES%\World" /E /MOVE /NFL /NDL /NJH /NJS /NP >nul
+    )
+)
+if exist "%OUTDIR%\Backups" (
+    echo %DIM%[i]%C0% Moving backups to %SAVES%\Backups
+    robocopy "%OUTDIR%\Backups" "%SAVES%\Backups" /E /MOVE /NFL /NDL /NJH /NJS /NP >nul
+)
+if exist "%OUTDIR%\Logs" (
+    echo %DIM%[i]%C0% Moving logs to %SAVES%\Logs
+    robocopy "%OUTDIR%\Logs" "%SAVES%\Logs" /E /MOVE /NFL /NDL /NJH /NJS /NP >nul
+)
+for %%F in ("%OUTDIR%\*.log") do move /y "%%F" "%SAVES%\Logs\" >nul
 
 echo.
 echo %OK%[2/2]%C0% Starting server...

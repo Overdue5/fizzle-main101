@@ -595,7 +595,7 @@ namespace Server.Mobiles
                                     {
                                         Console.WriteLine("SmartSpawning disabled at {0} {1} : Range too large.", loc, Map);
 
-                                        using (StreamWriter op = new StreamWriter("badspawn.log", true))
+                                        using (StreamWriter op = new StreamWriter(Path.Combine( Core.LogsDirectory, "badspawn.log" ), true))
                                         {
                                             op.WriteLine("{0} SmartSpawning disabled at {1} {2} : Range too large.", DateTime.Now, loc, Map);
                                             op.WriteLine();
@@ -5523,7 +5523,7 @@ public static void _TraceEnd(int index)
             if (e.Arguments.Length >= 1)
             {
                 string filename = e.GetString(0);
-                string filePath = Path.Combine("Saves/Spawners", filename);
+                string filePath = Core.SavePath("Spawners", filename);
                 if (File.Exists(filePath))
                 {
                     XmlDocument doc = new XmlDocument();
@@ -5760,7 +5760,7 @@ public static void _TraceEnd(int index)
                                     // log it
                                     try
                                     {
-                                        using (StreamWriter op = new StreamWriter("badimport.log", true))
+                                        using (StreamWriter op = new StreamWriter(Path.Combine( Core.LogsDirectory, "badimport.log" ), true))
                                         {
                                             op.WriteLine("MSFimport : individual group entry difference: {0} vs {1}",
                                                 GetText(entrynode["GroupSpawn"], "False"), group);
@@ -5775,7 +5775,7 @@ public static void _TraceEnd(int index)
                                     // log it
                                     try
                                     {
-                                        using (StreamWriter op = new StreamWriter("badimport.log", true))
+                                        using (StreamWriter op = new StreamWriter(Path.Combine( Core.LogsDirectory, "badimport.log" ), true))
                                         {
                                             op.WriteLine("MSFimport : individual mindelay entry difference: {0} vs {1}",
                                                 GetText(entrynode["MinDelay"], "05:00"), minDelay);
@@ -5790,7 +5790,7 @@ public static void _TraceEnd(int index)
                                     // log it
                                     try
                                     {
-                                        using (StreamWriter op = new StreamWriter("badimport.log", true))
+                                        using (StreamWriter op = new StreamWriter(Path.Combine( Core.LogsDirectory, "badimport.log" ), true))
                                         {
                                             op.WriteLine("MSFimport : individual maxdelay entry difference: {0} vs {1}",
                                                 GetText(entrynode["MaxDelay"], "10:00"), maxDelay);
@@ -5805,7 +5805,7 @@ public static void _TraceEnd(int index)
                                     // log it
                                     try
                                     {
-                                        using (StreamWriter op = new StreamWriter("badimport.log", true))
+                                        using (StreamWriter op = new StreamWriter(Path.Combine( Core.LogsDirectory, "badimport.log" ), true))
                                         {
                                             op.WriteLine("MSFimport : individual homerange entry difference: {0} vs {1}",
                                                 GetText(entrynode["WalkRange"], "10"), homeRange);
@@ -5820,7 +5820,7 @@ public static void _TraceEnd(int index)
                                     // log it
                                     try
                                     {
-                                        using (StreamWriter op = new StreamWriter("badimport.log", true))
+                                        using (StreamWriter op = new StreamWriter(Path.Combine( Core.LogsDirectory, "badimport.log" ), true))
                                         {
                                             op.WriteLine("MSFimport : individual spawnrange entry difference: {0} vs {1}",
                                                 GetText(entrynode["SpawnRange"], "4"), spawnRange);
@@ -5847,7 +5847,7 @@ public static void _TraceEnd(int index)
                                 // log it
                                 try
                                 {
-                                    using (StreamWriter op = new StreamWriter("badimport.log", true))
+                                    using (StreamWriter op = new StreamWriter(Path.Combine( Core.LogsDirectory, "badimport.log" ), true))
                                     {
                                         op.WriteLine("{0} MSFImport Error; inconsistent entry count {1} {2}", DateTime.Now, location, map);
                                         op.WriteLine();
@@ -5866,7 +5866,7 @@ public static void _TraceEnd(int index)
                         // log it
                         try
                         {
-                            using (StreamWriter op = new StreamWriter("badimport.log", true))
+                            using (StreamWriter op = new StreamWriter(Path.Combine( Core.LogsDirectory, "badimport.log" ), true))
                             {
                                 op.WriteLine("{0} MSFImport: Individual entry setting differences listed above from spawner at {1} {2}", DateTime.Now, location, map);
                                 op.WriteLine();
@@ -6530,7 +6530,7 @@ public static void _TraceEnd(int index)
                                 catch { }
                                 try
                                 {
-                                    using (StreamWriter op = new StreamWriter("badxml.log", true))
+                                    using (StreamWriter op = new StreamWriter(Path.Combine( Core.LogsDirectory, "badxml.log" ), true))
                                     {
                                         op.WriteLine("# Invalid spawner : {0}: Fileposition {1} {2}", DateTime.Now, fileposition, filename);
                                         op.WriteLine();
@@ -6551,7 +6551,7 @@ public static void _TraceEnd(int index)
                                     catch { }
                                     try
                                     {
-                                        using (StreamWriter op = new StreamWriter("badxml.log", true))
+                                        using (StreamWriter op = new StreamWriter(Path.Combine( Core.LogsDirectory, "badxml.log" ), true))
                                         {
                                             op.WriteLine("# Questionable spawner : {0}: Format: X Y Z Map SpawnerName Fileposition Xmlfile", DateTime.Now);
                                             op.WriteLine("{0}\t{1}\t{2}\t{3}\t{4}\t{5}\t{6}", SpawnCentreX, SpawnCentreY, SpawnCentreZ, XmlMapName, SpawnName, fileposition, filename);
@@ -6746,7 +6746,7 @@ public static void _TraceEnd(int index)
                                     // log it
                                     try
                                     {
-                                        using (StreamWriter op = new StreamWriter("badxml.log", true))
+                                        using (StreamWriter op = new StreamWriter(Path.Combine( Core.LogsDirectory, "badxml.log" ), true))
                                         {
                                             op.WriteLine("# Failed SetItemProperty Object initialization : {0}: Format: ObjectName X Y Z Map SpawnerName Xmlfile",
                                                 DateTime.Now);
@@ -6793,7 +6793,7 @@ public static void _TraceEnd(int index)
                                     // log it
                                     try
                                     {
-                                        using (StreamWriter op = new StreamWriter("badxml.log", true))
+                                        using (StreamWriter op = new StreamWriter(Path.Combine( Core.LogsDirectory, "badxml.log" ), true))
                                         {
                                             op.WriteLine("# Failed TriggerObject initialization : {0}: Format: ObjectName X Y Z Map SpawnerName Xmlfile",
                                                 DateTime.Now);
@@ -11275,7 +11275,7 @@ public static void _TraceEnd(int index)
                 {
                     Console.WriteLine("Warning: {0} bad spawns detected, logged: 'badspawn.log'", m_List.Count);
 
-                    using (StreamWriter op = new StreamWriter("badspawn.log", true))
+                    using (StreamWriter op = new StreamWriter(Path.Combine( Core.LogsDirectory, "badspawn.log" ), true))
                     {
                         op.WriteLine("# Bad spawns : {0}", DateTime.Now);
                         op.WriteLine("# Format: X Y Z F Name");

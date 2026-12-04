@@ -1081,7 +1081,7 @@ namespace Server.Mobiles
 				{
 					Console.WriteLine( "Warning: {0} bad spawns detected, logged: 'badspawn.log'", m_List.Count );
 
-					using ( StreamWriter op = new StreamWriter( "badspawn.log", true ) )
+					using ( StreamWriter op = new StreamWriter( Path.Combine( Core.LogsDirectory, "badspawn.log" ), true ) )
 					{
 						op.WriteLine( "# Bad spawns : {0}", DateTime.Now );
 						op.WriteLine( "# Format: X Y Z F Name" );

@@ -58,7 +58,7 @@ namespace Server.Custom.OnlineList
 		private static Dictionary<Mobile, DateTime> m_NextSend = new Dictionary<Mobile, DateTime>();
 		private static int m_Record;
 
-		private static string SaveDir = Path.Combine( "Saves", "OnlineList" );
+		private static string SaveDir = Core.SavePath( "OnlineList" );
 		private static string SavePath = Path.Combine( SaveDir, "Mail.bin" );
 
 		public static int Record { get { return m_Record; } }

@@ -246,6 +246,68 @@ namespace Server
 			}
 		}
 
+		private static string m_SavesRoot;
+
+		/// <summary>
+		/// Top-level "Saves" folder that holds everything the server writes:
+		/// World\ (live save), Backups\ and Logs\. It sits next to RunUO.sln
+		/// (found by walking up from the build folder), so it survives rebuilds.
+		/// Falls back to BaseDirectory\Saves when no RunUO.sln is found.
+		/// </summary>
+		public static string SavesRoot
+		{
+			get
+			{
+				if ( m_SavesRoot == null )
+				{
+					string root = null;
+
+					try
+					{
+						DirectoryInfo dir = new DirectoryInfo( BaseDirectory.Length > 0 ? BaseDirectory : Directory.GetCurrentDirectory() );
+
+						while ( dir != null )
+						{
+							if ( File.Exists( Path.Combine( dir.FullName, "RunUO.sln" ) ) )
+							{
+								root = Path.Combine( dir.FullName, "Saves" );
+								break;
+							}
+
+							dir = dir.Parent;
+						}
+					}
+					catch
+					{
+					}
+
+					m_SavesRoot = root ?? Path.Combine( BaseDirectory, "Saves" );
+				}
+
+				return m_SavesRoot;
+			}
+		}
+
+		/// <summary>Live world save folder (Mobiles, Items, Accounts, ...).</summary>
+		public static string WorldSaveDirectory { get { return Path.Combine( SavesRoot, "World" ); } }
+
+		/// <summary>Automatic and crash backups.</summary>
+		public static string BackupsDirectory { get { return Path.Combine( SavesRoot, "Backups" ); } }
+
+		/// <summary>Server logs.</summary>
+		public static string LogsDirectory { get { return Path.Combine( SavesRoot, "Logs" ); } }
+
+		/// <summary>Path inside the live world save folder.</summary>
+		public static string SavePath( params string[] parts )
+		{
+			string path = WorldSaveDirectory;
+
+			for ( int i = 0; i < parts.Length; ++i )
+				path = Path.Combine( path, parts[i] );
+
+			return path;
+		}
+
 		private static void CurrentDomain_UnhandledException( object sender, UnhandledExceptionEventArgs e )
 		{
 			Utility.WriteConsoleColor( ConsoleColor.Red, e.IsTerminating ? "Error:" : "Warning:" );
@@ -410,10 +472,10 @@ namespace Server
 			{
 				if( m_Service )
 				{
-					if( !Directory.Exists( "Logs" ) )
-						Directory.CreateDirectory( "Logs" );
+					if( !Directory.Exists( LogsDirectory ) )
+						Directory.CreateDirectory( LogsDirectory );
 
-					Console.SetOut( m_MultiConOut = new MultiTextWriter( new FileLogger( "Logs/Console.log" ) ) );
+					Console.SetOut( m_MultiConOut = new MultiTextWriter( new FileLogger( Path.Combine( LogsDirectory, "Console.log" ) ) ) );
 				}
 				else
 				{
@@ -433,6 +495,16 @@ namespace Server
 
 			if( BaseDirectory.Length > 0 )
 				Directory.SetCurrentDirectory( BaseDirectory );
+
+			try
+			{
+				Directory.CreateDirectory( WorldSaveDirectory );
+				Directory.CreateDirectory( BackupsDirectory );
+				Directory.CreateDirectory( LogsDirectory );
+			}
+			catch
+			{
+			}
 
 			Timer.TimerThread ttObj = new Timer.TimerThread();
 			timerThread = new Thread( new ThreadStart( ttObj.TimerMain ) );

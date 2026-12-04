@@ -6,7 +6,7 @@
 - [ ] Spell table names Flame Strike "Flamestrike" but the spell is called "Flame Strike", so its timing, mana and 35–50 roll from [[Spell Config]] never apply. One-word fix in `SpellConfig.cs`.
 - [ ] Running in place against NPCs at low stamina. See [[Stamina & Movement]].
 - [ ] Lord shield `[Absorb` drops the corpse's loot on the ground, bypassing loot rights. See [[Lord Shield]].
-- [ ] Lord shield claims live in `Saves/LordShield/Claimed.bin`, outside the world save; a restored backup can get out of step. See [[Lord Shield]].
+- [ ] Lord shield claims live in `Saves/World/LordShield/Claimed.bin`, outside the world save; a restored backup can get out of step. See [[Lord Shield]].
 
 ## Ideas
 - [ ] Test Energy Vortex and Blade Spirits going for their caster (alone, and with another player nearby).

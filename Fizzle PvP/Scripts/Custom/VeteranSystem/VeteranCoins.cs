@@ -87,7 +87,7 @@ namespace Server.Custom.VeteranSystem
 
 		private static Dictionary<int, int> m_HoursPaid = new Dictionary<int, int>();
 
-		private static string SavePath = Path.Combine( "Saves", Path.Combine( "VeteranSystem", "CoinHours.bin" ) );
+		private static string SavePath = Core.SavePath( "VeteranSystem", "CoinHours.bin" );
 
 		public static void Configure()
 		{

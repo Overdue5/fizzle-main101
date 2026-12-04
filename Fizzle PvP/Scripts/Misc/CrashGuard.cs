@@ -131,9 +131,8 @@ namespace Server.Misc
 			{
 				string timeStamp = GetTimeStamp();
 
-				string root = GetRoot();
-				string rootBackup = Combine( root, String.Format( "Backups/Crashed/{0}/", timeStamp ) );
-				string rootOrigin = Combine( root, String.Format( "Saves/" ) );
+				string rootBackup = Path.Combine( Core.BackupsDirectory, "Crashed", timeStamp );
+				string rootOrigin = Core.WorldSaveDirectory;
 
 				// Create new directories
 				CreateDirectory( rootBackup );
@@ -177,7 +176,8 @@ namespace Server.Misc
 				string timeStamp = GetTimeStamp();
 				string fileName = String.Format( "Crash {0}.log", timeStamp );
 
-				string root = GetRoot();
+				string root = Path.Combine( Core.LogsDirectory, "Crashes" );
+				CreateDirectory( root );
 				string filePath = Combine( root, fileName );
 
 				using ( StreamWriter op = new StreamWriter( filePath ) )

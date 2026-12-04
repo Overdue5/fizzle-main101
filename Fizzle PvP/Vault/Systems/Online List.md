@@ -35,7 +35,7 @@
 | Art | page 3500, top emblem 5504 (`IconArt`) in a 3500 square, gems 1209/1210, arrows 4014/4005, close 4017 | `OnlineListArt` |
 | Hues (as shown) | online names by notoriety, offline names black (1), guild tags grey, record 56 | `OnlineListArt` (set one lower in code) |
 
-Mail (subject and read flag, save version 2; older saves load with no subject) and the record count are saved in `Saves/OnlineList/Mail.bin` on every world save (outside the world save). Mail for deleted characters is dropped on load.
+Mail (subject and read flag, save version 2; older saves load with no subject) and the record count are saved in `Saves/World/OnlineList/Mail.bin` on every world save (outside the world save). Mail for deleted characters is dropped on load.
 
 ## Commands
 | Command | Who | What |

@@ -223,9 +223,9 @@ namespace Server.Items
 
 			m_SmokeSeconds = 15;
 
-			m_GuardedTownCost = 500;
+			m_GuardedTownCost = 350;
 			m_UnguardedTownCost = 750;
-			m_DungeonCost = 1000;
+			m_DungeonCost = 550;
 			m_SpecialCost = 750;
 
 			m_Delay = 10;
@@ -399,7 +399,7 @@ namespace Server.Items
 		{
 			base.Serialize( writer );
 
-			writer.Write( (int) 2 ); // version
+			writer.Write( (int) 3 ); // version
 
 			writer.Write( (int) m_SmokeSeconds ); // version 1
 
@@ -434,6 +434,13 @@ namespace Server.Items
 			m_Delay = reader.ReadInt();
 			m_MaxRange = reader.ReadInt();
 			m_UseRange = reader.ReadInt();
+
+			// Version 3: guarded towns 350, dungeons 550 on every stone saved before.
+			if ( version < 3 )
+			{
+				m_GuardedTownCost = 350;
+				m_DungeonCost = 550;
+			}
 		}
 	}
 

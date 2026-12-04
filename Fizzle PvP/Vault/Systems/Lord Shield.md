@@ -31,7 +31,7 @@ The shield is **blessed** and bound to its owner (no one else can equip or use i
 | Choice gump size | 430 × 400 | `LordShieldGump.cs` |
 | Gump frame / crest art | 9250 / 1417 | `FrameBackground` / `CrestImage` in `LordShieldGump.cs` |
 
-Claims are saved by character serial in `Saves/LordShield/Claimed.bin` (outside the world save), written on every world save.
+Claims are saved by character serial in `Saves/World/LordShield/Claimed.bin` (outside the world save), written on every world save.
 
 Wisps were made innocent, **good** creatures (fame 8,000, karma 8,000) in the same pass, so a wisp is worth 16 souls to a Chaos shield, but attacking one flags you criminal.
 

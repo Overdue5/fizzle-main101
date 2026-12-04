@@ -192,8 +192,7 @@
     <Copy SourceFiles="@(ZlibFiles)" DestinationFolder="$(OutputPath)" />
     <!-- SkipUnchangedFiles because spawn files are large and rarely change. -->
     <Copy SourceFiles="@(SpawnFiles)" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
-    <MakeDir Directories="$(OutputPath)Saves" Condition="!Exists('$(OutputPath)Saves')" />
-    <MakeDir Directories="$(OutputPath)Logs" Condition="!Exists('$(OutputPath)Logs')" />
+    <!-- Saves, backups and logs live in the top-level Saves folder (see Core.SavesRoot). -->
     <MakeDir Directories="$(OutputPath)Scripts\Output" Condition="!Exists('$(OutputPath)Scripts\Output')" />
   </Target>
 </Project>

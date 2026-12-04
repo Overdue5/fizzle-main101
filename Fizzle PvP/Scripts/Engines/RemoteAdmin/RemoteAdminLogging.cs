@@ -8,7 +8,7 @@ namespace Server.RemoteAdmin
 {
 	public class RemoteAdminLogging
 	{
-		const string LogBaseDirectory = "Logs";
+		static readonly string LogBaseDirectory = Core.LogsDirectory;
 		const string LogSubDirectory = "RemoteAdmin";
 
 		private static StreamWriter m_Output;
@@ -83,9 +83,7 @@ namespace Server.RemoteAdmin
 
 				m_Output.WriteLine( "{0}: {1}: {2}: {3}", DateTime.Now, statestr, name, text );
 
-				string path = Core.BaseDirectory;
-
-				Commands.CommandLogging.AppendPath( ref path, LogBaseDirectory );
+				string path = Core.LogsDirectory;
 				Commands.CommandLogging.AppendPath( ref path, LogSubDirectory );
 				Commands.CommandLogging.AppendPath( ref path, accesslevel );
 				path = Path.Combine( path, String.Format( "{0}.log", name ) );

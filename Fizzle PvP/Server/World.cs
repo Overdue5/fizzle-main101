@@ -49,16 +49,16 @@ namespace Server {
 		public static bool Loaded { get { return m_Loaded; } }
 		public static bool Loading { get { return m_Loading; } }
 
-		public readonly static string MobileIndexPath = Path.Combine( "Saves/Mobiles/", "Mobiles.idx" );
-		public readonly static string MobileTypesPath = Path.Combine( "Saves/Mobiles/", "Mobiles.tdb" );
-		public readonly static string MobileDataPath = Path.Combine( "Saves/Mobiles/", "Mobiles.bin" );
+		public readonly static string MobileIndexPath = Core.SavePath( "Mobiles", "Mobiles.idx" );
+		public readonly static string MobileTypesPath = Core.SavePath( "Mobiles", "Mobiles.tdb" );
+		public readonly static string MobileDataPath = Core.SavePath( "Mobiles", "Mobiles.bin" );
 
-		public readonly static string ItemIndexPath = Path.Combine( "Saves/Items/", "Items.idx" );
-		public readonly static string ItemTypesPath = Path.Combine( "Saves/Items/", "Items.tdb" );
-		public readonly static string ItemDataPath = Path.Combine( "Saves/Items/", "Items.bin" );
+		public readonly static string ItemIndexPath = Core.SavePath( "Items", "Items.idx" );
+		public readonly static string ItemTypesPath = Core.SavePath( "Items", "Items.tdb" );
+		public readonly static string ItemDataPath = Core.SavePath( "Items", "Items.bin" );
 
-		public readonly static string GuildIndexPath = Path.Combine( "Saves/Guilds/", "Guilds.idx" );
-		public readonly static string GuildDataPath = Path.Combine( "Saves/Guilds/", "Guilds.bin" );
+		public readonly static string GuildIndexPath = Core.SavePath( "Guilds", "Guilds.idx" );
+		public readonly static string GuildDataPath = Core.SavePath( "Guilds", "Guilds.bin" );
 
 		public static void NotifyDiskWriteComplete()
 		{
@@ -1098,14 +1098,14 @@ namespace Server {
 		}
 
 		private static void SaveIndex<T>( List<T> list, string path ) where T : IEntityEntry {
-			if ( !Directory.Exists( "Saves/Mobiles/" ) )
-				Directory.CreateDirectory( "Saves/Mobiles/" );
+			if ( !Directory.Exists( Core.SavePath( "Mobiles" ) ) )
+				Directory.CreateDirectory( Core.SavePath( "Mobiles" ) );
 
-			if ( !Directory.Exists( "Saves/Items/" ) )
-				Directory.CreateDirectory( "Saves/Items/" );
+			if ( !Directory.Exists( Core.SavePath( "Items" ) ) )
+				Directory.CreateDirectory( Core.SavePath( "Items" ) );
 
-			if ( !Directory.Exists( "Saves/Guilds/" ) )
-				Directory.CreateDirectory( "Saves/Guilds/" );
+			if ( !Directory.Exists( Core.SavePath( "Guilds" ) ) )
+				Directory.CreateDirectory( Core.SavePath( "Guilds" ) );
 
 			using ( FileStream idx = new FileStream( path, FileMode.Create, FileAccess.Write, FileShare.None ) ) {
 				BinaryWriter idxWriter = new BinaryWriter( idx );
@@ -1156,12 +1156,12 @@ namespace Server {
 
 			Stopwatch watch = Stopwatch.StartNew();
 
-			if ( !Directory.Exists( "Saves/Mobiles/" ) )
-				Directory.CreateDirectory( "Saves/Mobiles/" );
-			if ( !Directory.Exists( "Saves/Items/" ) )
-				Directory.CreateDirectory( "Saves/Items/" );
-			if ( !Directory.Exists( "Saves/Guilds/" ) )
-				Directory.CreateDirectory( "Saves/Guilds/" );
+			if ( !Directory.Exists( Core.SavePath( "Mobiles" ) ) )
+				Directory.CreateDirectory( Core.SavePath( "Mobiles" ) );
+			if ( !Directory.Exists( Core.SavePath( "Items" ) ) )
+				Directory.CreateDirectory( Core.SavePath( "Items" ) );
+			if ( !Directory.Exists( Core.SavePath( "Guilds" ) ) )
+				Directory.CreateDirectory( Core.SavePath( "Guilds" ) );
 
 
 			/*using ( SaveMetrics metrics = new SaveMetrics() ) {*/

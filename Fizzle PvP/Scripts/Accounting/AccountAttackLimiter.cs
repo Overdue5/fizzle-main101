@@ -70,7 +70,7 @@ namespace Server.Accounting
 
 			if ( accessLog.Counts >= 3 ) {
 				try {
-					using ( StreamWriter op = new StreamWriter( "throttle.log", true ) ) {
+					using ( StreamWriter op = new StreamWriter( Path.Combine( Core.LogsDirectory, "throttle.log" ), true ) ) {
 						op.WriteLine(
 							"{0}\t{1}\t{2}",
 							DateTime.Now,

@@ -9,9 +9,9 @@ Code: `Scripts/Custom/Stones/`
 
 | Property (`[props`) | Default |
 |---|---|
-| GuardedTownCost | 500 gp |
+| GuardedTownCost | 350 gp |
 | UnguardedTownCost | 750 gp |
-| DungeonCost | 1000 gp |
+| DungeonCost | 550 gp |
 | SpecialCost | 750 gp |
 | Delay | 10 s |
 | MaxRange (allowed wander) | 5 tiles |

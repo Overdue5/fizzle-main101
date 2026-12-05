@@ -98,6 +98,10 @@ namespace Server.Mobiles
                     armor.Resource = CraftResource.Bronze;
                     armor.Hue = CraftResources.GetHue( CraftResource.Bronze );
                     break;
+                case BlackthornArmorSet.Standard:
+                    // The mage's plate: Guarding on every piece, worn and dropped.
+                    armor.ProtectionLevel = ArmorProtectionLevel.Guarding;
+                    break;
             }
 
             return armor;
@@ -337,6 +341,23 @@ namespace Server.Mobiles
 
             Wear( new FullSpellbook() ); // carried in hand, never drops
             PackItem( new BagOfReagents( 50 ) ); // lootable
+        }
+
+        // Chance the dropped spellbook is full; otherwise it is half (circles 1-4).
+        public static double FullSpellbookChance = 0.5;
+
+        public override void OnDeath( Container c )
+        {
+            base.OnDeath( c );
+
+            // Every mage drops a spellbook: half (first 32 spells) or full.
+            if ( c != null )
+            {
+                if ( Utility.RandomDouble() < FullSpellbookChance )
+                    c.DropItem( new FullSpellbook() );
+                else
+                    c.DropItem( new Spellbook( 0xFFFFFFFFUL ) );
+            }
         }
 
         public BlackthornMage( Serial serial ) : base( serial ) { }

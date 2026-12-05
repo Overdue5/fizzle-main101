@@ -20,12 +20,14 @@ Setting the level with `[props` paints the hue; changing it away clears that hue
 |---|---|---|
 | `OldBonusKeepChance` | 50 (out of 100) chance a level above 1 is kept | `Scripts/Misc/LootPack.cs` |
 | `LegendaryVanqChance` | 33 (out of 100) chance a Vanquishing loot roll becomes Legendary Vanquishing (and a Silver/Golden roll becomes Golden) | `Scripts/Misc/LootPack.cs` |
+| `DamageLevelChance` | 70 (out of 100) chance a magic weapon gets a damage level (stock 60) | `Scripts/Misc/LootPack.cs` |
+| `DamageKeepChance` | 60 (out of 100) chance a damage level above Ruin is kept, also used for the Silver/Golden roll (other properties use `OldBonusKeepChance` 50) | `Scripts/Misc/LootPack.cs` |
 | `SilverGoldenLoot` | true: Silver and Golden can drop | `Scripts/Misc/LootPack.cs` |
 | `SilverUndeadBonusPercent` | 25 (extra damage % vs undead) | `Scripts/Misc/CombatConfig.cs` (`[combat`) |
 | `GoldenCriticalChance` | 0.25 (devastating blow chance with Golden; normal weapons 3%) | `Scripts/Misc/CombatConfig.cs` (`[combat`) |
 | `SilverHue` / `GoldenHue` | 2337 / 2369 | `BaseWeapon` |
 | Damage bonus | Ruin +1, Might +3, Force +5, Power +7, Vanq +9, Silver +9, Legendary Vanq +14, Golden +14 | `BaseWeapon.GetBaseDamage` |
-| Weapon property chance | accuracy 80%, damage 60%, durability 40%, silver slayer 5% (does nothing: slayers are disabled, see [[Combat Config]]) | `LootPack.Mutate` |
+| Weapon property chance | accuracy 80%, damage 70%, durability 40%, silver slayer 5% (does nothing: slayers are disabled, see [[Combat Config]]) | `LootPack.Mutate` |
 | Armor property chance | protection 80%, durability 40% | `LootPack.Mutate` |
 | Weapon turns into a FireHorn | 1% | `LootPack.Mutate` |
 | Magic item type weights | armor 4, weapon 3, bow 1, shield 1, jewel 1 | `OldMagicItems` |
@@ -44,7 +46,7 @@ Setting the level with `[props` paints the hue; changing it away clears that hue
 | 70–100 | 50% | 8.1% | 23% | 13% | 6.5% |
 | 80–100 | 50% | — | 21% | 19% | 9.5% |
 
-For damage, Lv5 splits into Vanquishing (2/3) and Legendary Vanquishing (1/3): from an 80–100 roll a magic weapon is about 3.8% Vanq and 1.9% Legendary.
+Damage levels use a 60% keep chance instead of 50%, so their Lv2–Lv5 odds are 1.2× the table above. For damage, Lv5 splits into Vanquishing (2/3) and Legendary Vanquishing (1/3). From an 80–100 roll a magic weapon is about 5.4% Vanq, 2.6% Legendary, 4.7% Silver and 2.3% Golden.
 
 ### Magic item rolls per creature tier
 | Tier | Rolls (chance, range) |

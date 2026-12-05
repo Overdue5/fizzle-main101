@@ -622,11 +622,23 @@ namespace Server
 		// and Golden as often as Legendary Vanq. Off switch for both.
 		public static bool SilverGoldenLoot = true;
 
+		// Fizzle: weapon damage levels are a little more common than the other
+		// properties. Chance (out of 100) a magic weapon gets a damage level at
+		// all (stock 60), and chance a damage level above Ruin is kept (the
+		// others use OldBonusKeepChance). Also used for the Silver/Golden roll.
+		public static int DamageLevelChance = 70;
+		public static int DamageKeepChance = 60;
+
 		private int GetRandomOldBonus()
+		{
+			return GetRandomOldBonus( OldBonusKeepChance );
+		}
+
+		private int GetRandomOldBonus( int keepChance )
 		{
 			int level = GetRandomOldBonusLevel();
 
-			if ( level > 1 && OldBonusKeepChance <= Utility.Random( 100 ) )
+			if ( level > 1 && keepChance <= Utility.Random( 100 ) )
 				return 1;
 
 			return level;
@@ -703,13 +715,13 @@ namespace Server
 							if ( 80 > Utility.Random( 100 ) )
 								weapon.AccuracyLevel = (WeaponAccuracyLevel)GetRandomOldBonus();
 
-							if ( 60 > Utility.Random( 100 ) )
+							if ( DamageLevelChance > Utility.Random( 100 ) )
 							{
-								weapon.DamageLevel = (WeaponDamageLevel)GetRandomOldBonus();
+								weapon.DamageLevel = (WeaponDamageLevel)GetRandomOldBonus( DamageKeepChance );
 
 								if ( weapon.DamageLevel == WeaponDamageLevel.Vanq && LegendaryVanqChance > Utility.Random( 100 ) )
 									weapon.DamageLevel = WeaponDamageLevel.LegendaryVanq;
-								else if ( weapon.DamageLevel != WeaponDamageLevel.Vanq && SilverGoldenLoot && GetRandomOldBonus() == (int)WeaponDamageLevel.Vanq )
+								else if ( weapon.DamageLevel != WeaponDamageLevel.Vanq && SilverGoldenLoot && GetRandomOldBonus( DamageKeepChance ) == (int)WeaponDamageLevel.Vanq )
 									weapon.DamageLevel = LegendaryVanqChance > Utility.Random( 100 ) ? WeaponDamageLevel.Golden : WeaponDamageLevel.Silver;
 							}
 

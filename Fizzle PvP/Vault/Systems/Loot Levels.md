@@ -9,13 +9,23 @@ Levels: 1 Ruin / Accurate / Defense, 2 Might / Surpassingly / Guarding, 3 Force 
 
 **Legendary Vanquishing** (Fizzle, weapons only): +14 damage (Vanquishing is +9). When a loot damage roll lands on Vanquishing, 33% of the time it becomes Legendary instead, so Legendary is half as common as Vanq. Only monster loot can make it; chests, quests and spawners top out at Vanquishing.
 
+**Silver** and **Golden** (Fizzle, weapons only, monster loot only). A weapon whose damage roll isn't Vanquishing gets a second roll made the same way; if that lands on level 5 it becomes Golden 33% of the time, Silver otherwise. So Silver is about as common as Vanq and Golden as Legendary Vanq.
+- **Silver**: Vanquishing damage (+9), +50% damage to undead monsters and NPCs (the old silver slayer list), hue **2337**, label "(silver)".
+- **Golden**: Legendary Vanquishing damage (+14), +5% critical hit chance on top of the normal Sphere chance, hue **2369**, label "(golden)".
+
+Setting the level with `[props` paints the hue; changing it away clears that hue unless the weapon was re-dyed.
+
 ## Settings & numbers
 | Setting | Value | Where |
 |---|---|---|
 | `OldBonusKeepChance` | 50 (out of 100) chance a level above 1 is kept | `Scripts/Misc/LootPack.cs` |
-| `LegendaryVanqChance` | 33 (out of 100) chance a Vanquishing loot roll becomes Legendary Vanquishing | `Scripts/Misc/LootPack.cs` |
-| Damage bonus | Ruin +1, Might +3, Force +5, Power +7, Vanq +9, Legendary Vanq +14 | `BaseWeapon.GetBaseDamage` |
-| Weapon property chance | accuracy 80%, damage 60%, durability 40%, silver slayer 5% | `LootPack.Mutate` |
+| `LegendaryVanqChance` | 33 (out of 100) chance a Vanquishing loot roll becomes Legendary Vanquishing (and a Silver/Golden roll becomes Golden) | `Scripts/Misc/LootPack.cs` |
+| `SilverGoldenLoot` | true: Silver and Golden can drop | `Scripts/Misc/LootPack.cs` |
+| `SilverUndeadBonusPercent` | 50 (extra damage % vs undead) | `Scripts/Misc/CombatConfig.cs` (`[combat`) |
+| `GoldenCriticalBonus` | 0.05 (added to crit chance) | `Scripts/Misc/CombatConfig.cs` (`[combat`) |
+| `SilverHue` / `GoldenHue` | 2337 / 2369 | `BaseWeapon` |
+| Damage bonus | Ruin +1, Might +3, Force +5, Power +7, Vanq +9, Silver +9, Legendary Vanq +14, Golden +14 | `BaseWeapon.GetBaseDamage` |
+| Weapon property chance | accuracy 80%, damage 60%, durability 40%, silver slayer 5% (does nothing: slayers are disabled, see [[Combat Config]]) | `LootPack.Mutate` |
 | Armor property chance | protection 80%, durability 40% | `LootPack.Mutate` |
 | Weapon turns into a FireHorn | 1% | `LootPack.Mutate` |
 | Magic item type weights | armor 4, weapon 3, bow 1, shield 1, jewel 1 | `OldMagicItems` |
@@ -49,9 +59,9 @@ For damage, Lv5 splits into Vanquishing (2/3) and Legendary Vanquishing (1/3): f
 
 ## Files
 - `Scripts/Misc/LootPack.cs`
-- `Scripts/Items/Weapons/WeaponEnums.cs` (`WeaponDamageLevel.LegendaryVanq`)
+- `Scripts/Items/Weapons/WeaponEnums.cs` (`WeaponDamageLevel.LegendaryVanq`, `Silver`, `Golden`)
 - `Scripts/Items/Weapons/BaseWeapon.cs` (damage, save clamp, label)
-- `Scripts/Custom/ItemName.cs` ("legendary vanquishing" label text)
+- `Scripts/Custom/ItemName.cs` ("legendary vanquishing", "silver", "golden" label text)
 
 ## Known issues
 - [ ] Treasure chests, treasure map chests and paragon chests set levels with their own code, so the halving doesn't apply to them.

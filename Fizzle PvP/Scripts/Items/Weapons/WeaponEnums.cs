@@ -29,7 +29,9 @@ namespace Server.Items
 		Force,
 		Power,
 		Vanq,
-		LegendaryVanq // Fizzle: +14 damage, loot only (see LootPack.LegendaryVanqChance)
+		LegendaryVanq, // Fizzle: +14 damage, loot only (see LootPack.LegendaryVanqChance)
+		Silver,        // Fizzle: Vanq damage, extra vs undead, hue 2337, as rare as Vanq
+		Golden         // Fizzle: Legendary Vanq damage, extra crit chance, hue 2369, as rare as Legendary Vanq
 	}
 
 	public enum WeaponAccuracyLevel

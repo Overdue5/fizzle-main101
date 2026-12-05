@@ -287,18 +287,29 @@ namespace Server.Items
 			set{ m_Crafter = value; InvalidateProperties(); }
 		}
 
+		/// <summary>
+		/// DISABLED on Fizzle PvP: we don't want slayer weapons on this shard.
+		/// While false, Slayer and Slayer2 always read as None and can't be set,
+		/// so no slayer weapon drops in loot, gets crafted, comes from quests or
+		/// spawners, gets a slayer bonus in combat or shows a slayer name.
+		/// Slayers already saved on old weapons are kept in the save (not
+		/// wiped), so setting this back to true brings them back. The slayer
+		/// code itself is left in place on purpose.
+		/// </summary>
+		public static readonly bool SlayersEnabled = false;
+
 		[CommandProperty( AccessLevel.GameMaster )]
 		public SlayerName Slayer
 		{
-			get{ return m_Slayer; }
-			set{ m_Slayer = value; InvalidateProperties(); }
+			get{ return SlayersEnabled ? m_Slayer : SlayerName.None; }
+			set{ if ( !SlayersEnabled ) return; m_Slayer = value; InvalidateProperties(); }
 		}
 
 		[CommandProperty( AccessLevel.GameMaster )]
 		public SlayerName Slayer2
 		{
-			get { return m_Slayer2; }
-			set { m_Slayer2 = value; InvalidateProperties(); }
+			get { return SlayersEnabled ? m_Slayer2 : SlayerName.None; }
+			set { if ( !SlayersEnabled ) return; m_Slayer2 = value; InvalidateProperties(); }
 		}
 
 		[CommandProperty( AccessLevel.GameMaster )]
@@ -312,7 +323,73 @@ namespace Server.Items
 		public WeaponDamageLevel DamageLevel
 		{
 			get{ return m_DamageLevel; }
-			set{ m_DamageLevel = value; InvalidateProperties(); }
+			set
+			{
+				WeaponDamageLevel old = m_DamageLevel;
+				m_DamageLevel = value;
+
+				// Silver and Golden weapons carry their own colour. Switching away
+				// clears it again, but only if nobody re-dyed the weapon since.
+				int oldHue = GetDamageLevelHue( old );
+				int newHue = GetDamageLevelHue( value );
+
+				if ( newHue != 0 )
+					Hue = newHue;
+				else if ( oldHue != 0 && Hue == oldHue )
+					Hue = 0;
+
+				InvalidateProperties();
+			}
+		}
+
+		public const int SilverHue = 2337;
+		public const int GoldenHue = 2369;
+
+		/// <summary>The hue a damage level forces on the weapon, or 0 for none.</summary>
+		public static int GetDamageLevelHue( WeaponDamageLevel level )
+		{
+			switch ( level )
+			{
+				case WeaponDamageLevel.Silver:	return SilverHue;
+				case WeaponDamageLevel.Golden:	return GoldenHue;
+				default:						return 0;
+			}
+		}
+
+		/// <summary>
+		/// Silver hits like Vanquishing, Golden like Legendary Vanquishing; every
+		/// other level is itself.
+		/// </summary>
+		public static WeaponDamageLevel GetDamageTier( WeaponDamageLevel level )
+		{
+			switch ( level )
+			{
+				case WeaponDamageLevel.Silver:	return WeaponDamageLevel.Vanq;
+				case WeaponDamageLevel.Golden:	return WeaponDamageLevel.LegendaryVanq;
+				default:						return level;
+			}
+		}
+
+		/// <summary>Critical hit chance with this weapon: the Sphere chance, plus more for Golden.</summary>
+		public virtual double GetCriticalChance()
+		{
+			double chance = Server.Misc.CombatConfig.SphereCriticalChance;
+
+			if ( m_DamageLevel == WeaponDamageLevel.Golden )
+				chance += Server.Misc.CombatConfig.GoldenCriticalBonus;
+
+			return chance;
+		}
+
+		private static SlayerEntry m_UndeadCheck;
+
+		/// <summary>True for undead monsters and NPCs (the old silver slayer list).</summary>
+		public static bool IsUndead( Mobile m )
+		{
+			if ( m_UndeadCheck == null )
+				m_UndeadCheck = SlayerGroup.GetEntryByName( SlayerName.Silver );
+
+			return m_UndeadCheck != null && m_UndeadCheck.Slays( m );
 		}
 
 		[CommandProperty( AccessLevel.GameMaster )]
@@ -1524,7 +1601,7 @@ namespace Server.Items
 			if ( Core.AOS )
 				return AbsorbDamageAOS( attacker, defender, damage );
 
-			if ( Server.Misc.CombatConfig.SphereCriticalChance > 0.0 || ( Server.Misc.CombatConfig.UseSphereArmorAbsorb && defender is PlayerMobile ) )
+			if ( GetCriticalChance() > 0.0 || ( Server.Misc.CombatConfig.UseSphereArmorAbsorb && defender is PlayerMobile ) )
 				return AbsorbDamageSphere( attacker, defender, damage );
 
 			BaseShield shield = defender.FindItemOnLayer( Layer.TwoHanded ) as BaseShield;
@@ -1589,7 +1666,7 @@ namespace Server.Items
 		/// </summary>
 		public virtual int AbsorbDamageSphere( Mobile attacker, Mobile defender, int damage )
 		{
-			if ( Server.Misc.CombatConfig.SphereCriticalChance > Utility.RandomDouble() )
+			if ( GetCriticalChance() > Utility.RandomDouble() )
 			{
 				damage = (int)( MaxDamage + ( GetDamageLevelBonus() / 2.0 ) );
 			}
@@ -1873,8 +1950,15 @@ namespace Server.Items
 				percentageBonus += Server.Misc.CombatConfig.SlayerBonusPercent;
 			}
 
-			if ( defender is PlayerMobile && ( m_Slayer == SlayerName.Silver || m_Slayer2 == SlayerName.Silver ) )
+			if ( defender is PlayerMobile && ( Slayer == SlayerName.Silver || Slayer2 == SlayerName.Silver ) )
 				percentageBonus += Server.Misc.CombatConfig.SilverVersusPlayerPercent;
+
+			// Silver damage level: extra damage to undead monsters and NPCs.
+			if ( m_DamageLevel == WeaponDamageLevel.Silver && IsUndead( defender ) )
+			{
+				defender.FixedEffect( 0x37B9, 10, 5 );
+				percentageBonus += Server.Misc.CombatConfig.SilverUndeadBonusPercent;
+			}
 
 			if ( !attacker.Player )
 			{
@@ -1923,7 +2007,7 @@ namespace Server.Items
 
 			TransformContext context = TransformationSpellHelper.GetContext( defender );
 
-			if( (m_Slayer == SlayerName.Silver || m_Slayer2 == SlayerName.Silver) && context != null && context.Spell is NecromancerSpell && context.Type != typeof( HorrificBeastSpell ) )
+			if( (Slayer == SlayerName.Silver || Slayer2 == SlayerName.Silver) && context != null && context.Spell is NecromancerSpell && context.Type != typeof( HorrificBeastSpell ) )
 			{
 				// Every necromancer transformation other than horrific beast takes an additional 25% damage
 				percentageBonus += 25;
@@ -2627,10 +2711,12 @@ namespace Server.Items
 			if ( m_DamageLevel == WeaponDamageLevel.Regular )
 				return 0;
 
-			if ( m_DamageLevel == WeaponDamageLevel.LegendaryVanq )
+			WeaponDamageLevel tier = GetDamageTier( m_DamageLevel );
+
+			if ( tier == WeaponDamageLevel.LegendaryVanq )
 				return 14;
 
-			return (int)( ( Server.Misc.CombatConfig.DamageLevelStep * (int)m_DamageLevel ) - Server.Misc.CombatConfig.DamageLevelOffset + 0.0001 );
+			return (int)( ( Server.Misc.CombatConfig.DamageLevelStep * (int)tier ) - Server.Misc.CombatConfig.DamageLevelOffset + 0.0001 );
 		}
 
 		public virtual double GetBonus( double value, double scalar, double threshold, double offset )
@@ -2672,7 +2758,7 @@ namespace Server.Items
 				case WeaponQuality.Exceptional:	bonus += 20; break;
 			}
 
-			switch ( m_DamageLevel )
+			switch ( GetDamageTier( m_DamageLevel ) )
 			{
 				case WeaponDamageLevel.Ruin:	bonus += 15; break;
 				case WeaponDamageLevel.Might:	bonus += 20; break;
@@ -3163,7 +3249,7 @@ namespace Server.Items
 					{
 						m_DamageLevel = (WeaponDamageLevel)reader.ReadInt();
 
-						if ( m_DamageLevel > WeaponDamageLevel.LegendaryVanq )
+						if ( m_DamageLevel > WeaponDamageLevel.Golden )
 							m_DamageLevel = WeaponDamageLevel.Ruin;
 					}
 
@@ -3666,16 +3752,16 @@ namespace Server.Items
 			if ( m_Poison != null && m_PoisonCharges > 0 )
 				list.Add( 1062412 + m_Poison.Level, m_PoisonCharges.ToString() );
 
-			if( m_Slayer != SlayerName.None )
+			if( Slayer != SlayerName.None )
 			{
-				SlayerEntry entry = SlayerGroup.GetEntryByName( m_Slayer );
+				SlayerEntry entry = SlayerGroup.GetEntryByName( Slayer );
 				if( entry != null )
 					list.Add( entry.Title );
 			}
 
-			if( m_Slayer2 != SlayerName.None )
+			if( Slayer2 != SlayerName.None )
 			{
-				SlayerEntry entry = SlayerGroup.GetEntryByName( m_Slayer2 );
+				SlayerEntry entry = SlayerGroup.GetEntryByName( Slayer2 );
 				if( entry != null )
 					list.Add( entry.Title );
 			}
@@ -3899,16 +3985,16 @@ namespace Server.Items
 
 			if ( m_Identified || from.AccessLevel >= AccessLevel.GameMaster )
 			{
-				if( m_Slayer != SlayerName.None )
+				if( Slayer != SlayerName.None )
 				{
-					SlayerEntry entry = SlayerGroup.GetEntryByName( m_Slayer );
+					SlayerEntry entry = SlayerGroup.GetEntryByName( Slayer );
 					if( entry != null )
 						attrs.Add( new EquipInfoAttribute( entry.Title ) );
 				}
 
-				if( m_Slayer2 != SlayerName.None )
+				if( Slayer2 != SlayerName.None )
 				{
-					SlayerEntry entry = SlayerGroup.GetEntryByName( m_Slayer2 );
+					SlayerEntry entry = SlayerGroup.GetEntryByName( Slayer2 );
 					if( entry != null )
 						attrs.Add( new EquipInfoAttribute( entry.Title ) );
 				}
@@ -3918,13 +4004,17 @@ namespace Server.Items
 
 				if ( m_DamageLevel == WeaponDamageLevel.LegendaryVanq )
 					attrs.Add( new EquipInfoAttribute( Server.Misc.ItemName.LegendaryVanquishingNumber ) );
+				else if ( m_DamageLevel == WeaponDamageLevel.Silver )
+					attrs.Add( new EquipInfoAttribute( Server.Misc.ItemName.SilverNumber ) );
+				else if ( m_DamageLevel == WeaponDamageLevel.Golden )
+					attrs.Add( new EquipInfoAttribute( Server.Misc.ItemName.GoldenNumber ) );
 				else if ( m_DamageLevel != WeaponDamageLevel.Regular )
 					attrs.Add( new EquipInfoAttribute( 1038015 + (int)m_DamageLevel ) );
 
 				if ( m_AccuracyLevel != WeaponAccuracyLevel.Regular )
 					attrs.Add( new EquipInfoAttribute( 1038010 + (int)m_AccuracyLevel ) );
 			}
-			else if( m_Slayer != SlayerName.None || m_Slayer2 != SlayerName.None || m_DurabilityLevel != WeaponDurabilityLevel.Regular || m_DamageLevel != WeaponDamageLevel.Regular || m_AccuracyLevel != WeaponAccuracyLevel.Regular )
+			else if( Slayer != SlayerName.None || Slayer2 != SlayerName.None || m_DurabilityLevel != WeaponDurabilityLevel.Regular || m_DamageLevel != WeaponDamageLevel.Regular || m_AccuracyLevel != WeaponAccuracyLevel.Regular )
 				attrs.Add( new EquipInfoAttribute( 1038000 ) ); // Unidentified
 
 			// Poison charges are emitted as their own line above the name, in LabelLootTypeTo.

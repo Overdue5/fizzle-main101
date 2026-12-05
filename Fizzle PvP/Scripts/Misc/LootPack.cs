@@ -617,6 +617,11 @@ namespace Server
 		// Legendary Vanquishing instead. 33 = Legendary is half as common as Vanq.
 		public static int LegendaryVanqChance = 33;
 
+		// Fizzle: Silver and Golden damage levels get their own roll, made the
+		// same way as the Vanquishing one, so Silver turns up as often as Vanq
+		// and Golden as often as Legendary Vanq. Off switch for both.
+		public static bool SilverGoldenLoot = true;
+
 		private int GetRandomOldBonus()
 		{
 			int level = GetRandomOldBonusLevel();
@@ -704,11 +709,15 @@ namespace Server
 
 								if ( weapon.DamageLevel == WeaponDamageLevel.Vanq && LegendaryVanqChance > Utility.Random( 100 ) )
 									weapon.DamageLevel = WeaponDamageLevel.LegendaryVanq;
+								else if ( weapon.DamageLevel != WeaponDamageLevel.Vanq && SilverGoldenLoot && GetRandomOldBonus() == (int)WeaponDamageLevel.Vanq )
+									weapon.DamageLevel = LegendaryVanqChance > Utility.Random( 100 ) ? WeaponDamageLevel.Golden : WeaponDamageLevel.Silver;
 							}
 
 							if ( 40 > Utility.Random( 100 ) )
 								weapon.DurabilityLevel = (WeaponDurabilityLevel)GetRandomOldBonus();
 
+							// Slayers are disabled on Fizzle PvP (we don't want them here), so these two
+							// rolls do nothing. See BaseWeapon.SlayersEnabled.
 							if ( 5 > Utility.Random( 100 ) )
 								weapon.Slayer = SlayerName.Silver;
 

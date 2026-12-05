@@ -66,7 +66,7 @@ Tab **Sphere**. All off / stock by default; the **INX 2** preset turns them on. 
 | INX weapon table | false | true | Weapons use INX damage, swing time and str. See [[INX Weapon Table]] |
 | Flat weapon damage | false | true | Damage = weapon roll + damage level. No str, tactics, anatomy, lumberjacking, quality or durability modifiers |
 | Damage level step / offset | 2.0 / 1.0 | 2.2 / 1.0 | Level bonus = step × level − offset, truncated. Stock Ruin +1 … Vanq +9; INX Vanq +10. Legendary Vanq always +14 |
-| Slayer bonus | 100% | 100% (INX is 25%) | Extra damage for a slayer vs its creature type |
+| Slayer bonus | 100% | 100% (INX is 25%) | Extra damage for a slayer vs its creature type. **Unused: slayers are disabled** (`BaseWeapon.SlayersEnabled = false`) |
 | Silver vs players | 0% | 0% (INX is −25%) | Silver weapons against players |
 | Sphere armor absorb | false | true | A player's **total** armor rating soaks AR/4.3 to AR/2.4 per hit; the struck piece still takes wear. Creatures keep stock absorption |
 | Low absorb chance / divisor | 0.2 / 1.5 | same | 20% of hits only absorb two thirds of the roll |

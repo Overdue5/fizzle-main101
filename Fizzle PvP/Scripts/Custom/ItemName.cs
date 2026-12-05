@@ -37,10 +37,14 @@ namespace Server.Misc
 		/// never collide with a real string table entry.
 		/// </summary>
 		public const int LegendaryVanquishingNumber = -1038021;
+		public const int SilverNumber = -1038022;
+		public const int GoldenNumber = -1038023;
 
 		private static readonly Dictionary<int, string> m_CustomWords = new Dictionary<int, string>()
 		{
-			{ LegendaryVanquishingNumber, "legendary vanquishing" }
+			{ LegendaryVanquishingNumber, "legendary vanquishing" },
+			{ SilverNumber, "silver" },
+			{ GoldenNumber, "golden" }
 		};
 
 		/// <summary>

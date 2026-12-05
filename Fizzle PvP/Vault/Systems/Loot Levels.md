@@ -10,8 +10,8 @@ Levels: 1 Ruin / Accurate / Defense, 2 Might / Surpassingly / Guarding, 3 Force 
 **Legendary Vanquishing** (Fizzle, weapons only): +14 damage (Vanquishing is +9). When a loot damage roll lands on Vanquishing, 33% of the time it becomes Legendary instead, so Legendary is half as common as Vanq. Only monster loot can make it; chests, quests and spawners top out at Vanquishing.
 
 **Silver** and **Golden** (Fizzle, weapons only, monster loot only). A weapon whose damage roll isn't Vanquishing gets a second roll made the same way; if that lands on level 5 it becomes Golden 33% of the time, Silver otherwise. So Silver is about as common as Vanq and Golden as Legendary Vanq.
-- **Silver**: Vanquishing damage (+9), +50% damage to undead monsters and NPCs (the old silver slayer list), hue **2337**, label "(silver)".
-- **Golden**: Legendary Vanquishing damage (+14), +5% critical hit chance on top of the normal Sphere chance, hue **2369**, label "(golden)".
+- **Silver**: Vanquishing damage (+9), +25% damage to undead monsters and NPCs (the old silver slayer list), hue **2337**, label "(silver)".
+- **Golden**: Legendary Vanquishing damage (+14), 25% critical hit chance (instead of the normal 5%), hue **2369**, label "(golden)".
 
 Setting the level with `[props` paints the hue; changing it away clears that hue unless the weapon was re-dyed.
 
@@ -21,8 +21,8 @@ Setting the level with `[props` paints the hue; changing it away clears that hue
 | `OldBonusKeepChance` | 50 (out of 100) chance a level above 1 is kept | `Scripts/Misc/LootPack.cs` |
 | `LegendaryVanqChance` | 33 (out of 100) chance a Vanquishing loot roll becomes Legendary Vanquishing (and a Silver/Golden roll becomes Golden) | `Scripts/Misc/LootPack.cs` |
 | `SilverGoldenLoot` | true: Silver and Golden can drop | `Scripts/Misc/LootPack.cs` |
-| `SilverUndeadBonusPercent` | 50 (extra damage % vs undead) | `Scripts/Misc/CombatConfig.cs` (`[combat`) |
-| `GoldenCriticalBonus` | 0.05 (added to crit chance) | `Scripts/Misc/CombatConfig.cs` (`[combat`) |
+| `SilverUndeadBonusPercent` | 25 (extra damage % vs undead) | `Scripts/Misc/CombatConfig.cs` (`[combat`) |
+| `GoldenCriticalChance` | 0.25 (crit chance with Golden; used if higher than the normal chance) | `Scripts/Misc/CombatConfig.cs` (`[combat`) |
 | `SilverHue` / `GoldenHue` | 2337 / 2369 | `BaseWeapon` |
 | Damage bonus | Ruin +1, Might +3, Force +5, Power +7, Vanq +9, Silver +9, Legendary Vanq +14, Golden +14 | `BaseWeapon.GetBaseDamage` |
 | Weapon property chance | accuracy 80%, damage 60%, durability 40%, silver slayer 5% (does nothing: slayers are disabled, see [[Combat Config]]) | `LootPack.Mutate` |

@@ -370,13 +370,13 @@ namespace Server.Items
 			}
 		}
 
-		/// <summary>Critical hit chance with this weapon: the Sphere chance, plus more for Golden.</summary>
+		/// <summary>Critical hit chance with this weapon: the Sphere chance, or 25% for Golden.</summary>
 		public virtual double GetCriticalChance()
 		{
 			double chance = Server.Misc.CombatConfig.SphereCriticalChance;
 
 			if ( m_DamageLevel == WeaponDamageLevel.Golden )
-				chance += Server.Misc.CombatConfig.GoldenCriticalBonus;
+				chance = Math.Max( chance, Server.Misc.CombatConfig.GoldenCriticalChance );
 
 			return chance;
 		}

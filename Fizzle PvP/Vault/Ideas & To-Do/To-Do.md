@@ -43,3 +43,4 @@
 - [x] Idea: Wall of Stone placed on a blue player makes the caster criminal (walls currently skip occupied tiles). See [[Field Spells]]. Done: town field crime.
 - [ ] Metals: mining carts, supply bags, BOD rewards and coloured anvils only know the stock metals (see [[Metals & Ores]]).
 - [ ] Test Silver and Golden weapons in game: `[props` DamageLevel = Silver / Golden, check hue 2337 / 2369, label, extra damage on a skeleton (Silver) and more devastating blows (Golden). Decide if +25% undead and 25% devastating blows feel right. See [[Loot Levels]].
+- [ ] Test Blackthorn's Army in game: gear locked, 25% armor-piece drop, rusty/old copper names and hue 1455. See [[Blackthorn's Army]].

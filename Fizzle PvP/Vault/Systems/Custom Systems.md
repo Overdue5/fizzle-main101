@@ -18,6 +18,7 @@ Everything under `Scripts/Custom/`, plus the custom config files in `Scripts/Mis
 | Metals | Metal table: skill and AR for all 27 ores | [[Metals & Ores]] |
 | BloodyBandage | Bloody bandage left after a successful bandage | [[Bandage Config#Bloody bandages]] |
 | Menus | Old-style craft / polymorph / summon / release menus | [[Old-Style Menus]] |
+| Monsters/BlackthornsArmy | Dragon-strength Blackthorn warriors, archers and mages; every kill drops one or two pieces of their plate | [[Blackthorn's Army]] |
 | Monsters/WindMonsters | Ten trade-themed wind soul monsters and their decaying drops | [[Wind Souls]] |
 | Mounts | Earth & Frost steeds | [[Admin Tools#Earth & Frost Steeds]] |
 | Mounts/Ethereal | The six ethereal mounts (Horse, Llama, Ostard, Zostrich, Polarbear, Beetle) | [[Ethereal Mounts]] |

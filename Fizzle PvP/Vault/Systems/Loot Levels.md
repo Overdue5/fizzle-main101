@@ -11,7 +11,7 @@ Levels: 1 Ruin / Accurate / Defense, 2 Might / Surpassingly / Guarding, 3 Force 
 
 **Silver** and **Golden** (Fizzle, weapons only, monster loot only). A weapon whose damage roll isn't Vanquishing gets a second roll made the same way; if that lands on level 5 it becomes Golden 33% of the time, Silver otherwise. So Silver is about as common as Vanq and Golden as Legendary Vanq.
 - **Silver**: Vanquishing damage (+9), +25% damage to undead monsters and NPCs (the old silver slayer list), hue **2337**, label "(silver)".
-- **Golden**: Legendary Vanquishing damage (+14), 25% critical hit chance (instead of the normal 5%), hue **2369**, label "(golden)".
+- **Golden**: Legendary Vanquishing damage (+14), 25% chance per hit of a **devastating blow** ("You deliver a devastating blow!", at least max damage +10) instead of the normal 3%, hue **2369**, label "(golden)".
 
 Setting the level with `[props` paints the hue; changing it away clears that hue unless the weapon was re-dyed.
 
@@ -22,7 +22,7 @@ Setting the level with `[props` paints the hue; changing it away clears that hue
 | `LegendaryVanqChance` | 33 (out of 100) chance a Vanquishing loot roll becomes Legendary Vanquishing (and a Silver/Golden roll becomes Golden) | `Scripts/Misc/LootPack.cs` |
 | `SilverGoldenLoot` | true: Silver and Golden can drop | `Scripts/Misc/LootPack.cs` |
 | `SilverUndeadBonusPercent` | 25 (extra damage % vs undead) | `Scripts/Misc/CombatConfig.cs` (`[combat`) |
-| `GoldenCriticalChance` | 0.25 (crit chance with Golden; used if higher than the normal chance) | `Scripts/Misc/CombatConfig.cs` (`[combat`) |
+| `GoldenCriticalChance` | 0.25 (devastating blow chance with Golden; normal weapons 3%) | `Scripts/Misc/CombatConfig.cs` (`[combat`) |
 | `SilverHue` / `GoldenHue` | 2337 / 2369 | `BaseWeapon` |
 | Damage bonus | Ruin +1, Might +3, Force +5, Power +7, Vanq +9, Silver +9, Legendary Vanq +14, Golden +14 | `BaseWeapon.GetBaseDamage` |
 | Weapon property chance | accuracy 80%, damage 60%, durability 40%, silver slayer 5% (does nothing: slayers are disabled, see [[Combat Config]]) | `LootPack.Mutate` |

@@ -370,15 +370,10 @@ namespace Server.Items
 			}
 		}
 
-		/// <summary>Critical hit chance with this weapon: the Sphere chance, or 25% for Golden.</summary>
+		/// <summary>Sphere armor-skipping critical chance (Golden uses the devastating blow instead).</summary>
 		public virtual double GetCriticalChance()
 		{
-			double chance = Server.Misc.CombatConfig.SphereCriticalChance;
-
-			if ( m_DamageLevel == WeaponDamageLevel.Golden )
-				chance = Math.Max( chance, Server.Misc.CombatConfig.GoldenCriticalChance );
-
-			return chance;
+			return Server.Misc.CombatConfig.SphereCriticalChance;
 		}
 
 		private static SlayerEntry m_UndeadCheck;
@@ -1856,9 +1851,13 @@ namespace Server.Items
 
 		/// <summary>
 		/// Flat chance for any weapon in anyone's hands -- no skill involved.
+		/// Golden weapons land one far more often (CombatConfig.GoldenCriticalChance, 25%).
 		/// </summary>
 		public virtual double DevastatingBlowChance( Mobile attacker, Mobile defender )
 		{
+			if ( m_DamageLevel == WeaponDamageLevel.Golden )
+				return Math.Max( 0.03, Server.Misc.CombatConfig.GoldenCriticalChance );
+
 			return 0.03;
 		}
 

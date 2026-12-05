@@ -461,7 +461,7 @@ namespace Server.Misc
 		[CombatSetting( "Sphere", "Silver weapon vs undead", "Extra damage percent a Silver damage-level weapon does to undead.", 5 )]
 		public static int SilverUndeadBonusPercent = 25;
 
-		[CombatSetting( "Sphere", "Golden weapon crit chance", "Critical hit chance with a Golden damage-level weapon (replaces the normal chance if higher).", 0.01 )]
+		[CombatSetting( "Sphere", "Golden devastating blow", "Chance a Golden damage-level weapon lands a devastating blow (normal weapons 3%).", 0.01 )]
 		public static double GoldenCriticalChance = 0.25;
 
 		[CombatSetting( "Sphere", "INX spells", "Eval vs resist spell damage, INX paralyze and mana drain." )]

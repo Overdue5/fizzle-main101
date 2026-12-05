@@ -34,7 +34,7 @@ We don't run Sphere. We **copy its rules** on top of RunUO.
 | **Old-style menus** | Pre-AoS grey item-list menus for crafting, polymorph, summon and release | `CraftMenuHelper.Enabled = true` | [[Old-Style Menus]] |
 | **Hidden casting** | Start a cast while hidden and stay hidden; you are revealed only when the spell goes off | reveal moved to `CheckSequence` | `Scripts/Spells/Base/Spell.cs`, [[Spell Config]] |
 | **Walk over the hidden** | Anyone can walk over a hidden player or creature: no shove, no stamina cost, no message, no reveal | `OnMoveOver` returns true when hidden | `PlayerMobile.cs`, `BaseCreature.cs`, [[Potions#Invisibility potions]] |
-| **Cast while paralyzed** | Paralyzed players can still cast but stay stuck; only another player's hit/damage spell, or setting off your own explosion potion (thrown, in pack, or Magic Arrowed), frees them | `DamageBreaksParalysis` | [[Paralysis]] |
+| **Cast while paralyzed** | Paralyzed players can still cast but stay stuck; only another player's hit/damage spell, an NPC or monster's damage spell, or setting off your own explosion potion (thrown, in pack, or Magic Arrowed), frees them | `DamageBreaksParalysis` | [[Paralysis]] |
 | **Field spells** | Fixed 30 s fields / 45 s Wall of Stone; your own harmful fields don't hit you; the newest field on a tile replaces the old one; always 4 tiles long, all at once | `FieldRules` | [[Field Spells]] |
 | **Potion timer** | One shared cooldown across all drink potions | 12 s | [[Potions]] |
 | **Convenience stones** | Bank / res / travel stones, PvP kit stone | | [[Stones]], [[Admin Tools#PvP Stone]] |

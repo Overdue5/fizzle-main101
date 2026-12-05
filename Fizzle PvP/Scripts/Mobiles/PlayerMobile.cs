@@ -4159,17 +4159,37 @@ namespace Server.Mobiles
 		public static bool SuppressParalysisBreak;
 
 		/// <summary>
-		/// Fizzle: a paralyzed player is only freed by damage from another player
-		/// (weapon hit or damage spell). Self-damage, monsters, poison ticks and
-		/// non-damage spells do not free them. Magic Arrow on an explosion potion
-		/// frees the caster separately (BaseExplosionPotion.ArrowDetonate).
+		/// Fizzle: set by SpellHelper.Damage while spell damage is being dealt, so
+		/// DamageBreaksParalysis can tell a monster's spell from its melee hit.
+		/// </summary>
+		public static bool SpellDamageInProgress;
+
+		/// <summary>
+		/// Fizzle: a paralyzed player is freed by damage from another player
+		/// (weapon hit or damage spell), or by a damage spell cast by an NPC or
+		/// monster. Self-damage, monster melee, the player's own pets and summons,
+		/// poison ticks and non-damage spells do not free them. Magic Arrow on an
+		/// explosion potion frees the caster separately (BaseExplosionPotion.ArrowDetonate).
 		/// </summary>
 		public override bool DamageBreaksParalysis( Mobile from )
 		{
 			if ( SuppressParalysisBreak )
 				return false;
 
-			return from != null && from != this && from.Player;
+			if ( from == null || from == this )
+				return false;
+
+			if ( from.Player )
+				return true;
+
+			// NPC / monster spells free you, but not your own pet's or summon's.
+			if ( SpellDamageInProgress && from is BaseCreature )
+			{
+				BaseCreature bc = (BaseCreature)from;
+				return bc.ControlMaster != this && bc.SummonMaster != this;
+			}
+
+			return false;
 		}
 
 		[CommandProperty( AccessLevel.GameMaster )]

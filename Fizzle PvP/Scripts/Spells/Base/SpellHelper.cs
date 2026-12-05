@@ -1046,7 +1046,9 @@ namespace Server.Spells
 				if( target is BaseCreature )
 					((BaseCreature)target).AlterSpellDamageFrom( from, ref iDamage );
 
-				target.Damage( iDamage, from );
+				PlayerMobile.SpellDamageInProgress = true; // lets NPC / monster spells free a paralyzed player
+				try { target.Damage( iDamage, from ); }
+				finally { PlayerMobile.SpellDamageInProgress = false; }
 			}
 			else
 			{
@@ -1110,7 +1112,11 @@ namespace Server.Spells
 
 				WeightOverloading.DFA = dfa;
 
-				int damageGiven = AOS.Damage( target, from, iDamage, phys, fire, cold, pois, nrgy );
+				int damageGiven;
+
+				PlayerMobile.SpellDamageInProgress = true; // lets NPC / monster spells free a paralyzed player
+				try { damageGiven = AOS.Damage( target, from, iDamage, phys, fire, cold, pois, nrgy ); }
+				finally { PlayerMobile.SpellDamageInProgress = false; }
 
 				if ( from != null ) // sanity check
 				{
@@ -1238,7 +1244,11 @@ namespace Server.Spells
 
 				WeightOverloading.DFA = m_DFA;
 
-				int damageGiven = AOS.Damage( m_Target, m_From, m_Damage, m_Phys, m_Fire, m_Cold, m_Pois, m_Nrgy );
+				int damageGiven;
+
+				PlayerMobile.SpellDamageInProgress = true; // lets NPC / monster spells free a paralyzed player
+				try { damageGiven = AOS.Damage( m_Target, m_From, m_Damage, m_Phys, m_Fire, m_Cold, m_Pois, m_Nrgy ); }
+				finally { PlayerMobile.SpellDamageInProgress = false; }
 
 				if ( m_From != null ) // sanity check
 				{

@@ -59,4 +59,5 @@ Stock RunUO guarded towns (`Scripts/Regions/GuardedRegion.cs`), with one Fizzle 
 - [ ] Untested in game: check guards actually chase and kill a monster (e.g. an orc led into Britain) and don't touch pets or animals.
 - [ ] Untested in game: cast a daemon / elemental / energy vortex in town, say "guards", check the guard kills it.
 - [ ] Untested in game: guards running in (blocked paths, doors, multi-level buildings), one guard per target, criminal on town summon.
+- [x] Calling guards crashed the server with a stack overflow (`Mobile.set_Combatant` <-> `BaseCreature.DoHarmful` looping forever). Fixed 2026-12-05 in `Server/Mobile.cs`: a combatant change made while that mobile is already mid-change no longer calls `DoHarmful` again. Watch for it in game; a stack overflow leaves no crash report.
 - [x] Chasing guards persist (and are saved) while their target is offline or on another facet; watch for a build-up of waiting guards. Fixed: guards give up after 3 minutes.

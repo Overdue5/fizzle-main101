@@ -2302,7 +2302,14 @@ namespace Server
 						m_CombatTimer.Start();
 					}
 
-					if( m_Combatant != null && CanBeHarmful( m_Combatant, false ) )
+					/* Fizzle: only the outermost combatant change runs DoHarmful. A change
+					 * made while this mobile is already changing combatant (DoHarmful ->
+					 * aggressive action / AI reaction -> Combatant again) still takes
+					 * effect, but does not call DoHarmful again. Without this, calling
+					 * guards could send set_Combatant <-> DoHarmful round in circles until
+					 * the stack overflowed and the server crashed.
+					 */
+					if( m_Combatant != null && m_ChangingCombatant == 1 && CanBeHarmful( m_Combatant, false ) )
 					{
 						DoHarmful( m_Combatant );
 

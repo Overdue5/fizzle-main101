@@ -1844,10 +1844,10 @@ namespace Server.Items
 
 		/// <summary>
 		/// Hit points a devastating blow adds on top of the weapon's own ceiling.
-		/// A blow always lands for at least MaxDamage + this, whatever the swing
-		/// would otherwise have rolled.
+		/// A blow always lands for exactly the weapon's highest roll + this,
+		/// whatever the swing would otherwise have rolled.
 		/// </summary>
-		public static int DevastatingBlowExtra = 10;
+		public static int DevastatingBlowExtra = 8;
 
 		/// <summary>
 		/// Flat chance for any weapon in anyone's hands -- no skill involved.
@@ -1862,13 +1862,13 @@ namespace Server.Items
 		}
 
 		/// <summary>
-		/// The floor a devastating blow cannot fall below: everything this weapon
-		/// could roll at its best, plus a little more. A dagger's devastating blow
-		/// is still a dagger's; a halberd's is a halberd's.
+		/// What a devastating blow hits for: the most this weapon can roll (its
+		/// max damage plus its damage level, e.g. +9 Vanq, +14 Golden) plus 8.
+		/// A dagger's devastating blow is still a dagger's; a halberd's is a halberd's.
 		/// </summary>
 		public virtual int DevastatingBlowDamage( Mobile attacker, Mobile defender )
 		{
-			return MaxDamage + DevastatingBlowExtra;
+			return MaxDamage + GetDamageLevelBonus() + DevastatingBlowExtra;
 		}
 
 		/// <summary>Announces the blow. Sound only -- no visual effect.</summary>
@@ -2043,19 +2043,13 @@ namespace Server.Items
 
 			damage = AOS.Scale( damage, 100 + percentageBonus );
 
-			/* Applied as a floor rather than a percentage, and after the ordinary
-			 * multipliers, so a devastating blow is worth the same whether the
-			 * swing behind it rolled high or low: at least everything the weapon
-			 * can do, plus a little. A good roll that already beats the floor is
-			 * left alone.
+			/* Set outright, after the ordinary multipliers, so a devastating blow
+			 * is always the same number whether the swing behind it rolled high
+			 * or low: the most the weapon can roll, plus 8. Armor still soaks it
+			 * like any other hit below.
 			 */
 			if ( devastating )
-			{
-				int floor = DevastatingBlowDamage( attacker, defender );
-
-				if ( damage < floor )
-					damage = floor;
-			}
+				damage = DevastatingBlowDamage( attacker, defender );
 			#endregion
 
 			if ( devastating )

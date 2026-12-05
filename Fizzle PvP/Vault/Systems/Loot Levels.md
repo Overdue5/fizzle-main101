@@ -11,7 +11,7 @@ Levels: 1 Ruin / Accurate / Defense, 2 Might / Surpassingly / Guarding, 3 Force 
 
 **Silver** and **Golden** (Fizzle, weapons only, monster loot only). A weapon whose damage roll isn't Vanquishing gets a second roll made the same way; if that lands on level 5 it becomes Golden 33% of the time, Silver otherwise. So Silver is about as common as Vanq and Golden as Legendary Vanq.
 - **Silver**: Vanquishing damage (+9), +25% damage to undead monsters and NPCs (the old silver slayer list), hue **2337**, label "(silver)".
-- **Golden**: Legendary Vanquishing damage (+14), 25% chance per hit of a **devastating blow** ("You deliver a devastating blow!", at least max damage +10) instead of the normal 3%, hue **2369**, label "(golden)".
+- **Golden**: Legendary Vanquishing damage (+14), 25% chance per hit of a **devastating blow** ("You deliver a devastating blow!", always the weapon's max damage + its damage level + 8) instead of the normal 3%, hue **2369**, label "(golden)".
 
 Setting the level with `[props` paints the hue; changing it away clears that hue unless the weapon was re-dyed.
 

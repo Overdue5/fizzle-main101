@@ -1010,7 +1010,11 @@ namespace Server.Mobiles
 					RunTo( toTarget );
 			}
 
-			if( ( targ.Flags & TargetFlags.Harmful ) != 0 && toTarget != null )
+			// Fizzle: Fire Field's target has no Harmful flag, so lay it under the combatant
+			// instead of cancelling it (used by the Blackthorn mage).
+			bool isFireField = ( m_Mobile.Spell is FireFieldSpell );
+
+			if( ( ( targ.Flags & TargetFlags.Harmful ) != 0 || isFireField ) && toTarget != null )
 			{
 				if( ( targ.Range == -1 || m_Mobile.InRange( toTarget, targ.Range ) ) && m_Mobile.CanSee( toTarget ) && m_Mobile.InLOS( toTarget ) )
 				{

@@ -346,6 +346,48 @@ namespace Server.Mobiles
         // Chance the dropped spellbook is full; otherwise it is half (circles 1-4).
         public static double FullSpellbookChance = 0.5;
 
+        // Fire Field on the player every 20-60 seconds while fighting one.
+        public static int FireFieldMinSeconds = 20;
+        public static int FireFieldMaxSeconds = 60;
+        public static int FireFieldRange = 10;
+
+        private DateTime m_NextFireField = DateTime.MinValue;
+
+        private static TimeSpan RandomFireFieldDelay()
+        {
+            return TimeSpan.FromSeconds( Utility.RandomMinMax( FireFieldMinSeconds, FireFieldMaxSeconds ) );
+        }
+
+        public override void OnThink()
+        {
+            base.OnThink();
+
+            Mobile target = Combatant;
+
+            if ( target == null || !target.Player || !target.Alive )
+                return;
+
+            // First sight of a player: start the countdown instead of casting at once.
+            if ( m_NextFireField == DateTime.MinValue )
+            {
+                m_NextFireField = DateTime.Now + RandomFireFieldDelay();
+                return;
+            }
+
+            if ( DateTime.Now < m_NextFireField )
+                return;
+
+            // Wait for a free moment: not mid-cast, not held, target in sight.
+            if ( Spell != null || Paralyzed || Frozen || Target != null )
+                return;
+
+            if ( target.Map != Map || !InRange( target, FireFieldRange ) || !CanSee( target ) || !InLOS( target ) )
+                return;
+
+            new Server.Spells.Fourth.FireFieldSpell( this, null ).Cast();
+            m_NextFireField = DateTime.Now + RandomFireFieldDelay();
+        }
+
         public override void OnDeath( Container c )
         {
             base.OnDeath( c );

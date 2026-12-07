@@ -129,7 +129,8 @@ namespace Server.Items
 			{
 				m_LastAnnounced = seconds;
 
-				m_From.PrivateOverheadMessage( MessageType.Regular, 0x482, false, seconds.ToString(), m_From.NetState );
+				// Plain grey ASCII, the normal shard font.
+				m_From.PrivateOverheadMessage( MessageType.Regular, 0x3B2, true, seconds.ToString(), m_From.NetState );
 
 				// A soft pulse each second, so the wait feels like the stone is working.
 				m_From.PlaySound( TravelStone.PulseSound );

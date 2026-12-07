@@ -3,7 +3,7 @@
 #system #admin
 
 ## Stone
-`[stone` (GameMaster) on a player, NPC or monster turns their body, hair, beard and everything they wear to hue 1154 and freezes them; target again or `[unstone` to restore. Survives restarts (`Saves/World/Stone/Stoned.bin`). Dying breaks the stone: their real colours come back **before** the corpse is made, so the corpse and gear are never left grey. Code: `Scripts/Custom/AdminCommands/StoneCommand.cs`.
+`[stone` (GameMaster) on a player, NPC or monster turns their body, hair, beard and everything they wear to hue 1154 and freezes them; target again or `[unstone` to restore. Survives restarts (`Saves/World/Stone/Stoned.bin`). Dying breaks the stone: their real colours come back **before** the corpse is made, so the corpse and gear are never left grey. The **stuck menu** uses the same stoning during its countdown (see [[Display Tweaks#Overhead countdowns]]); those are marked temporary, and if a restart cuts the countdown short they're restored on load instead of staying stone. Save file version 1 adds that flag. Code: `Scripts/Custom/AdminCommands/StoneCommand.cs` (`StoneSystem.Stone( m, temporary, effects )`, `Unstone( m, effects )`).
 
 ## PvP Stone
 `[add pvpstone`. One click kits a character out for duelling: all stats and skills set to **100**, blackrock bardiche, full blackrock plate, a full spellbook, **100 of every reagent**, and a horse. It fills empty slots only and never touches what you're already wearing. Meant for testing and tournaments. Settings: `StatValue 100`, `SkillValue 100.0`, `ReagentAmount 100`.

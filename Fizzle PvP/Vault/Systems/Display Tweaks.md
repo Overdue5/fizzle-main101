@@ -79,5 +79,10 @@ Each trade has five of its own lines when hailed (smiths sound like smiths). It 
 ## Save Banner (`SaveBanner/SaveBannerGump.cs`)
 A small banner in the top-left after every world save, showing how long it took. It stays **6 s**, at offset (10, 10). It can't be clicked, dragged or closed, and is sent *after* the save finishes so it doesn't sit in the send queue behind the freeze.
 
+## Overhead countdowns
+Countdowns over a player's head are plain grey (0x3B2) ASCII in the normal shard font, seen only by that player:
+- **Stuck menu** (Help → my character is stuck): while you're frozen waiting to be moved (always **60 s**, `StuckMenu.StuckDelaySeconds`; stock was a random 10 s to 2 min), the seconds left count down over your head, and you're **turned to stone** like the `[stone` command (body, hair and everything worn in hue 1154, quietly, with no stone message or sound). When the countdown ends your normal colours come back, then you're moved with the **travel stone smoke**: a named smoke cloud and sound 0x1FE where you left and again where you arrive, lingering 15 s (`StuckSmokeSeconds`). Stock showed nothing. Code: `TeleportTimer` in `Scripts/Engines/Help/StuckMenu.cs`.
+- **Travel stones**: the trip countdown. It used to be light blue (0x482) in the client's unicode font. Code: `Scripts/Custom/Stones/Travel/TravelTimer.cs`. See [[Stones]].
+
 ## Face on double-click
 Double-clicking another player turns you to face them, then opens their paperdoll as usual. Skipped while you're frozen, paralyzed or turned to stone. Code: `PlayerMobile.OnDoubleClick`.

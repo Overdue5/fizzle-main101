@@ -5,7 +5,7 @@
 Code: `Scripts/Custom/Stones/`
 
 ## Travel Stone
-`[add travelstone`. Double-click for a gump of destinations in four sections. Pick one and a **countdown** starts; gold is only taken if the countdown finishes. Taking any damage, straying too far or **toggling war mode** cancels it with a fizzle effect and a red overhead notice, so **it can't be used to escape a fight**.
+`[add travelstone`. Double-click for a gump of destinations in four sections. Pick one and a **countdown** starts (seconds left over your head, plain grey 0x3B2 in the normal ASCII font, only you see it); gold is only taken if the countdown finishes. Taking any damage, straying too far or **toggling war mode** cancels it with a fizzle effect and a red overhead notice, so **it can't be used to escape a fight**.
 
 | Property (`[props`) | Default |
 |---|---|

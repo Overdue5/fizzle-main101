@@ -195,13 +195,20 @@ namespace Server.Menus.Questions
 			}
 		}
 
+		/// <summary>Fizzle: how long a player waits (stoned, counting down) before being moved.</summary>
+		public static int StuckDelaySeconds = 60;
+
+		/// <summary>Fizzle: how long the travel-stone smoke clouds linger where they left and arrived.</summary>
+		public static int StuckSmokeSeconds = 15;
+
 		private void Teleport( StuckMenuEntry entry )
 		{
 			if ( m_MarkUse ) 
 			{
-				m_Mobile.SendLocalizedMessage( 1010589 ); // You will be teleported within the next two minutes.
+				// Fizzle: always a fixed wait (stock was a random 10 s to 2 min).
+				m_Mobile.SendMessage( "You will be teleported in {0} seconds.", StuckDelaySeconds );
 
-				new TeleportTimer( m_Mobile, entry, TimeSpan.FromSeconds( 10.0 + (Utility.RandomDouble() * 110.0) ) ).Start();
+				new TeleportTimer( m_Mobile, entry, TimeSpan.FromSeconds( StuckDelaySeconds ) ).Start();
 
 				m_Mobile.UsedStuckMenu();
 			}
@@ -253,14 +260,40 @@ namespace Server.Menus.Questions
 				m_End = DateTime.Now + delay;
 			}
 
+			private int m_LastAnnounced = int.MaxValue;
+
+			// Fizzle: true once this countdown has stoned the player (so it's ours to undo).
+			private bool m_Stoned;
+
 			protected override void OnTick()
 			{
 				if ( DateTime.Now < m_End )
 				{
 					m_Mobile.Frozen = true;
+
+					// Fizzle: stone-hued like the [stone command (body, hair, everything worn)
+					// for the whole countdown. Quiet: no stone message or sound.
+					if ( !m_Stoned && m_Mobile.Alive )
+						m_Stoned = Server.Custom.StoneSystem.Stone( m_Mobile, true, false );
+
+					// Fizzle: seconds left over the player's head, plain grey in the normal font.
+					int seconds = (int)Math.Ceiling( ( m_End - DateTime.Now ).TotalSeconds );
+
+					if ( seconds < m_LastAnnounced )
+					{
+						m_LastAnnounced = seconds;
+						m_Mobile.PrivateOverheadMessage( MessageType.Regular, 0x3B2, true, seconds.ToString(), m_Mobile.NetState );
+					}
 				}
 				else
 				{
+					// Countdown over: normal colours back before anything else.
+					if ( m_Stoned )
+					{
+						m_Stoned = false;
+						Server.Custom.StoneSystem.Unstone( m_Mobile, false );
+					}
+
 					m_Mobile.Frozen = false;
 					Stop();
 
@@ -276,8 +309,16 @@ namespace Server.Menus.Questions
 					// Felucca-only shard: the stuck menu never moves anyone off Felucca.
 					Map destMap = Map.Felucca;
 
+					// Fizzle: same as a travel stone trip -- a named smoke cloud and sound where
+					// they left, and again where they arrive (TravelStone.CompleteTravel).
+					Server.Items.TeleportSmoke.Create( m_Mobile, m_Mobile.Location, m_Mobile.Map, StuckSmokeSeconds );
+					m_Mobile.PlaySound( 0x1FE );
+
 					Mobiles.BaseCreature.TeleportPets( m_Mobile, dest, destMap );
 					m_Mobile.MoveToWorld( dest, destMap );
+
+					Server.Items.TeleportSmoke.Create( m_Mobile, m_Mobile.Location, m_Mobile.Map, StuckSmokeSeconds );
+					m_Mobile.PlaySound( 0x1FE );
 				}
 			}
 		}

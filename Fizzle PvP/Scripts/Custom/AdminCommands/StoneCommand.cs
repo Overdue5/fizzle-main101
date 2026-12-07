@@ -30,6 +30,10 @@ namespace Server.Custom
             public bool IsCreature;
             public FightMode FightMode;
             public bool CantWalk;
+
+            // Fizzle: stoned by something with its own end (the stuck menu countdown),
+            // not by a GM. If the server restarts mid-way it is restored on load.
+            public bool Temporary;
         }
 
         private static Dictionary<Mobile, StoneState> m_Stoned = new Dictionary<Mobile, StoneState>();
@@ -116,10 +120,21 @@ namespace Server.Custom
         // ------------------------------------------------------------------
         public static void Stone( Mobile m )
         {
+            Stone( m, false, true );
+        }
+
+        /// <summary>
+        /// temporary: the caller unstones them itself (stuck menu); restored on load if a
+        /// restart cuts it short. effects: the sound and "turned to stone" message.
+        /// Returns false if they were already stoned (and so are not the caller's to undo).
+        /// </summary>
+        public static bool Stone( Mobile m, bool temporary, bool effects )
+        {
             if ( m == null || m.Deleted || IsStoned( m ) )
-                return;
+                return false;
 
             StoneState s = new StoneState();
+            s.Temporary = temporary;
 
             s.BodyHue = m.Hue;
             s.HairHue = m.HairHue;
@@ -158,13 +173,23 @@ namespace Server.Custom
 
             Freeze( m );
 
-            m.PlaySound( 0x1F6 ); // Wall of Stone spell sound
-            m.SendMessage( "You have been turned to stone!" );
+            if ( effects )
+            {
+                m.PlaySound( 0x1F6 ); // Wall of Stone spell sound
+                m.SendMessage( "You have been turned to stone!" );
+            }
+
+            return true;
         }
 
         public static void Unstone( Mobile m )
         {
             Restore( m, true );
+        }
+
+        public static void Unstone( Mobile m, bool effects )
+        {
+            Restore( m, effects );
         }
 
         /// <summary>
@@ -295,7 +320,7 @@ namespace Server.Custom
                 {
                     BinaryWriter w = new BinaryWriter( fs );
 
-                    w.Write( (int)0 ); // version
+                    w.Write( (int)1 ); // version
                     w.Write( m_Stoned.Count );
 
                     foreach ( KeyValuePair<Mobile, StoneState> kvp in m_Stoned )
@@ -309,6 +334,7 @@ namespace Server.Custom
                         w.Write( s.IsCreature );
                         w.Write( (int)s.FightMode );
                         w.Write( s.CantWalk );
+                        w.Write( s.Temporary ); // version 1
 
                         w.Write( s.ItemHues.Count );
 
@@ -354,6 +380,9 @@ namespace Server.Custom
                         s.FightMode = (FightMode)r.ReadInt32();
                         s.CantWalk = r.ReadBoolean();
 
+                        if ( version >= 1 )
+                            s.Temporary = r.ReadBoolean();
+
                         int items = r.ReadInt32();
 
                         for ( int j = 0; j < items; ++j )
@@ -368,7 +397,12 @@ namespace Server.Custom
                         if ( m != null && !m.Deleted )
                         {
                             m_Stoned[m] = s;
-                            Freeze( m );
+
+                            // A stuck-menu countdown died with the restart: give the colours back.
+                            if ( s.Temporary )
+                                Restore( m, false );
+                            else
+                                Freeze( m );
                         }
                     }
                 }

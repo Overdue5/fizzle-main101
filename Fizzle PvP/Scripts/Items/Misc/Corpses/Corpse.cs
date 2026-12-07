@@ -1185,9 +1185,23 @@ namespace Server.Items
 		/// <summary>Gap between each item taking off, in milliseconds.</summary>
 		public static int RejoinEffectStagger = 120;
 
+		/// <summary>
+		/// Set while something resurrects a player that wants no effect on them
+		/// (the resurrection stone, which plays its own rise-up animation). The
+		/// corpse is still gathered, just without any visuals or sounds.
+		/// </summary>
+		public static bool SuppressRejoinEffect;
+
+		/// <summary>The rise-up animation (a bow run backwards), for human bodies on foot.</summary>
+		public static void PlayRiseAnimation( Mobile m )
+		{
+			if ( RiseAnimation && m != null && m.Body.IsHuman && !m.Mounted )
+				m.Animate( RiseAction, 5, 1, false, false, 0 );
+		}
+
 		private static void PlayRejoinEffect( Mobile m, Point3D loc, Map map, List<int> graphics )
 		{
-			if ( !ShowRejoinEffect || m == null || map == null || map == Map.Internal )
+			if ( !ShowRejoinEffect || SuppressRejoinEffect || m == null || map == null || map == Map.Internal )
 				return;
 
 			/* The character plays a bow in reverse, so they look like they are
@@ -1198,11 +1212,12 @@ namespace Server.Items
 			 * into a rise-up. Only human bodies have this animation, so anything
 			 * else just skips it.
 			 */
-			if ( RiseAnimation && m.Body.IsHuman && !m.Mounted )
-				m.Animate( RiseAction, 5, 1, false, false, 0 );
+			PlayRiseAnimation( m );
 
-			// Sparkle over the corpse, then the sound of the body rising.
-			Effects.SendLocationParticles( EffectItem.Create( loc, map, EffectItem.DefaultDuration ), 0x376A, 9, 32, 5024 );
+			/* No sparkle here: ResurrectGump (healers, the Resurrection spell)
+			 * already plays one on the player, and that one is all a res should show.
+			 * Just the sound of the body rising.
+			 */
 			Effects.PlaySound( loc, map, 0x1F2 );
 
 			/* Then each item, staggered so they arrive one after another rather
@@ -1225,13 +1240,12 @@ namespace Server.Items
 				} );
 			}
 
-			// Final flash on the player once everything has landed.
+			// Sound once everything has landed. No second sparkle: one per resurrection is enough.
 			Timer.DelayCall( TimeSpan.FromMilliseconds( 300 + ( graphics.Count * RejoinEffectStagger ) ), delegate
 			{
 				if ( m.Deleted || !m.Alive )
 					return;
 
-				m.FixedParticles( 0x376A, 9, 32, 5005, EffectLayer.Waist );
 				m.PlaySound( 0x1E3 );
 			} );
 		}

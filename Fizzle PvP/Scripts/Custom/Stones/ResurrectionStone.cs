@@ -23,9 +23,11 @@ namespace Server.Items
 		/// <summary>Said to a living player who double-clicks the stone.</summary>
 		public static string AliveMessage = "You need to be dead to use the resurrection stone!";
 
-		/// <summary>Glow shown above the stone when a ghost uses it.</summary>
-		public static int GlowEffect = 0x375A;
+		/// <summary>Effect shown above the stone when a ghost uses it (0x37B9 = the parry flash).</summary>
+		public static int GlowEffect = 0x37B9;
 		public static int GlowHeight = 10;
+		public static int GlowCount = 3;          // flashes, then it disappears
+		public static double GlowInterval = 0.6;  // seconds between flashes
 
 		[Constructable]
 		public ResurrectionStone() : base( 0x1183 )
@@ -79,11 +81,37 @@ namespace Server.Items
 			 */
 			from.PlaySound( 0x214 );
 
-			// Glow just above the stone, in the stone's colour. No effect on the player.
+			// The parry flash (same as BaseShield / BaseWeapon parry: 0x37B9, speed 10, duration 16),
+			// shown just above the stone GlowCount times, then gone. Nothing is shown on the player.
 			Point3D glow = new Point3D( X, Y, Z + GlowHeight );
-			Effects.SendLocationParticles( EffectItem.Create( glow, Map, EffectItem.DefaultDuration ), GlowEffect, 10, 30, Hue, 0, 5029, 0 );
+			Map map = Map;
 
-			from.Resurrect();
+			Timer.DelayCall( TimeSpan.Zero, TimeSpan.FromSeconds( GlowInterval ), GlowCount, delegate
+			{
+				if ( !Deleted && map != null && map != Map.Internal )
+					Effects.SendLocationEffect( glow, map, GlowEffect, 16, 10 );
+			} );
+
+			// Resurrecting near your corpse normally sparkles and animates the body
+			// rejoining you; the stone gathers the corpse without any of that.
+			Corpse.SuppressRejoinEffect = true;
+
+			try
+			{
+				from.Resurrect();
+			}
+			finally
+			{
+				Corpse.SuppressRejoinEffect = false;
+			}
+
+			// On the player: one sparkle (same as a healer res) and the rise-up animation,
+			// corpse nearby or not.
+			if ( from.Alive )
+			{
+				from.FixedEffect( 0x376A, 10, 16 );
+				Corpse.PlayRiseAnimation( from );
+			}
 		}
 
 		public override void Serialize( GenericWriter writer )

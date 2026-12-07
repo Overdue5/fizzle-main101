@@ -20,6 +20,13 @@ namespace Server.Items
 		/// <summary>How close you have to stand to use it.</summary>
 		public static int UseRange = 3;
 
+		/// <summary>Said to a living player who double-clicks the stone.</summary>
+		public static string AliveMessage = "You need to be dead to use the resurrection stone!";
+
+		/// <summary>Glow shown above the stone when a ghost uses it.</summary>
+		public static int GlowEffect = 0x375A;
+		public static int GlowHeight = 10;
+
 		[Constructable]
 		public ResurrectionStone() : base( 0x1183 )
 		{
@@ -61,7 +68,7 @@ namespace Server.Items
 
 			if ( from.Alive )
 			{
-				from.SendLocalizedMessage( 1049658 ); // You are already alive!
+				from.SendMessage( AliveMessage );
 				return;
 			}
 
@@ -71,7 +78,10 @@ namespace Server.Items
 			 * here refuses it at a healer too.
 			 */
 			from.PlaySound( 0x214 );
-			from.FixedEffect( 0x376A, 10, 16 );
+
+			// Glow just above the stone, in the stone's colour. No effect on the player.
+			Point3D glow = new Point3D( X, Y, Z + GlowHeight );
+			Effects.SendLocationParticles( EffectItem.Create( glow, Map, EffectItem.DefaultDuration ), GlowEffect, 10, 30, Hue, 0, 5029, 0 );
 
 			from.Resurrect();
 		}

@@ -28,4 +28,4 @@ Destinations are a fixed list in `TravelStone.cs` (coordinates taken from `Data/
 `[add bankstone`. Opens your bank box, no banker needed. Use range 3.
 
 ## Resurrection Stone
-`[add resurrectionstone`. Ghosts double-click it to come back to life. Use range 3. It overrides `OnDoubleClickDead`, because ghosts never reach `OnDoubleClick`. Uses the normal `Resurrect()`, so any region that blocks resurrection also blocks it.
+`[add resurrectionstone`. Ghosts double-click it to come back to life. Use range 3. It overrides `OnDoubleClickDead`, because ghosts never reach `OnDoubleClick`. Uses the normal `Resurrect()`, so any region that blocks resurrection also blocks it. A living player who double-clicks it is told "You need to be dead to use the resurrection stone!" (`ResurrectionStone.AliveMessage`). On use it plays the resurrection sound and a glow rises just above the stone in the stone's hue (`GlowEffect` 0x375A, `GlowHeight` 10); there is no effect on the player.

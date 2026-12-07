@@ -3,7 +3,7 @@
 #system
 
 ## Overview
-Lord Blackthorn's soldiers: warriors, archers and mages in plate, **as strong as a dragon** (dragon stats, hit points, resists, fame and loot).
+Lord Blackthorn's soldiers: warriors, archers and mages in plate, **as strong as a dragon** (dragon stats, hit points, resists, fame and loot). They have no personal names: they are called **the Warrior of Blackthorn's Army**, **the Archer of Blackthorn's Army** and **the Mage of Blackthorn's Army**. Soldiers already spawned get the new name when the server loads.
 
 - **Warriors** hit with their weapon (broadsword, longsword, mace or war axe) and do **+50% extra damage**. They carry a **chaos shield** that never drops.
 - **Archers** shoot a bow or crossbow and also do +50% extra damage. Bows take both hands, so they carry no shield.

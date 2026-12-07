@@ -120,7 +120,7 @@ namespace Server.Mobiles
             set { m_ArmorSet = value; }
         }
 
-        public BlackthornSoldier( AIType ai, int rangeFight, BlackthornArmorSet set, string title )
+        public BlackthornSoldier( AIType ai, int rangeFight, BlackthornArmorSet set, string name )
             : base( ai, FightMode.Closest, 10, rangeFight, 0.2, 0.4 )
         {
             m_ArmorSet = set;
@@ -128,8 +128,7 @@ namespace Server.Mobiles
             Female = Utility.RandomBool();
             Body = Female ? 0x191 : 0x190;
             Hue = Utility.RandomSkinHue();
-            Name = NameList.RandomName( Female ? "female" : "male" );
-            Title = title;
+            Name = name; // e.g. "the Mage of Blackthorn's Army", no personal name or title
             SpeechHue = Utility.RandomDyedHue();
 
             Utility.AssignRandomHair( this );
@@ -211,14 +210,21 @@ namespace Server.Mobiles
             base.Deserialize( reader );
             int version = reader.ReadInt();
             m_ArmorSet = (BlackthornArmorSet)reader.ReadInt();
+
+            // Soldiers saved before the rename had a random name plus a "the Mage of Blackthorn" title.
+            if ( Title != null && Title.EndsWith( " of Blackthorn" ) )
+            {
+                Name = Title + "'s Army";
+                Title = null;
+            }
         }
     }
 
     /// <summary>Warriors and archers: weapon or bow damage plus WeaponDamageBonus.</summary>
     public abstract class BlackthornFighter : BlackthornSoldier
     {
-        public BlackthornFighter( AIType ai, int rangeFight, BlackthornArmorSet set, string title )
-            : base( ai, rangeFight, set, title )
+        public BlackthornFighter( AIType ai, int rangeFight, BlackthornArmorSet set, string name )
+            : base( ai, rangeFight, set, name )
         {
         }
 
@@ -251,7 +257,7 @@ namespace Server.Mobiles
 
         [Constructable]
         public BlackthornWarrior( int set )
-            : base( AIType.AI_Melee, 1, (BlackthornArmorSet)( set % BlackthornArmor.SoldierSets ), "the Warrior of Blackthorn" )
+            : base( AIType.AI_Melee, 1, (BlackthornArmorSet)( set % BlackthornArmor.SoldierSets ), "the Warrior of Blackthorn's Army" )
         {
             SetSkill( SkillName.Swords, 97.6, 100.0 );
             SetSkill( SkillName.Macing, 97.6, 100.0 );
@@ -291,7 +297,7 @@ namespace Server.Mobiles
 
         [Constructable]
         public BlackthornArcher( int set )
-            : base( AIType.AI_Archer, 8, (BlackthornArmorSet)( set % BlackthornArmor.SoldierSets ), "the Archer of Blackthorn" )
+            : base( AIType.AI_Archer, 8, (BlackthornArmorSet)( set % BlackthornArmor.SoldierSets ), "the Archer of Blackthorn's Army" )
         {
             SetSkill( SkillName.Archery, 97.6, 100.0 );
 
@@ -328,7 +334,7 @@ namespace Server.Mobiles
     {
         [Constructable]
         public BlackthornMage()
-            : base( AIType.AI_Mage, 1, BlackthornArmorSet.Standard, "the Mage of Blackthorn" )
+            : base( AIType.AI_Mage, 1, BlackthornArmorSet.Standard, "the Mage of Blackthorn's Army" )
         {
             SetDamage( 16, 22 ); // dragon's melee, for when it is cornered
 

@@ -4674,10 +4674,17 @@ namespace Server.Mobiles
 						list.Add( 502006 ); // (tame)
 				}
 			}
+			else if ( ShowBondedTag && IsBonded && !Summoned && Controlled && Commandable )
+			{
+				list.Add( 1049608 ); // (bonded)
+			}
 		}
 
 		/// <summary>Show the (summoned) / (tame) / (bonded) tag over controlled creatures.</summary>
 		public static bool ShowControlTags = false;
+
+		/// <summary>Show only the (bonded) tag over bonded pets, even when ShowControlTags is off.</summary>
+		public static bool ShowBondedTag = true;
 
 		public override void OnSingleClick( Mobile from )
 		{
@@ -4693,6 +4700,10 @@ namespace Server.Mobiles
 					number = 502006; // (tame)
 
 				PrivateOverheadMessage( MessageType.Regular, 0x3B2, number, from.NetState );
+			}
+			else if ( ShowBondedTag && IsBonded && !Summoned && Controlled && Commandable )
+			{
+				PrivateOverheadMessage( MessageType.Regular, 0x3B2, 1049608, from.NetState ); // (bonded)
 			}
 
 			base.OnSingleClick( from );

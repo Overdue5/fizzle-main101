@@ -86,3 +86,6 @@ Countdowns over a player's head are plain grey (0x3B2) ASCII in the normal shard
 
 ## Face on double-click
 Double-clicking another player turns you to face them, then opens their paperdoll as usual. Skipped while you're frozen, paralyzed or turned to stone. Code: `PlayerMobile.OnDoubleClick`.
+
+## Pet control tags
+The stock (summoned) / (tame) / (bonded) tags over controlled creatures are off (`BaseCreature.ShowControlTags = false`). Only **(bonded)** is shown: single-clicking a bonded, commandable pet shows grey (0x3B2) "(bonded)" over it, and it's added to the name tooltip too. Summoned, tame-but-unbonded and wild creatures show no tag. Toggle with `BaseCreature.ShowBondedTag` (default `true`). Code: `OnSingleClick` and `AddNameProperties` in `Scripts/Mobiles/BaseCreature.cs`.

@@ -3,7 +3,7 @@
 #system
 
 ## Overview
-Only **six** ethereal mounts exist on Fizzle. Each statue is named plainly ("Ethereal Horse", no "Statuette", no "Veteran Reward"), with a **(soulbound)** tag above the name on single-click (and in the tooltip); donation ethereals still say *Donation Ethereal*. The **statue keeps the see-through ethereal hue** (0x4001) the mount has when ridden; older plain statues get it on load. Double-click to mount, as stock.
+Only **six** ethereal mounts exist on Fizzle. Each statue is named plainly ("Ethereal Horse", no "Statuette", no "Veteran Reward"), with a **(soulbound)** tag above the name on single-click (and in the tooltip); donation ethereals still say *Donation Ethereal*. The **statue keeps the see-through ethereal hue** (0x4001) the mount has when ridden; older plain statues get it on load. Double-click to mount. The summon takes 2 s as stock, but **you can keep walking while it summons** (it doesn't freeze you).
 
 **Soulbound.** Every ethereal binds to the first player who picks it up, double-clicks it, or gets it in their backpack ("This ethereal is now soulbound to you."). After that only the owner can lift it, ride it or receive it: others get *"This ethereal is soulbound to Name."*, and it can't be secure-traded or dropped on another player. Staff are exempt and can unbind with `[set Owner null`. Saved in `EtherealMount` (save version 4; older statues load unbound and bind on next pickup).
 
@@ -25,6 +25,7 @@ Also updated: the `[add` menu's Ethereal Mounts list (`Data/objects.xml`), the T
 |---|---|---|
 | Names | `DefaultName` on each class | `Ethereals.cs` |
 | Soulbound owner | `Owner` ([props, GM) | `EtherealMount` |
+| Move while summoning | `BlocksMovement` = `false` | `EtherealSpell` |
 
 ## Files
 - `Scripts/Custom/Mounts/Ethereal/Ethereals.cs` (moved from `Scripts/Mobiles/Animals/Mounts/Ethereals.cs`, which was deleted)

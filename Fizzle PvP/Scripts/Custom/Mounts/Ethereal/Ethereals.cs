@@ -476,6 +476,9 @@ namespace Server.Mobiles
 			public override bool ClearHandsOnCast { get { return false; } }
 			public override bool RevealOnCast { get { return false; } }
 
+			// Fizzle: summoning an ethereal doesn't freeze you; you can walk while it summons.
+			public override bool BlocksMovement { get { return false; } }
+
 			public override TimeSpan GetCastRecovery()
 			{
 				return TimeSpan.Zero;

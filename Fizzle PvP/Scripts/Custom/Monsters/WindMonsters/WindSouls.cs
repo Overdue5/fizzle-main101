@@ -96,7 +96,7 @@ namespace Server.Mobiles
 
         protected void TryDrop(Container c, double chance, Item item)
         {
-            if (WindSoulConfig.Roll(chance))
+            if (LuckRoll(chance))
                 c.DropItem(item);
             else
                 item.Delete();
@@ -104,8 +104,16 @@ namespace Server.Mobiles
 
         protected void TrySkillBook(Container c, SkillName[] pool)
         {
-            if (WindSoulConfig.Roll(WindSoulConfig.SkillBookChance))
+            if (LuckRoll(WindSoulConfig.SkillBookChance))
                 c.DropItem(WindSkillBook.RandomFrom(pool));
+        }
+
+        // Killer's luck % for this death's drops (see Server.Misc.LuckSystem).
+        private int m_DropLuck;
+
+        protected bool LuckRoll(double chance)
+        {
+            return WindSoulConfig.Roll(Server.Misc.LuckSystem.Boost(chance, m_DropLuck));
         }
 
         public override void OnDeath(Container c)
@@ -113,7 +121,11 @@ namespace Server.Mobiles
             base.OnDeath(c);
 
             if (c != null)
+            {
+                m_DropLuck = Server.Misc.LuckSystem.GetKillerLuck(this);
                 AddWindDrops(c);
+                m_DropLuck = 0;
+            }
         }
 
         // ---------------- Wind Gust ----------------
@@ -433,7 +445,7 @@ namespace Server.Mobiles
 
         protected override void AddWindDrops(Container c)
         {
-            if (WindSoulConfig.Roll(WindSoulConfig.TManaChance))
+            if (LuckRoll(WindSoulConfig.TManaChance))
             {
                 for (int i = 0; i < 5; ++i)
                     c.DropItem(new WindTotalManaPotion());

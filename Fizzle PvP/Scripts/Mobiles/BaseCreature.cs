@@ -4755,6 +4755,8 @@ namespace Server.Mobiles
 			{
 				m_HasGeneratedLoot = true;
 				GenerateLoot( false );
+
+				Server.Misc.LuckSystem.OnLootGenerated( this ); // Fizzle: luck gold bonus + luck clothing drops
 			}
 
 			if ( !NoKillAwards && Region.IsPartOf( "Doom" ) )

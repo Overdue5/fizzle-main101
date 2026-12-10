@@ -17,6 +17,7 @@ Everything under `Scripts/Custom/`, plus the custom config files in `Scripts/Mis
 | LOSSystem | Line-of-sight blockers | [[LOS System]] |
 | Metals | Metal table: skill and AR for all 27 ores | [[Metals & Ores]] |
 | BloodyBandage | Bloody bandage left after a successful bandage | [[Bandage Config#Bloody bandages]] |
+| LuckClothing | Hue 68 clothing with 1–5% luck per piece (cap 25%): a bit more gold, better weapon levels, higher rare-drop chances; `[luck` | [[Luck Clothing]] |
 | Menus | Old-style craft / polymorph / summon / release menus | [[Old-Style Menus]] |
 | Monsters/BlackthornsArmy | Dragon-strength Blackthorn warriors, archers and mages; every kill drops one or two pieces of their plate | [[Blackthorn's Army]] |
 | Monsters/WindMonsters | Ten trade-themed wind soul monsters and their decaying drops | [[Wind Souls]] |

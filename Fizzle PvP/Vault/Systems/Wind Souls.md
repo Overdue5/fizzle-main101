@@ -40,14 +40,15 @@ All in `WindSoulConfig` at the top of `WindSoulSystem.cs`. Each drop is rolled s
 | SkillBookMinGain – MaxGain | 1.0 – 5.0 skill | `WindSoulConfig` |
 | TManaCooldownSeconds | 10 s | `WindSoulConfig` |
 | GearDecayDays (aprons, gloves, tools, crook) | 7 days | `WindSoulConfig` |
-| DecayMinutes (reg bag, total manas, shrunk horse) | 120 min | `WindSoulConfig` |
+| DecayMinutes (reg bag, shrunk horse) | 120 min | `WindSoulConfig` |
 | BodyHue | 961 | `WindSoulConfig` |
 | Gust interval / range / damage / stam drain | 15–25 s / 6 tiles / 25–40 / 15–25 | `BaseWindSoul.DoWindGust` |
 
 ## Drops
 - **Skill books:** double-click in your pack for +1.0–5.0 to one skill of that trade (respects the skill cap and total cap), then the book is used up.
-- **Gear:** a `SkillMod` (obeys the cap), so it works pre-AOS. Shows `(decay: 6 days 23 hours)` above the name and crumbles when the time runs out.
-- **Total mana potion:** fills mana to full, 10 s cooldown, leaves an empty bottle. Decays after 120 min.
+- **Gear:** a `SkillMod` (obeys the cap), so it works pre-AOS. Shows `(decay: 10079 minutes)` above the name and crumbles when the time runs out. The decay label is always in minutes only (no days or hours).
+- **Total mana potion:** fills mana to full, 10 s cooldown, leaves an empty bottle. **Doesn't decay** (old potions lose their timer on load).
+- **Luck:** every drop roll is raised by the killer's [[Luck Clothing|luck]] (chance × (1 + luck%)).
 - **Shrunk horse:** double-click to get a tame (unbonded) horse that follows you. Decays after 120 min.
 - Decay is checked once a minute (`WindDecay`); tracked items re-register when the world loads.
 

@@ -11,8 +11,10 @@ namespace Server
 	{
 		public static int GetLuckChance( Mobile killer, Mobile victim )
 		{
+			// Fizzle: pre-AOS, the "luck chance" is the killer's luck % from luck clothing
+			// (0-25). Only the pre-AOS weapon roll in Mutate uses it.
 			if ( !Core.AOS )
-				return 0;
+				return Server.Misc.LuckSystem.GetLuck( killer );
 
 			int luck = killer.Luck;
 
@@ -712,12 +714,25 @@ namespace Server
 						{
 							BaseWeapon weapon = (BaseWeapon)item;
 
+							// Fizzle luck: with a luck% chance, each level is rolled twice and the better kept.
 							if ( 80 > Utility.Random( 100 ) )
-								weapon.AccuracyLevel = (WeaponAccuracyLevel)GetRandomOldBonus();
+							{
+								int acc = GetRandomOldBonus();
+
+								if ( Server.Misc.LuckSystem.Proc( luckChance ) )
+									acc = Math.Max( acc, GetRandomOldBonus() );
+
+								weapon.AccuracyLevel = (WeaponAccuracyLevel)acc;
+							}
 
 							if ( DamageLevelChance > Utility.Random( 100 ) )
 							{
-								weapon.DamageLevel = (WeaponDamageLevel)GetRandomOldBonus( DamageKeepChance );
+								int dmg = GetRandomOldBonus( DamageKeepChance );
+
+								if ( Server.Misc.LuckSystem.Proc( luckChance ) )
+									dmg = Math.Max( dmg, GetRandomOldBonus( DamageKeepChance ) );
+
+								weapon.DamageLevel = (WeaponDamageLevel)dmg;
 
 								if ( weapon.DamageLevel == WeaponDamageLevel.Vanq && LegendaryVanqChance > Utility.Random( 100 ) )
 									weapon.DamageLevel = WeaponDamageLevel.LegendaryVanq;

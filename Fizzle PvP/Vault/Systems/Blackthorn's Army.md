@@ -11,7 +11,7 @@ Lord Blackthorn's soldiers: warriors, archers and mages in plate, **as strong as
 
 Warriors and archers each spawn in one random plate set. **Rusty plate** and **old copper plate** are the army's own armor, hue 1455, and can only be found on these soldiers. Copper plate and bronze plate are the normal Copper and Bronze metals.
 
-**Armor drop on every kill**: 65% one random piece (helm, gorget, tunic, arms, gloves or legs) of the plate that soldier wore, 35% two different pieces. The worn gear itself is locked and never drops; the drops are fresh copies.
+**Armor drop on every kill**: 65% one random piece (helm, gorget, tunic, arms, gloves or legs) of the plate that soldier wore, 35% two different pieces. The killer's [[Luck Clothing|luck]] raises the 35% (×1 + luck%). The worn gear itself is locked and never drops; the drops are fresh copies.
 
 `[add BlackthornWarrior`, `[add BlackthornArcher`, `[add BlackthornMage`. Add a number to pick the set: 0 rusty, 1 old copper, 2 copper, 3 bronze.
 

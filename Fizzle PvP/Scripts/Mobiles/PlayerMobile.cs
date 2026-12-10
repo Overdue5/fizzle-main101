@@ -3414,7 +3414,8 @@ namespace Server.Mobiles
 			get{ return m_PermaFlags; }
 		}
 
-		public override int Luck{ get{ return AosAttributes.GetValue( this, AosAttribute.Luck ); } }
+		// Fizzle: pre-AOS, luck is the worn luck clothing % (shown on the status window).
+		public override int Luck{ get{ return Core.AOS ? AosAttributes.GetValue( this, AosAttribute.Luck ) : Server.Misc.LuckSystem.GetLuck( this ); } }
 
 		public override bool IsHarmfulCriminal( Mobile target )
 		{

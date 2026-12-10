@@ -189,7 +189,8 @@ namespace Server.Mobiles
             int first = Utility.Random( BlackthornArmor.Pieces );
             c.DropItem( BlackthornArmor.CreatePiece( m_ArmorSet, first ) );
 
-            if ( Utility.RandomDouble() < BlackthornArmor.TwoPieceChance )
+            // Killer's luck raises the two-piece chance (Server.Misc.LuckSystem).
+            if ( Utility.RandomDouble() < Server.Misc.LuckSystem.Boost( BlackthornArmor.TwoPieceChance, Server.Misc.LuckSystem.GetKillerLuck( this ) ) )
             {
                 int second = ( first + 1 + Utility.Random( BlackthornArmor.Pieces - 1 ) ) % BlackthornArmor.Pieces;
                 c.DropItem( BlackthornArmor.CreatePiece( m_ArmorSet, second ) );

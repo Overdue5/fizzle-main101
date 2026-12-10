@@ -3066,7 +3066,9 @@ namespace Server.Network
 			}
 			else
 			{
-				type = Core.AOS ? 4 : 3;
+				// Fizzle: always type 4 (stock: 3 pre-AOS) so the status window gets
+				// the Luck field (luck clothing). Pre-AOS the resist fields stay 0.
+				type = 4;
 				EnsureCapacity( 88 );
 			}
 
@@ -3166,7 +3168,9 @@ namespace Server.Network
 			}
 			else
 			{
-				type = Core.AOS ? 4 : 3;
+				// Fizzle: always type 4 (stock: 3 pre-AOS) so the status window gets
+				// the Luck field (luck clothing). Pre-AOS the resist fields stay 0.
+				type = 4;
 				EnsureCapacity( 88 );
 			}
 

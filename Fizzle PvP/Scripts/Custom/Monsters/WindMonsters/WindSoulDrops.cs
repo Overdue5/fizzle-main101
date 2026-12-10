@@ -442,14 +442,9 @@ namespace Server.Items
     // =================================================================
     //  TOTAL MANA POTION
     // =================================================================
-    public class WindTotalManaPotion : Item, IWindDecay
+    public class WindTotalManaPotion : Item // no decay
     {
         private static Dictionary<Mobile, DateTime> m_Cooldown = new Dictionary<Mobile, DateTime>();
-
-        private DateTime m_DecayEnd;
-
-        [CommandProperty(AccessLevel.GameMaster)]
-        public DateTime DecayEnd { get { return m_DecayEnd; } set { m_DecayEnd = value; InvalidateProperties(); } }
 
         [Constructable]
         public WindTotalManaPotion() : base(0xF08)
@@ -457,8 +452,6 @@ namespace Server.Items
             Name = "Total Mana potion";
             Hue = 1266;
             Weight = 1.0;
-            m_DecayEnd = WindDecay.NewEnd();
-            WindDecay.Track(this);
         }
 
         public override void OnDoubleClick(Mobile from)
@@ -496,29 +489,21 @@ namespace Server.Items
             Delete();
         }
 
-        public override void GetProperties(ObjectPropertyList list)
-        {
-            WindDecay.AddProperty(this, list);
-            base.GetProperties(list);
-        }
-
-        public override void OnSingleClick(Mobile from) { WindDecay.Label(this, from); base.OnSingleClick(from); }
-
         public WindTotalManaPotion(Serial serial) : base(serial) { }
 
         public override void Serialize(GenericWriter writer)
         {
             base.Serialize(writer);
-            writer.WriteEncodedInt(0);
-            writer.Write(m_DecayEnd);
+            writer.WriteEncodedInt(1); // version 1: no decay
         }
 
         public override void Deserialize(GenericReader reader)
         {
             base.Deserialize(reader);
             int version = reader.ReadEncodedInt();
-            m_DecayEnd = reader.ReadDateTime();
-            WindDecay.Track(this);
+
+            if (version < 1)
+                reader.ReadDateTime(); // old decay time, discarded
         }
     }
 

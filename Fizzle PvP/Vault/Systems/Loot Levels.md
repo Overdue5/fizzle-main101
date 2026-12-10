@@ -15,6 +15,8 @@ Levels: 1 Ruin / Accurate / Defense, 2 Might / Surpassingly / Guarding, 3 Force 
 
 Setting the level with `[props` paints the hue; changing it away clears that hue unless the weapon was re-dyed.
 
+**Luck** (Fizzle): the killer's luck % from [[Luck Clothing]] is a chance to roll a magic weapon's damage level twice and keep the better one, and the same, separately, for accuracy.
+
 ## Settings & numbers
 | Setting | Value | Where |
 |---|---|---|

@@ -84,24 +84,10 @@ namespace Server.Items
             return DateTime.UtcNow + TimeSpan.FromDays(WindSoulConfig.GearDecayDays);
         }
 
-        // "6 days 23 hours", "5 hours 12 minutes" or "42 minutes"
+        // Always minutes only: "119 minutes", "10080 minutes"
         public static string TimeLeftText(Item item)
         {
             int mins = MinutesLeft(item);
-
-            if (mins >= 1440)
-            {
-                int days = mins / 1440;
-                int hours = (mins % 1440) / 60;
-                return String.Format("{0} day{1} {2} hour{3}", days, days == 1 ? "" : "s", hours, hours == 1 ? "" : "s");
-            }
-
-            if (mins >= 60)
-            {
-                int hours = mins / 60;
-                int rem = mins % 60;
-                return String.Format("{0} hour{1} {2} minute{3}", hours, hours == 1 ? "" : "s", rem, rem == 1 ? "" : "s");
-            }
 
             return String.Format("{0} minute{1}", mins, mins == 1 ? "" : "s");
         }
@@ -158,7 +144,7 @@ namespace Server.Items
                     Mobile owner = item.RootParent as Mobile;
 
                     if (owner != null && owner.Player)
-                        owner.SendMessage(0x22, "Your {0} crumbles away on the wind.", item.Name != null ? item.Name : "item");
+                        owner.SendMessage(0x22, "Your {0} crumbles away on the wind.", item.Name != null ? item.Name : item.ItemData.Name);
 
                     item.Delete();
                 }

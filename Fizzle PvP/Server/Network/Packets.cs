@@ -3067,7 +3067,7 @@ namespace Server.Network
 			else
 			{
 				// Fizzle: always type 4 (stock: 3 pre-AOS) so the status window gets
-				// the Luck field (luck clothing). Pre-AOS the resist fields stay 0.
+				// the Luck field (luck clothing). Pre-AOS the fire/cold/poison/energy fields are sent as 0.
 				type = 4;
 				EnsureCapacity( 88 );
 			}
@@ -3111,10 +3111,10 @@ namespace Server.Network
 
 			if ( type >= 4 )
 			{
-				m_Stream.Write( (short) m.FireResistance ); // Fire
-				m_Stream.Write( (short) m.ColdResistance ); // Cold
-				m_Stream.Write( (short) m.PoisonResistance ); // Poison
-				m_Stream.Write( (short) m.EnergyResistance ); // Energy
+				m_Stream.Write( (short) (Core.AOS ? m.FireResistance : 0) ); // Fire (Fizzle: 0 pre-AOS, T2A has no elemental resists)
+				m_Stream.Write( (short) (Core.AOS ? m.ColdResistance : 0) ); // Cold
+				m_Stream.Write( (short) (Core.AOS ? m.PoisonResistance : 0) ); // Poison
+				m_Stream.Write( (short) (Core.AOS ? m.EnergyResistance : 0) ); // Energy
 				m_Stream.Write( (short) m.Luck ); // Luck
 
 				IWeapon weapon = m.Weapon;
@@ -3169,7 +3169,7 @@ namespace Server.Network
 			else
 			{
 				// Fizzle: always type 4 (stock: 3 pre-AOS) so the status window gets
-				// the Luck field (luck clothing). Pre-AOS the resist fields stay 0.
+				// the Luck field (luck clothing). Pre-AOS the fire/cold/poison/energy fields are sent as 0.
 				type = 4;
 				EnsureCapacity( 88 );
 			}
@@ -3215,10 +3215,10 @@ namespace Server.Network
 
 				if ( type >= 4 )
 				{
-					m_Stream.Write( (short) beheld.FireResistance ); // Fire
-					m_Stream.Write( (short) beheld.ColdResistance ); // Cold
-					m_Stream.Write( (short) beheld.PoisonResistance ); // Poison
-					m_Stream.Write( (short) beheld.EnergyResistance ); // Energy
+					m_Stream.Write( (short) (Core.AOS ? beheld.FireResistance : 0) ); // Fire (Fizzle: 0 pre-AOS, T2A has no elemental resists)
+					m_Stream.Write( (short) (Core.AOS ? beheld.ColdResistance : 0) ); // Cold
+					m_Stream.Write( (short) (Core.AOS ? beheld.PoisonResistance : 0) ); // Poison
+					m_Stream.Write( (short) (Core.AOS ? beheld.EnergyResistance : 0) ); // Energy
 					m_Stream.Write( (short) beheld.Luck ); // Luck
 
 					IWeapon weapon = beheld.Weapon;

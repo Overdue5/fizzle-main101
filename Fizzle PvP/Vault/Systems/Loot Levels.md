@@ -15,6 +15,8 @@ Levels: 1 Ruin / Accurate / Defense, 2 Might / Surpassingly / Guarding, 3 Force 
 
 Setting the level with `[props` paints the hue; changing it away clears that hue unless the weapon was re-dyed.
 
+**No fire horns** (Fizzle): stock turned 1% of looted weapons into a Fire Horn, and Grimmoch Drummel dropped one 3% of the time. Both are removed; fire horns never drop from monsters (staff can still `[add` one).
+
 **Luck** (Fizzle): the killer's luck % from [[Luck Clothing]] is a chance to roll a magic weapon's damage level twice and keep the better one, and the same, separately, for accuracy.
 
 ## Settings & numbers

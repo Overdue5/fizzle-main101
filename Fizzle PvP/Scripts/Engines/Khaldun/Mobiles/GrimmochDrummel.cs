@@ -65,8 +65,7 @@ namespace Server.Mobiles
 
 			PackItem( new Arrow( 40 ) );
 
-			if ( 3 > Utility.Random( 100 ) )
-				PackItem( new FireHorn() );
+			// Fizzle: no fire horn drop (stock 3%).
 
 			if ( 1 > Utility.Random( 3 ) )
 				PackItem( Loot.RandomGrimmochJournal() );

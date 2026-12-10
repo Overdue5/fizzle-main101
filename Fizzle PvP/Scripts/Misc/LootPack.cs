@@ -675,12 +675,8 @@ namespace Server
 		{
 			if ( item != null )
 			{
-				if ( item is BaseWeapon && 1 > Utility.Random( 100 ) )
-				{
-					item.Delete();
-					item = new FireHorn();
-					return item;
-				}
+				// Fizzle: stock turned 1% of loot weapons into a Fire Horn; removed,
+				// fire horns don't drop from monsters.
 
 				if ( item is BaseWeapon || item is BaseArmor || item is BaseJewel || item is BaseHat )
 				{

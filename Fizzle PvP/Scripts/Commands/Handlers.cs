@@ -858,6 +858,21 @@ namespace Server.Commands
 			}
 		}
 
+		/// <summary>
+		/// Fizzle: staff-only commands that have to be registered at Player level
+		/// (so [gm still works after it demotes you). Players don't see them in help.
+		/// </summary>
+		private static readonly string[] m_HiddenFromPlayers = new string[] { "GM", "GMCommand" };
+
+		private static bool IsHiddenFromPlayers( string command )
+		{
+			foreach ( string hidden in m_HiddenFromPlayers )
+				if ( String.Equals( hidden, command, StringComparison.OrdinalIgnoreCase ) )
+					return true;
+
+			return false;
+		}
+
 		[Usage( "Help" )]
 		[Description( "Lists all available commands." )]
 		public static void Help_OnCommand( CommandEventArgs e )
@@ -867,10 +882,30 @@ namespace Server.Commands
 			List<CommandEntry> list = new List<CommandEntry>();
 
 			foreach ( CommandEntry entry in CommandSystem.Entries.Values )
-				if ( m.AccessLevel >= entry.AccessLevel )
-					list.Add( entry );
+			{
+				if ( m.AccessLevel < entry.AccessLevel )
+					continue;
+
+				if ( m.AccessLevel == AccessLevel.Player && IsHiddenFromPlayers( entry.Command ) )
+					continue;
+
+				list.Add( entry );
+			}
 
 			list.Sort();
+
+			// Fizzle: players get the parchment help gump; staff keep the chat list.
+			if ( m.AccessLevel == AccessLevel.Player )
+			{
+				List<string> names = new List<string>();
+
+				foreach ( CommandEntry entry in list )
+					names.Add( entry.Command );
+
+				m.CloseGump( typeof( CommandListGump ) );
+				m.SendGump( new CommandListGump( names ) );
+				return;
+			}
 
 			StringBuilder sb = new StringBuilder();
 

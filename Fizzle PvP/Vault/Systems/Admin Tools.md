@@ -37,3 +37,6 @@
 
 ## Essence Dust
 Reagent for [[Potions#Mana potions (custom)|mana potions]], sold by mages.
+
+## GM toggle
+`[gm` (also `[gmcommand`) drops staff to Player and back again; the level to restore is kept in an account tag (`GMCommand.StoredAccessLevel`). It is registered at Player level so it still works after demoting you; ordinary players get no response, and both names are hidden from players in `[help` (`Handlers.m_HiddenFromPlayers`). Files: `Scripts/Commands/GMCommand.cs`, `Scripts/Commands/Handlers.cs`.

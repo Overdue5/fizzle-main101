@@ -5,13 +5,16 @@ namespace Server.Mobiles
 {
 	[CorpseName( "a polar bear corpse" )]
 	[TypeAlias( "Server.Mobiles.Polarbear" )]
-	public class PolarBear : BaseCreature
+	public class PolarBear : BaseMount // Fizzle: rideable once tamed
 	{
 		[Constructable]
-		public PolarBear() : base( AIType.AI_Animal, FightMode.Aggressor, 10, 1, 0.2, 0.4 )
+		public PolarBear() : this( "a polar bear" )
 		{
-			Name = "a polar bear";
-			Body = 213;
+		}
+
+		[Constructable]
+		public PolarBear( string name ) : base( name, 213, 0x3EC5, AIType.AI_Animal, FightMode.Aggressor, 10, 1, 0.2, 0.4 )
+		{
 			BaseSoundID = 0xA3;
 
 			SetStr( 116, 140 );
@@ -49,6 +52,9 @@ namespace Server.Mobiles
 		public override FoodType FavoriteFood{ get{ return FoodType.Fish | FoodType.FruitsAndVegies | FoodType.Meat; } }
 		public override PackInstinct PackInstinct{ get{ return PackInstinct.Bear; } }
 
+		// Polar bears saved before they were mounts load through BaseMount's legacy path.
+		public override int LegacyMountItemID{ get{ return 0x3EC5; } }
+
 		public PolarBear( Serial serial ) : base( serial )
 		{
 		}
@@ -57,14 +63,18 @@ namespace Server.Mobiles
 		{
 			base.Serialize( writer );
 
-			writer.Write( (int) 0 );
+			writer.Write( (int) 1 ); // version 1: saved as a mount
 		}
 
 		public override void Deserialize( GenericReader reader )
 		{
 			base.Deserialize( reader );
 
-			int version = reader.ReadInt();
+			// A pre-mount save's version int was already read by BaseMount.
+			if ( !LoadedAsLegacy )
+			{
+				int version = reader.ReadInt();
+			}
 		}
 	}
 }

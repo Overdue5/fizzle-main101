@@ -97,6 +97,16 @@ namespace Server.Mobiles
 
 			int version = reader.ReadInt();
 
+			// Fizzle: a creature that was saved before it became a mount (e.g. PolarBear)
+			// has no mount data. Its own version int (0) was just read; give it a mount
+			// item once loading is done.
+			if ( version == 0 && LegacyMountItemID != 0 )
+			{
+				m_LoadedAsLegacy = true;
+				Timer.DelayCall( TimeSpan.Zero, new TimerCallback( CreateLegacyMountItem ) );
+				return;
+			}
+
 			switch ( version )
 			{
 				case 1:
@@ -115,6 +125,20 @@ namespace Server.Mobiles
 					break;
 				}
 			}
+		}
+
+		/// <summary>Mount item ID for a class that used to be a plain creature, so its old saves still load. 0 = not used.</summary>
+		public virtual int LegacyMountItemID{ get{ return 0; } }
+
+		private bool m_LoadedAsLegacy;
+
+		/// <summary>True if this mount was loaded from a save made before its class was a mount.</summary>
+		protected bool LoadedAsLegacy{ get{ return m_LoadedAsLegacy; } }
+
+		private void CreateLegacyMountItem()
+		{
+			if ( !Deleted && m_InternalItem == null )
+				m_InternalItem = new MountItem( this, LegacyMountItemID );
 		}
 
 		public virtual void OnDisallowedRider( Mobile m )

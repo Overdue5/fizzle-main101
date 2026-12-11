@@ -17,6 +17,8 @@ namespace Server.Gumps
 
 		public const int FrameID = 2600;		// stone frame
 		public const int TitleColor = 0x000000;	// black title and button labels
+		public const int RunningColor = 0x3A7BD5;	// light blue: "Event running now"
+		public const int NoEventColor = 0xD04040;	// light red: "There is no event running right now."
 
 		/// <summary>Frame, centred title and the scrolling parchment text panel.</summary>
 		public static void AddFrame( Gump g, string title, string body )
@@ -68,10 +70,11 @@ namespace Server.Gumps
 		{
 			string status;
 
+			// Status line on its own, then a blank line: light blue while an event runs, light red when none does.
 			if ( EventManager.Active )
-				status = String.Format( "<BASEFONT COLOR=#B8860B><B>Event running now: {0}</B></BASEFONT><BR>Press Join Game to take part.", EventManager.CurrentEvent );
+				status = String.Format( "<BASEFONT COLOR=#{0:X6}>Event running now: {1}</BASEFONT><BR><BR>Press Join Game to take part.", EventGumpLayout.RunningColor, EventManager.CurrentEvent );
 			else
-				status = "There is no event running right now.<BR>When one starts, the Event Masters dress in gold and it is announced to everyone online.";
+				status = String.Format( "<BASEFONT COLOR=#{0:X6}>There is no event running right now.</BASEFONT><BR><BR>When one starts, the Event Masters dress in gold and it is announced to everyone online.", EventGumpLayout.NoEventColor );
 
 			return status +
 				"<BR><BR>If you are new to events, press How to Play below to learn the basic rules." +
@@ -135,10 +138,10 @@ namespace Server.Gumps
 
 		private static string BuildBody()
 		{
-			return "<B>Joining</B><BR>Speak to an Event Master while an event is running and press Join Game." +
-				"<BR><BR><B>During the event</B><BR>Follow the rules of the game being played. You stay in the event until it ends." +
-				"<BR><BR><B>Your gear</B><BR>Nothing you bring can be lost, and nothing takes durability damage. Magic item bonuses are switched off so everyone plays on even ground." +
-				"<BR><BR><B>Games</B><BR>Event games are coming soon. Each game will have its own rules listed here.";
+			return "Joining<BR>Speak to an Event Master while an event is running and press Join Game." +
+				"<BR><BR>During the event<BR>Follow the rules of the game being played. You stay in the event until it ends." +
+				"<BR><BR>Your gear<BR>Nothing you bring can be lost, and nothing takes durability damage. Magic item bonuses are switched off so everyone plays on even ground." +
+				"<BR><BR>Games<BR>Event games are coming soon. Each game will have its own rules listed here.";
 		}
 
 		public override void OnResponse( NetState sender, RelayInfo info )

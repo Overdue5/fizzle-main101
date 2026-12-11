@@ -27,6 +27,7 @@ Nothing is saved: after a restart no event is running and the Event Masters are 
 | Use range | 4 tiles | `EventMaster.UseRange` |
 | Gump frame | 2600 (stone), 500×470 | `EventGumpLayout` |
 | Gump title / button text | black (#000000), main title "The Event Games" | `EventGumpLayout.TitleColor`, `EventMasterGump` |
+| Status line colour | light blue #3A7BD5 while an event runs, light red #D04040 when none; on its own line with a blank line after, not bold | `EventGumpLayout.RunningColor`, `NoEventColor` |
 | Buttons | Join 4005, Cancel 4017, How to Play 4011, Back 4014 | `EventGumps.cs` |
 
 ## Files

@@ -71,7 +71,7 @@ namespace Server.Gumps
 			if ( EventManager.Active )
 				status = String.Format( "<BASEFONT COLOR=#B8860B><B>Event running now: {0}</B></BASEFONT><BR>Press Join Game to take part.", EventManager.CurrentEvent );
 			else
-				status = "<B>There is no event running right now.</B><BR>When one starts, the Event Masters dress in gold and it is announced to everyone online.";
+				status = "There is no event running right now.<BR>When one starts, the Event Masters dress in gold and it is announced to everyone online.";
 
 			return status +
 				"<BR><BR>If you are new to events, press How to Play below to learn the basic rules." +

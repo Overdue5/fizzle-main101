@@ -10,10 +10,13 @@ namespace Server.Items
 	/// </summary>
 	public class CommandListScroll : Item
 	{
+		public static int ScrollHue = 1392;
+
 		[Constructable]
 		public CommandListScroll() : base( 0xE34 )
 		{
 			Name = "a command list scroll";
+			Hue = ScrollHue;
 			Weight = 1.0;
 			LootType = LootType.Blessed;
 		}
@@ -45,6 +48,10 @@ namespace Server.Items
 			base.Deserialize( reader );
 
 			int version = reader.ReadInt();
+
+			// Scrolls made before the hue was added.
+			if ( Hue == 0 )
+				Hue = ScrollHue;
 		}
 	}
 }

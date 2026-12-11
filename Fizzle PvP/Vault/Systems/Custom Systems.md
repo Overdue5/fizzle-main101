@@ -24,7 +24,7 @@ Everything under `Scripts/Custom/`, plus the custom config files in `Scripts/Mis
 | Mounts | Earth & Frost steeds | [[Admin Tools#Earth & Frost Steeds]] |
 | Mounts/Ethereal | The six ethereal mounts (Horse, Llama, Ostard, Zostrich, Polarbear, Beetle) | [[Ethereal Mounts]] |
 | Mounts/HuedMounts | 15 coloured llamas, zos and orns (Snow, Ice, Fire, Desert, Forest), random hue, 15% stronger | [[Hued Mounts]] |
-| Wands/UseWandCommand.cs, `Commands/Handlers.cs` (Where) | `.usewand <type>`, player `.where` | [[Player Commands]] |
+| Wands/UseWandCommand.cs, Scrolls/UseScrollCommand.cs, `Commands/Handlers.cs` (Where) | `.usewand <type>`, `.usescroll <spell>`, player `.where` | [[Player Commands]] |
 | OpenDoor | `.opendoor`: opens the door you face, or the nearest within 3 tiles | [[Open Door]] |
 | OnlineList | `[on` / `[online` player list (online A–Z, then offline in grey) and player-to-player messages | [[Online List]] |
 | Potions | Mana potions, Essence Dust | [[Potions]] |

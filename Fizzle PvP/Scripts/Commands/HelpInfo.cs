@@ -25,7 +25,8 @@ namespace Server.Commands
 		[CallPriority( 100 )]
 		public static void Initialize()
 		{
-			CommandSystem.Register( "HelpInfo", AccessLevel.Player, new CommandEventHandler( HelpInfo_OnCommand ) );
+			// Fizzle: .helpinfo removed; players use .help / .commands / .cmd.
+			// CommandSystem.Register( "HelpInfo", AccessLevel.Player, new CommandEventHandler( HelpInfo_OnCommand ) );
 
 			FillTable();
 		}

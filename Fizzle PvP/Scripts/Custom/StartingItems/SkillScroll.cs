@@ -46,7 +46,7 @@ namespace Server.Items
 
 		public SkillScroll( Mobile owner ) : base( DeedID )
 		{
-			Name = "a skill scroll";
+			Name = "a skill deed";
 			Hue = 0x48D;
 			Weight = 1.0;
 			LootType = LootType.Blessed;
@@ -214,7 +214,7 @@ namespace Server.Items
 
 				if ( HasUsed( from ) )
 				{
-					from.SendMessage( RedHue, "You have already used a skill scroll on this character." );
+					from.SendMessage( RedHue, "You have already used a skill deed on this character." );
 					return;
 				}
 
@@ -252,6 +252,10 @@ namespace Server.Items
 					ItemID = DeedID; // was a scroll graphic
 					break;
 			}
+
+			// Fizzle: renamed from "a skill scroll".
+			if ( Name == "a skill scroll" )
+				Name = "a skill deed";
 		}
 	}
 }
@@ -309,7 +313,7 @@ namespace Server.Gumps
 			AddBackground( 0, 0, width, height, 5054 );
 			AddAlphaRegion( 10, 10, width - 20, height - 20 );
 
-			AddHtml( 10, 16, width - 20, 20, "<CENTER><BASEFONT COLOR=#000000>Skill Scroll</BASEFONT></CENTER>", false, false );
+			AddHtml( 10, 16, width - 20, 20, "<CENTER><BASEFONT COLOR=#000000>Skill Deed</BASEFONT></CENTER>", false, false );
 			AddHtml( 10, 38, width - 20, 20, String.Format(
 				"<CENTER><BASEFONT COLOR=#000000>Choose {0} skills. Each will be set to {1}. ({2}/{0} chosen)</BASEFONT></CENTER>",
 				SkillScroll.SkillCount, (int) SkillScroll.SkillValue, selected.Count ), false, false );
@@ -371,7 +375,7 @@ namespace Server.Gumps
 
 			if ( m_Scroll == null || m_Scroll.Deleted || !m_Scroll.IsChildOf( from.Backpack ) )
 			{
-				from.SendMessage( RedHue, "The scroll must be in your backpack." );
+				from.SendMessage( RedHue, "The deed must be in your backpack." );
 				return false;
 			}
 

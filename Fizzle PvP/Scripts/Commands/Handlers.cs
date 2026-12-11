@@ -46,6 +46,8 @@ namespace Server.Commands
 			Register( "Stuck", AccessLevel.Counselor, new CommandEventHandler( Stuck_OnCommand ) );
 
 			Register( "Help", AccessLevel.Player, new CommandEventHandler( Help_OnCommand ) );
+			Register( "Commands", AccessLevel.Player, new CommandEventHandler( Help_OnCommand ) ); // Fizzle: same as .help
+			Register( "Cmd", AccessLevel.Player, new CommandEventHandler( Help_OnCommand ) ); // Fizzle: short for .commands
 
 			Register( "Save", AccessLevel.Administrator, new CommandEventHandler( Save_OnCommand ) );
 			Register( "BackgroundSave", AccessLevel.Administrator, new CommandEventHandler( BackgroundSave_OnCommand ) );
@@ -130,7 +132,7 @@ namespace Server.Commands
 		}
 
 		[Usage( "Where" )]
-		[Description( "Tells the commanding player his coordinates, region, and facet." )]
+		[Description( "Shows your coordinates and the name of the place you are in." )]
 		public static void Where_OnCommand( CommandEventArgs e )
 		{
 			Mobile from = e.Mobile;
@@ -889,9 +891,9 @@ namespace Server.Commands
 		/// Fizzle: staff-only commands that have to be registered at Player level
 		/// (so [gm still works after it demotes you). Players don't see them in help.
 		/// </summary>
-		private static readonly string[] m_HiddenFromPlayers = new string[] { "GM", "GMCommand" };
+		private static readonly string[] m_HiddenFromPlayers = new string[] { "GM", "GMCommand", "Commands", "Cmd" };
 
-		private static bool IsHiddenFromPlayers( string command )
+		public static bool IsHiddenFromPlayers( string command )
 		{
 			foreach ( string hidden in m_HiddenFromPlayers )
 				if ( String.Equals( hidden, command, StringComparison.OrdinalIgnoreCase ) )
@@ -901,7 +903,7 @@ namespace Server.Commands
 		}
 
 		[Usage( "Help" )]
-		[Description( "Lists all available commands." )]
+		[Description( "Opens this list of commands. Click a command to see what it does. .commands and .cmd do the same." )]
 		public static void Help_OnCommand( CommandEventArgs e )
 		{
 			Mobile m = e.Mobile;
@@ -924,13 +926,7 @@ namespace Server.Commands
 			// Fizzle: players get the parchment help gump; staff keep the chat list.
 			if ( m.AccessLevel == AccessLevel.Player )
 			{
-				List<string> names = new List<string>();
-
-				foreach ( CommandEntry entry in list )
-					names.Add( entry.Command );
-
-				m.CloseGump( typeof( CommandListGump ) );
-				m.SendGump( new CommandListGump( names ) );
+				CommandListGump.Open( m );
 				return;
 			}
 

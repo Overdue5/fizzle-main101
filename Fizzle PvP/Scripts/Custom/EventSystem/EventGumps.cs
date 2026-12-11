@@ -16,7 +16,7 @@ namespace Server.Gumps
 		public const int Height = 470;
 
 		public const int FrameID = 2600;		// stone frame
-		public const int TitleColor = 0xFFFFFF;
+		public const int TitleColor = 0x000000;	// black title and button labels
 
 		/// <summary>Frame, centred title and the scrolling parchment text panel.</summary>
 		public static void AddFrame( Gump g, string title, string body )
@@ -55,7 +55,7 @@ namespace Server.Gumps
 			m_From = from;
 			m_Master = master;
 
-			EventGumpLayout.AddFrame( this, "Fizzle PvP: Events", BuildBody() );
+			EventGumpLayout.AddFrame( this, "The Event Games", BuildBody() );
 
 			int y = EventGumpLayout.Height - 70;
 

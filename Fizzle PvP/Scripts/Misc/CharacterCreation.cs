@@ -33,7 +33,7 @@ namespace Server.Misc
 			PackBlessed( new KeyRing() );	// Fizzle: blessed keychain
 			PackItem( new Candle() );
 			PackBlessed( new SkillScroll( m ) );	// Fizzle: soulbound skill deed, 4 skills to 50
-			PackBlessed( new StatBall( m ) );		// Fizzle: soulbound stat ball, stats to 50 / 45 / 35
+			PackBlessed( new StatBall( m ) );		// Fizzle: soulbound stat ball, stats to 60 / 45 / 35
 			PackBlessed( new CommandListScroll() );	// Fizzle: opens the .commands list
 
 			PackStarterHorse( m );

@@ -10,14 +10,14 @@ namespace Server.Items
 {
 	/// <summary>
 	/// Soulbound starting stat ball: double-click, press Raise on each stat in order.
-	/// The first stat picked goes to 50, the second to 45, the last to 35.
+	/// The first stat picked goes to 60, the second to 45, the last to 35.
 	/// Same rules as the skill scroll: every new character gets one bound to them,
 	/// players can use one once per character, staff can use them freely.
 	/// </summary>
 	public class StatBall : Item
 	{
 		/// <summary>Values handed out in pick order: first, second, third.</summary>
-		public static readonly int[] Targets = new int[] { 50, 45, 35 };
+		public static readonly int[] Targets = new int[] { 60, 45, 35 };
 
 		/// <summary>Ball graphic.</summary>
 		public const int BallID = 0xE73;
@@ -245,7 +245,7 @@ namespace Server.Items
 namespace Server.Gumps
 {
 	/// <summary>
-	/// Stat picker. Raise on a stat queues it: first gets 50, second 45, third 35.
+	/// Stat picker. Raise on a stat queues it: first gets 60, second 45, third 35.
 	/// Pressing Raise again on a queued stat takes it back out.
 	/// </summary>
 	public class StatBallGump : Gump

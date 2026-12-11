@@ -34,7 +34,7 @@ Everything under `Scripts/Custom/`, plus the custom config files in `Scripts/Mis
 | ShrinkSystem | Pet statues | [[Shrink System]] |
 | Stones | Bank, resurrection, travel | [[Stones]] |
 | HelpGump | `.help` / `.commands` for players: parchment scroll of their commands; click one for what it does | [[Help Gump]] |
-| StartingItems | Starter items every new character gets: soulbound, once-per-character skill deed (4 skills to 50) and stat ball (stats to 50 / 45 / 35), plus a blessed command list scroll | [[Skill Scroll]], [[Stat Ball]], [[Help Gump]] |
+| StartingItems | Starter items every new character gets: soulbound, once-per-character skill deed (4 skills to 50) and stat ball (stats to 60 / 45 / 35), plus a blessed command list scroll | [[Skill Scroll]], [[Stat Ball]], [[Help Gump]] |
 | NewGate | Animated gate (0x4BCB–0x4BD8) | [[NewGate]] |
 | TargetAssist | No-delay macros | [[Target Assist]] |
 | VeteranSystem | Playtime ranks, veteran coins | [[Veteran System]] |

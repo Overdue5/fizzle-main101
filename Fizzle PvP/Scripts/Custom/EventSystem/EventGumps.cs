@@ -7,7 +7,7 @@ using Server.Network;
 namespace Server.Gumps
 {
 	/* Fizzle: the Event Master's gumps. A stone frame with a scrolling text
-	 * panel and three buttons along the bottom: Join Game, Cancel, How to Play.
+	 * panel and two buttons along the bottom: Join Game and How to Play (right-click to close).
 	 * How to Play opens its own page, with Back to return here.
 	 */
 	public static class EventGumpLayout
@@ -62,7 +62,6 @@ namespace Server.Gumps
 			int y = EventGumpLayout.Height - 70;
 
 			EventGumpLayout.AddButton( this, 45, y, 4005, 4007, ButtonJoin, "Join Game" );
-			EventGumpLayout.AddButton( this, 200, y, 4017, 4019, 0, "Cancel" );
 			EventGumpLayout.AddButton( this, 330, y, 4011, 4013, ButtonHowToPlay, "How to Play" );
 		}
 

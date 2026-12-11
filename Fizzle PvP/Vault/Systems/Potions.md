@@ -78,3 +78,19 @@ Shrink potion, Greater Shrink Potion, Advanced Shrink potion, all hue 2262 (`Shr
 
 ## Known issues
 - None yet.
+
+## .drink command
+`.drink <potion>` drinks the strongest potion of that kind from your backpack (bags inside it count). It goes through the potion's normal double-click, so the 12 s cooldown and every other rule still apply; explosion potions start their throw target as usual. Poison potions are left out. With no name, or a wrong one, it lists the names. File: `Scripts/Custom/Potions/DrinkCommand.cs`.
+
+| Name | Also | Order tried |
+|---|---|---|
+| heal | yellow, gh | greater, normal, lesser |
+| cure | orange, gc | greater, normal, lesser |
+| refresh | red, stam, stamina | total, normal |
+| mana | blue | wind soul total mana, total, normal, lesser |
+| strength | str, white | greater, normal |
+| agility | agi, dex | greater, normal |
+| nightsight | ns, night | — |
+| explosion | explo, purple, ex | greater, normal, lesser |
+| invis | invisibility | — |
+| shrink | | advanced, greater, normal |

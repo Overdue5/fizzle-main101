@@ -34,7 +34,7 @@ namespace Server.Commands
 
 			Register( "ClearFacet", AccessLevel.Administrator, new CommandEventHandler( ClearFacet_OnCommand ) );
 
-			Register( "Where", AccessLevel.Counselor, new CommandEventHandler( Where_OnCommand ) );
+			Register( "Where", AccessLevel.Player, new CommandEventHandler( Where_OnCommand ) ); // Fizzle: players too (stock Counselor)
 
 			Register( "AutoPageNotify", AccessLevel.Counselor, new CommandEventHandler( APN_OnCommand ) );
 			Register( "APN", AccessLevel.Counselor, new CommandEventHandler( APN_OnCommand ) );
@@ -109,12 +109,39 @@ namespace Server.Commands
 			}
 		}
 
+		/// <summary>
+		/// Fizzle: the nearest named region you stand in (a house, a dungeon level,
+		/// a town...), or "the wilderness" if none has a name.
+		/// </summary>
+		private static string PlaceName( Region reg )
+		{
+			while ( reg != null )
+			{
+				if ( reg is Server.Regions.HouseRegion )
+					return "a house";
+
+				if ( !String.IsNullOrEmpty( reg.Name ) && !reg.IsDefault )
+					return reg.Name;
+
+				reg = reg.Parent;
+			}
+
+			return "the wilderness";
+		}
+
 		[Usage( "Where" )]
 		[Description( "Tells the commanding player his coordinates, region, and facet." )]
 		public static void Where_OnCommand( CommandEventArgs e )
 		{
 			Mobile from = e.Mobile;
 			Map map = from.Map;
+
+			// Fizzle: players get one plain line with the place name.
+			if ( from.AccessLevel == AccessLevel.Player )
+			{
+				from.SendMessage( "You are at {0}, {1}, {2} in {3} ({4}).", from.X, from.Y, from.Z, PlaceName( from.Region ), map );
+				return;
+			}
 
 			from.SendMessage( "You are at {0} {1} {2} in {3}.", from.X, from.Y, from.Z, map );
 

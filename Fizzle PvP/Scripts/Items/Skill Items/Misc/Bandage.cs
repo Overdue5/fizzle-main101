@@ -58,6 +58,36 @@ namespace Server.Items
 			int version = reader.ReadInt();
 		}
 
+		private bool m_UseOnSelf; // Fizzle: set only while UseOnSelf runs
+
+		/// <summary>
+		/// Fizzle: uses this bandage on yourself with no target cursor (.bandageself).
+		/// Goes through Mobile.Use, so duel, region and every other item rule that
+		/// applies to double-clicking a bandage still applies.
+		/// </summary>
+		public void UseOnSelf( Mobile from )
+		{
+			m_UseOnSelf = true;
+
+			try
+			{
+				from.Use( this );
+			}
+			finally
+			{
+				m_UseOnSelf = false;
+			}
+		}
+
+		private void Apply( Mobile from, Mobile patient )
+		{
+			if ( BandageContext.BeginHeal( from, patient ) != null )
+			{
+				if ( !Engines.ConPVP.DuelContext.IsFreeConsume( from ) )
+					Consume();
+			}
+		}
+
 		public override void OnDoubleClick( Mobile from )
 		{
 			/* Fizzle: a bandage already on the way is left alone. Spamming the
@@ -72,6 +102,12 @@ namespace Server.Items
 			if ( from.InRange( GetWorldLocation(), Range ) )
 			{
 				from.RevealingAction();
+
+				if ( m_UseOnSelf )
+				{
+					Apply( from, from );
+					return;
+				}
 
 				from.SendLocalizedMessage( 500948 ); // Who will you use the bandages on?
 
@@ -101,11 +137,7 @@ namespace Server.Items
 				{
 					if ( from.InRange( m_Bandage.GetWorldLocation(), Bandage.Range ) )
 					{
-						if ( BandageContext.BeginHeal( from, (Mobile)targeted ) != null )
-						{
-							if ( !Engines.ConPVP.DuelContext.IsFreeConsume( from ) )
-								m_Bandage.Consume();
-						}
+						m_Bandage.Apply( from, (Mobile)targeted );
 					}
 					else
 					{

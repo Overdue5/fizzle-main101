@@ -32,6 +32,7 @@ Part of the [[Combat Config|`[combat`]] gump, **Spells** tab. Code: `Scripts/Mis
 | Scroll circle bonus | 2 | Unused: scrolls use the book's fizzle check |
 
 - **Hidden casting:** starting a cast does not reveal you. You are revealed when the spell goes off (`Spell.CheckSequence`, only for spells with `RevealOnCast`). A fizzle (including a broken or replaced cast) reveals you (`Spell.DoFizzle`, `RevealOnFizzle`).
+- **Fizzles cost no mana:** a spell that fizzles because its target went out of range, out of sight or died during the cast takes no mana (`Spell.LostTargetCostsMana` false; true restores the old mana loss). A failed skill roll never took mana either; mana is only spent when the spell actually goes off (`Spell.CheckSequence`).
 - **Invisibility** lasts until you reveal yourself (no timer), the same as the potion. See [[Potions#Invisibility potions]].
 
 - **Explosion** hits instantly when the cast finishes (`ExplosionSpell.ExplosionDelay = 0`; stock waited 2.5 s).

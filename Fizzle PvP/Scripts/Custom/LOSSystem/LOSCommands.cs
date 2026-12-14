@@ -27,6 +27,7 @@ namespace Server.Custom.LOS
 			CommandSystem.Register( "LOSHere", AccessLevel.GameMaster, new CommandEventHandler( LOSHere_OnCommand ) );
 			CommandSystem.Register( "LOSRemove", AccessLevel.GameMaster, new CommandEventHandler( LOSRemove_OnCommand ) );
 			CommandSystem.Register( "LOSShow", AccessLevel.GameMaster, new CommandEventHandler( LOSShow_OnCommand ) );
+			CommandSystem.Register( "LOSBlocker", AccessLevel.GameMaster, new CommandEventHandler( LOSBlocker_OnCommand ) );
 			CommandSystem.Register( "LOSToggle", AccessLevel.Administrator, new CommandEventHandler( LOSToggle_OnCommand ) );
 			CommandSystem.Register( "LOSCliff", AccessLevel.Administrator, new CommandEventHandler( LOSCliff_OnCommand ) );
 		}
@@ -83,11 +84,37 @@ namespace Server.Custom.LOS
 			e.Mobile.Target = new RemoveTarget();
 		}
 
+		[Usage( "LOSBlocker show" )]
+		[Description( "Same as [LOSShow: flashes every listed sight blocker nearby." )]
+		public static void LOSBlocker_OnCommand( CommandEventArgs e )
+		{
+			if ( e.Length > 0 && !Insensitive.Equals( e.GetString( 0 ), "show" ) )
+			{
+				e.Mobile.SendMessage( "Usage: [LOSBlocker show" );
+				return;
+			}
+
+			LOSShow_OnCommand( e );
+		}
+
 		[Usage( "LOSShow" )]
 		[Description( "Flashes every sight blocker nearby -- markers and anything using a listed graphic." )]
 		public static void LOSShow_OnCommand( CommandEventArgs e )
 		{
 			Mobile from = e.Mobile;
+
+			// Fizzle: [LOSShow cliff = [LOSCliff show.
+			if ( e.Length > 0 && Insensitive.Equals( e.GetString( 0 ), "cliff" ) )
+			{
+				if ( from.AccessLevel < AccessLevel.Administrator )
+				{
+					from.SendMessage( "Cliff show needs Administrator access." );
+					return;
+				}
+
+				LOSCliff_OnCommand( new CommandEventArgs( from, "LOSCliff", "show", new string[] { "show" } ) );
+				return;
+			}
 			List<SightBlocker> all = SightBlocker.AllBlockers;
 			int markers = 0;
 
@@ -102,18 +129,11 @@ namespace Server.Custom.LOS
 				}
 			}
 
-			int tiles = 0;
-			List<LOSTileEntry> entries = LOSTiles.Entries;
+			// Fizzle: one pass over the area looking each graphic up, rather than one
+			// pass per listed graphic (the Sphere default list has ~9,700 of them).
+			int tiles = LOSTiles.PreviewAll( from, 18 );
 
-			for ( int i = 0; i < entries.Count; ++i )
-			{
-				LOSTileEntry entry = entries[i];
-
-				if ( entry != null && entry.Active )
-					tiles += LOSTiles.Preview( from, entry, 24 );
-			}
-
-			from.SendMessage( "Within 24 tiles: {0} marker{1}, {2} blocked graphic{3}.",
+			from.SendMessage( "Within 18 tiles: {0} marker{1}, {2} blocked graphic{3}.",
 				markers, markers == 1 ? "" : "s", tiles, tiles == 1 ? "" : "s" );
 		}
 
@@ -126,7 +146,7 @@ namespace Server.Custom.LOS
 			e.Mobile.SendMessage( "Line of sight blocking is now {0}.", LOSConfig.Enabled ? "enabled" : "disabled" );
 		}
 
-		[Usage( "LOSCliff [on | off | step <z> | diff <z> | show]" )]
+		[Usage( "LOSCliff [on | off | mode sphere|fizzle | walls | doors | step <z> | diff <z> | show | info]" )]
 		[Description( "Cliff and ledge sight blocking. No argument shows the settings; show flashes every cliff edge within 18 tiles. Changes last until restart -- set them in LOSConfig to keep them." )]
 		public static void LOSCliff_OnCommand( CommandEventArgs e )
 		{
@@ -137,6 +157,26 @@ namespace Server.Custom.LOS
 			{
 				case "on": LOSConfig.CliffBlocking = true; break;
 				case "off": LOSConfig.CliffBlocking = false; break;
+				case "mode":
+					if ( e.Length > 1 )
+						LOSConfig.CliffSphereMode = !Insensitive.Equals( e.GetString( 1 ), "fizzle" );
+					else
+						LOSConfig.CliffSphereMode = !LOSConfig.CliffSphereMode;
+					break;
+				case "walls":
+					LOSConfig.SphereWallsBlock = !LOSConfig.SphereWallsBlock;
+					from.SendMessage( "Sphere mode: walls, trees and impassable tiles {0} sight.", LOSConfig.SphereWallsBlock ? "block" : "do not block" );
+					break;
+				case "doors":
+					LOSConfig.SphereDoorsBlock = !LOSConfig.SphereDoorsBlock;
+					from.SendMessage( "Sphere mode: doors {0} sight.", LOSConfig.SphereDoorsBlock ? "block" : "do not block" );
+					break;
+				case "steep":
+					if ( e.Length > 1 )
+						LOSConfig.SphereSteepLand = Insensitive.Equals( e.GetString( 1 ), "off" ) ? 0 : Math.Max( 1, e.GetInt32( 1 ) );
+
+					from.SendMessage( LOSConfig.SphereSteepLand > 0 ? String.Format( "Sphere mode: land with corners {0} or more apart blocks sight.", LOSConfig.SphereSteepLand ) : "Sphere mode: steep land does not block (pure Sphere)." );
+					break;
 				case "step":
 					if ( e.Length > 1 )
 						LOSConfig.CliffStepHeight = Math.Max( 1, e.GetInt32( 1 ) );
@@ -164,12 +204,31 @@ namespace Server.Custom.LOS
 				case "show":
 				{
 					Map map = from.Map;
-					int count = 0;
+					int count = 0, rock = 0;
 
 					for ( int x = from.X - 18; x <= from.X + 18; ++x )
 					{
 						for ( int y = from.Y - 18; y <= from.Y + 18; ++y )
 						{
+							if ( LOSConfig.CliffSphereMode )
+							{
+								// Red: a step of more than 16 up or down. Blue: rock / mountain edge.
+								int z;
+								SphereLOS.EdgeKind kind = SphereLOS.GetEdge( map, x, y, out z );
+
+								if ( kind == SphereLOS.EdgeKind.None )
+									continue;
+
+								Effects.SendLocationEffect( new Point3D( x, y, z ), map, 0x376A, 40, 10, kind == SphereLOS.EdgeKind.Rock ? 0x59 : 0x21, 0 );
+
+								if ( kind == SphereLOS.EdgeKind.Rock )
+									++rock;
+								else
+									++count;
+
+								continue;
+							}
+
 							if ( !LOSCore.IsCliffTile( map, x, y ) )
 								continue;
 
@@ -178,7 +237,11 @@ namespace Server.Custom.LOS
 						}
 					}
 
-					from.SendMessage( "{0} cliff edge tile{1} nearby (step {2}).", count, count == 1 ? "" : "s", LOSConfig.CliffStepHeight );
+					if ( LOSConfig.CliffSphereMode )
+						from.SendMessage( "Sphere mode: {0} cliff tile{1} (red: a step of more than 16 up or down) and {2} rock edge tile{3} (blue: impassable rock or mountain) nearby.", count, count == 1 ? "" : "s", rock, rock == 1 ? "" : "s" );
+					else
+						from.SendMessage( "{0} cliff edge tile{1} nearby (step {2}).", count, count == 1 ? "" : "s", LOSConfig.CliffStepHeight );
+
 					return;
 				}
 			}
@@ -189,8 +252,18 @@ namespace Server.Custom.LOS
 				from.SendMessage( "Saved -- live now and kept after restarts." );
 			}
 
-			from.SendMessage( "Cliff blocking: {0}. Step height {1} within {3} tile(s), minimum height difference {2}.",
-				LOSConfig.CliffBlocking ? "ON" : "OFF", LOSConfig.CliffStepHeight, LOSConfig.CliffMinHeightDifference, LOSConfig.CliffWindow );
+			if ( LOSConfig.CliffSphereMode )
+			{
+				from.SendMessage( "Cliff blocking: {0}. Mode: Sphere 0.55i (any step of more than {1} Z blocks; more than {2} between you and the target at the end). Walls/trees: {3}. Doors: {4}. Steep land: {5}.",
+					LOSConfig.CliffBlocking ? "ON" : "OFF", SphereLOS.PlayerHeight, SphereLOS.EndHeightDifference,
+					LOSConfig.SphereWallsBlock ? "block" : "don't block", LOSConfig.SphereDoorsBlock ? "block" : "don't block",
+					LOSConfig.SphereSteepLand > 0 ? "corners " + LOSConfig.SphereSteepLand + "+ apart block" : "off" );
+			}
+			else
+			{
+				from.SendMessage( "Cliff blocking: {0}. Mode: Fizzle. Step height {1} within {3} tile(s), minimum height difference {2}.",
+					LOSConfig.CliffBlocking ? "ON" : "OFF", LOSConfig.CliffStepHeight, LOSConfig.CliffMinHeightDifference, LOSConfig.CliffWindow );
+			}
 		}
 
 		private class CliffInfoTarget : Target
@@ -227,12 +300,15 @@ namespace Server.Custom.LOS
 
 				from.SendMessage( "Counted as stairs/floor: {0}.", LOSCore.IsCovered( map, x, y ) ? "yes" : "no" );
 
+				foreach ( string line in SphereLOS.Explain( map, x, y ) )
+					from.SendMessage( 0x3B2, line );
+
 				StaticTile[] statics = map.Tiles.GetStaticTiles( x, y, true );
 
 				for ( int i = 0; i < statics.Length; ++i )
 				{
 					ItemData id = TileData.ItemTable[statics[i].ID & TileData.MaxItemValue];
-					from.SendMessage( "Static 0x{0:X4} ({1}) Z {2} height {3} flags {4}.", statics[i].ID, id.Name, statics[i].Z, id.CalcHeight, id.Flags );
+					from.SendMessage( "Static 0x{0:X4} ({1}) Z {2} height {3} flags {4}. Sphere: {5}.", statics[i].ID, id.Name, statics[i].Z, id.CalcHeight, id.Flags, SphereLOS.Describe( statics[i].ID ) );
 				}
 			}
 		}

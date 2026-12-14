@@ -44,3 +44,5 @@
 - [ ] Metals: mining carts, supply bags, BOD rewards and coloured anvils only know the stock metals (see [[Metals & Ores]]).
 - [ ] Test Silver and Golden weapons in game: `[props` DamageLevel = Silver / Golden, check hue 2337 / 2369, label, extra damage on a skeleton (Silver) and more devastating blows (Golden). Decide if +25% undead and 25% devastating blows feel right. See [[Loot Levels]].
 - [ ] Test Blackthorn's Army in game: gear locked, 25% armor-piece drop, rusty/old copper names and hue 1455. See [[Blackthorn's Army]].
+- [ ] Test the resurrection stone flash in game: looks right, and 1.8 s is long enough to click. See [[Stones#Resurrection Stone]].
+- [ ] Test `.arm` / `.disarm` in game with a real client: target cursor, messages, paperdoll. See [[Player Commands#.arm and .disarm]].

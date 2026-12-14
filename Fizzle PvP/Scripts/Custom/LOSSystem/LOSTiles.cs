@@ -248,6 +248,54 @@ namespace Server.Custom.LOS
 			Refresh();
 		}
 
+		/// <summary>Note put on every entry the Default button adds.</summary>
+		public const string DefaultNote = "Sphere 0.55i default";
+
+		/// <summary>
+		/// Fizzle: is this graphic in the Sphere 0.55i default set? Doors, and anything
+		/// tiledata marks impassable that is taller than 0 and not water -- walls, trees,
+		/// rocks, tables, counters, chests, statues... Chairs and benches are left out,
+		/// as in Sphere.
+		/// </summary>
+		public static bool IsSphereDefault( int itemID )
+		{
+			if ( itemID <= 0 || itemID > TileData.MaxItemValue || SphereLOS.IsChair( itemID ) )
+				return false;
+
+			ItemData id = TileData.ItemTable[itemID];
+
+			if ( ( id.Flags & TileFlag.Door ) != 0 )
+				return true;
+
+			return ( id.Flags & TileFlag.Impassable ) != 0 && ( id.Flags & TileFlag.Wet ) == 0 && id.Height > 0;
+		}
+
+		/// <summary>
+		/// Fizzle: empties the list and fills it with the Sphere 0.55i default set.
+		/// Returns how many graphics were listed.
+		/// </summary>
+		public static int ResetToDefault()
+		{
+			m_Table.Clear();
+			m_List.Clear();
+
+			for ( int itemID = 1; itemID <= TileData.MaxItemValue; ++itemID )
+			{
+				if ( !IsSphereDefault( itemID ) )
+					continue;
+
+				LOSTileEntry entry = new LOSTileEntry( itemID, LOSConfig.DefaultBlockHeight );
+				entry.Note = DefaultNote;
+
+				m_Table[itemID] = entry;
+				m_List.Add( entry );
+			}
+
+			Refresh();
+
+			return m_List.Count;
+		}
+
 		/// <summary>
 		/// Registers every graphic sharing a tiledata name -- "counter" catches all
 		/// the counter pieces in one go, not just the one that was clicked.
@@ -333,6 +381,78 @@ namespace Server.Custom.LOS
 		/// staff can confirm at a glance what a graphic actually catches.
 		/// Returns how many spots were shown.
 		/// </summary>
+		/// <summary>
+		/// Fizzle: flashes every listed static and item around the mobile in one pass,
+		/// one flash per tile (on the highest listed piece). Statics flash white,
+		/// placed items gold. Returns how many tiles were marked.
+		/// </summary>
+		public static int PreviewAll( Mobile from, int radius )
+		{
+			if ( from == null || from.Map == null || from.Map == Map.Internal || m_List.Count == 0 )
+				return 0;
+
+			Map map = from.Map;
+			int shown = 0;
+			const int MaxEffects = 600;
+
+			if ( m_AnyStatics )
+			{
+				for ( int x = from.X - radius; x <= from.X + radius && shown < MaxEffects; ++x )
+				{
+					for ( int y = from.Y - radius; y <= from.Y + radius && shown < MaxEffects; ++y )
+					{
+						StaticTile[] tiles = map.Tiles.GetStaticTiles( x, y, true );
+						int topZ = int.MinValue;
+
+						for ( int i = 0; i < tiles.Length; ++i )
+						{
+							LOSTileEntry e = Lookup( tiles[i].ID );
+
+							if ( e == null || !e.Active || !e.IncludeStatics )
+								continue;
+
+							int z = tiles[i].Z + e.RealHeight;
+
+							if ( z > topZ )
+								topZ = z;
+						}
+
+						if ( topZ == int.MinValue )
+							continue;
+
+						Effects.SendLocationEffect( new Point3D( x, y, topZ ), map, 0x376A, 24, 10, 0, 0 );
+						++shown;
+					}
+				}
+			}
+
+			if ( m_AnyItems && shown < MaxEffects )
+			{
+				IPooledEnumerable eable = map.GetItemsInRange( from.Location, radius );
+
+				foreach ( Item item in eable )
+				{
+					if ( item == null || item.Deleted || item.Parent != null || !item.Visible )
+						continue;
+
+					LOSTileEntry e = Lookup( item.ItemID );
+
+					if ( e == null || !e.Active || !e.IncludeItems )
+						continue;
+
+					Point3D p = item.GetWorldLocation();
+					Effects.SendLocationEffect( new Point3D( p.X, p.Y, p.Z + e.RealHeight ), map, 0x376A, 24, 10, 0x35, 0 );
+
+					if ( ++shown >= MaxEffects )
+						break;
+				}
+
+				eable.Free();
+			}
+
+			return shown;
+		}
+
 		public static int Preview( Mobile from, LOSTileEntry entry, int radius )
 		{
 			if ( from == null || entry == null || from.Map == null || from.Map == Map.Internal )
@@ -379,7 +499,7 @@ namespace Server.Custom.LOS
 					if ( ( item.ItemID & TileData.MaxItemValue ) != entry.ItemID )
 						continue;
 
-					Effects.SendLocationEffect( item.GetWorldLocation(), map, 0x376A, 24, 10, 0x47E, 0 );
+					Effects.SendLocationEffect( item.GetWorldLocation(), map, 0x376A, 24, 10, 0x35, 0 );
 
 					if ( ++shown >= MaxEffects )
 						break;
@@ -531,7 +651,19 @@ namespace Server.Custom.LOS
 		{
 			if ( m_Instance == null || m_Instance.Deleted )
 				new LOSPersistence();
+
+			// Fizzle: once, the old hand-made list is replaced by the Sphere 0.55i default
+			// set. After that the list is left alone (the Default button resets it).
+			if ( !m_Instance.m_DefaultsApplied )
+			{
+				int count = LOSTiles.ResetToDefault();
+				m_Instance.m_DefaultsApplied = true;
+				Console.WriteLine( "LOS system: blocked graphics list set to the Sphere 0.55i default ({0} graphics).", count );
+			}
 		}
+
+		/// <summary>True once the Sphere default list has been put in place.</summary>
+		private bool m_DefaultsApplied;
 
 		public override string DefaultName { get { return "LOS system persistence -- do not delete"; } }
 
@@ -558,7 +690,9 @@ namespace Server.Custom.LOS
 		{
 			base.Serialize( writer );
 
-			writer.Write( (int) 1 ); // version
+			writer.Write( (int) 2 ); // version
+
+			writer.Write( (bool) m_DefaultsApplied );
 
 			LOSTiles.Serialize( writer );
 		}
@@ -571,8 +705,12 @@ namespace Server.Custom.LOS
 
 			switch ( version )
 			{
+				case 2:
 				case 1:
 				{
+					if ( version >= 2 )
+						m_DefaultsApplied = reader.ReadBool();
+
 					/* One length prefixed string. Even if its contents are nonsense,
 					 * the right number of bytes is consumed and the rest of the world
 					 * still loads -- the list simply comes back empty or short.

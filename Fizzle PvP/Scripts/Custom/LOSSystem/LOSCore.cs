@@ -112,6 +112,26 @@ namespace Server.Custom.LOS
 		/// </summary>
 		public static bool CliffOnlyOnLand = true;
 
+		/// <summary>
+		/// Fizzle: true = cliffs work like Sphere 0.55i (SphereLOS.cs): sight walks tile by tile and
+		/// any single step of more than 16 Z, up or down, blocks. The Cliff* settings above are then
+		/// not used. false = the older Fizzle cliff rules above.
+		/// </summary>
+		public static bool CliffSphereMode = true;
+
+		/// <summary>Sphere mode: walls, trees and other impassable tiles on the walk block sight.</summary>
+		public static bool SphereWallsBlock = true;
+
+		/// <summary>Sphere mode: doors (open or shut) on the walk block sight.</summary>
+		public static bool SphereDoorsBlock = true;
+
+		/// <summary>
+		/// Fizzle addition to Sphere mode: bare land whose corners are at least this far
+		/// apart (a steep cliff face that is not rock land) blocks sight like rock.
+		/// Ordinary hills are 8 or less. 0 = off (pure Sphere 0.55i).
+		/// </summary>
+		public static int SphereSteepLand = 10;
+
 		/// <summary>Shortest gap between two "Target can not be seen" messages to the same player.</summary>
 		public static TimeSpan MessageDelay = TimeSpan.FromSeconds( 1.0 );
 
@@ -148,7 +168,9 @@ namespace Server.Custom.LOS
 			if ( !LOSConfig.Enabled || map == null || map == Map.Internal )
 				return false;
 
-			if ( BlocksByGraphic( map, org, dest ) )
+			// Fizzle: in Sphere mode the listed graphics are judged by the Sphere walk
+			// (BlocksByCliff -> SphereLOS), not by the straight line with sight heights.
+			if ( !( LOSConfig.CliffBlocking && LOSConfig.CliffSphereMode ) && BlocksByGraphic( map, org, dest ) )
 				return true;
 
 			if ( BlocksByMarker( map, org, dest ) )
@@ -460,6 +482,10 @@ namespace Server.Custom.LOS
 			if ( !LOSConfig.CliffBlocking || map == null || map == Map.Internal )
 				return false;
 
+			// Fizzle: Sphere 0.55i style walk (see SphereLOS.cs).
+			if ( LOSConfig.CliffSphereMode )
+				return SphereLOS.Blocks( map, org, dest );
+
 			int dx = dest.X - org.X;
 			int dy = dest.Y - org.Y;
 
@@ -715,6 +741,10 @@ namespace Server.Custom.LOS
 				LOSConfig.CliffMinHeightDifference = ReadInt( root, "MinHeightDifference", LOSConfig.CliffMinHeightDifference );
 				LOSConfig.CliffIgnoreStairs = ReadBool( root, "IgnoreStairs", LOSConfig.CliffIgnoreStairs );
 				LOSConfig.CliffOnlyOnLand = ReadBool( root, "OnlyOnLand", LOSConfig.CliffOnlyOnLand );
+				LOSConfig.CliffSphereMode = ReadBool( root, "SphereMode", LOSConfig.CliffSphereMode );
+				LOSConfig.SphereWallsBlock = ReadBool( root, "SphereWalls", LOSConfig.SphereWallsBlock );
+				LOSConfig.SphereDoorsBlock = ReadBool( root, "SphereDoors", LOSConfig.SphereDoorsBlock );
+				LOSConfig.SphereSteepLand = ReadInt( root, "SphereSteep", LOSConfig.SphereSteepLand );
 			}
 			catch ( Exception e )
 			{
@@ -742,6 +772,10 @@ namespace Server.Custom.LOS
 				Write( doc, root, "MinHeightDifference", LOSConfig.CliffMinHeightDifference.ToString() );
 				Write( doc, root, "IgnoreStairs", LOSConfig.CliffIgnoreStairs.ToString() );
 				Write( doc, root, "OnlyOnLand", LOSConfig.CliffOnlyOnLand.ToString() );
+				Write( doc, root, "SphereMode", LOSConfig.CliffSphereMode.ToString() );
+				Write( doc, root, "SphereWalls", LOSConfig.SphereWallsBlock.ToString() );
+				Write( doc, root, "SphereDoors", LOSConfig.SphereDoorsBlock.ToString() );
+				Write( doc, root, "SphereSteep", LOSConfig.SphereSteepLand.ToString() );
 
 				doc.Save( CliffSettingsPath );
 			}

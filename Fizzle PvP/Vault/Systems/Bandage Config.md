@@ -27,6 +27,9 @@ Files: `Scripts/Custom/BloodyBandage/BloodyBandage.cs`, `EndHeal` in `Scripts/It
 ## One bandage at a time
 Using a bandage while one is already being applied does nothing: no target cursor, no bandage used, the running one carries on ("You are already applying bandages."). Spamming the bandage key can't restart the timer. Code: `Bandage.OnDoubleClick`, `BandageContext.BeginHeal`.
 
+## .bandageself
+Players can type `.bandageself` to bandage themselves without a target cursor. See [[Player Commands]].
+
 ## Emotes
 Everyone nearby sees, overhead in dark red `0x26` (the monster / murderer name colour, `BandageContext.BandageEmoteHue`):
 - On starting: you see `*You begin applying a bandage*`, others `*You see Storm applying a bandage*`

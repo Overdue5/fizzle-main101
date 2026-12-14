@@ -16,6 +16,7 @@ never touched.
 | `LOSMarkerGump.cs` | The marker list gump |
 | `LOSCommands.cs` | `[LOS`, `[LOSAdd`, `[LOSMarkers`, `[LOSHere`, `[LOSRemove`, `[LOSShow`, `[LOSToggle` |
 | `LOSCastWatcher.cs` | Fizzles a cast in progress the moment sight to its target is lost |
+| `SphereLOS.cs` | Sphere 0.55i style cliff sight: walks tile by tile, a step of more than 16 Z, any impassable tile (walls, trees, tables...) or a door blocks; chairs never do (default cliff mode; `[LOSCliff mode fizzle` for the old rules) |
 
 ## Edits made to existing files
 

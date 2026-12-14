@@ -116,7 +116,7 @@ namespace Server.Custom.LOS
 				AddLabel( 22, y, hue, i.ToString() );
 
 				// The ID doubles as the preview button for that graphic.
-				AddButton( 50, y + 2, 2103, 2104, 70000 + i, GumpButtonType.Reply, 0 );
+				AddButton( 50, y + 2, 2103, 2104, 700000 + i, GumpButtonType.Reply, 0 );
 				AddLabel( 64, y, hue, String.Format( "0x{0:X4}", e.ItemID ) );
 
 				AddLabelCropped( 130, y, 155, 20, hue, e.TileName );
@@ -124,13 +124,13 @@ namespace Server.Custom.LOS
 				AddLabel( 340, y, hue, e.BlockHeight.ToString() );
 
 				// Statics / items / active toggles
-				AddButton( 385, y, e.IncludeStatics ? 4006 : 4002, e.IncludeStatics ? 4008 : 4004, 20000 + i, GumpButtonType.Reply, 0 );
-				AddButton( 428, y, e.IncludeItems ? 4006 : 4002, e.IncludeItems ? 4008 : 4004, 30000 + i, GumpButtonType.Reply, 0 );
-				AddButton( 468, y, e.Active ? 4006 : 4002, e.Active ? 4008 : 4004, 10000 + i, GumpButtonType.Reply, 0 );
+				AddButton( 385, y, e.IncludeStatics ? 4006 : 4002, e.IncludeStatics ? 4008 : 4004, 200000 + i, GumpButtonType.Reply, 0 );
+				AddButton( 428, y, e.IncludeItems ? 4006 : 4002, e.IncludeItems ? 4008 : 4004, 300000 + i, GumpButtonType.Reply, 0 );
+				AddButton( 468, y, e.Active ? 4006 : 4002, e.Active ? 4008 : 4004, 100000 + i, GumpButtonType.Reply, 0 );
 
-				AddButton( 510, y, 4029, 4031, 40000 + i, GumpButtonType.Reply, 0 );
-				AddButton( 556, y, 4005, 4007, 50000 + i, GumpButtonType.Reply, 0 );
-				AddButton( 597, y, 4017, 4019, 60000 + i, GumpButtonType.Reply, 0 );
+				AddButton( 510, y, 4029, 4031, 400000 + i, GumpButtonType.Reply, 0 );
+				AddButton( 556, y, 4005, 4007, 500000 + i, GumpButtonType.Reply, 0 );
+				AddButton( 597, y, 4017, 4019, 600000 + i, GumpButtonType.Reply, 0 );
 
 				y += RowHeight;
 			}
@@ -152,6 +152,10 @@ namespace Server.Custom.LOS
 
 			AddButton( 430, FooterY, 4011, 4013, 4, GumpButtonType.Reply, 0 );
 			AddLabel( 464, FooterY, 1153, "Refresh" );
+
+			// Fizzle: put the list back to the Sphere 0.55i default set.
+			AddButton( 560, FooterY, 4020, 4022, 9, GumpButtonType.Reply, 0 );
+			AddLabel( 594, FooterY, 1153, "Default" );
 
 			AddButton( 22, FooterY + 26, 4011, 4013, 8, GumpButtonType.Reply, 0 );
 			AddLabel( 56, FooterY + 26, 1153, "Tile markers (single spots)" );
@@ -247,6 +251,25 @@ namespace Server.Custom.LOS
 			Resend( from, page, -1 );
 		}
 
+		/// <summary>Fizzle: the Default button's confirmation.</summary>
+		private static void DefaultConfirm_Callback( Mobile from, bool okay, object state )
+		{
+			int page = state is int ? (int)state : 0;
+
+			if ( from == null || from.AccessLevel < AccessLevel.GameMaster )
+				return;
+
+			if ( !okay )
+			{
+				Resend( from, page );
+				return;
+			}
+
+			int count = LOSTiles.ResetToDefault();
+			from.SendMessage( "Blocked graphics list reset to the Sphere 0.55i default: {0} graphics.", count );
+			Resend( from, 0 );
+		}
+
 		public static void Resend( Mobile from, int page, int selected )
 		{
 			from.CloseGump( typeof( LOSGump ) );
@@ -311,10 +334,18 @@ namespace Server.Custom.LOS
 					LOSMarkerGump.Resend( from, 0 );
 					return;
 				}
+				case 9:
+				{
+					from.CloseGump( typeof( WarningGump ) );
+					from.SendGump( new WarningGump( 1060635, 30720,
+						String.Format( "Reset the blocked graphics list to the Sphere 0.55i default? Every entry now on the list ({0}) is removed, including anything you added or changed, and replaced with the default set: doors and every impassable object (walls, trees, rocks, tables, counters, chests...), chairs and benches left out.", LOSTiles.Count ),
+						0xFFC000, 420, 260, new WarningGumpCallback( DefaultConfirm_Callback ), m_Page ) );
+					return;
+				}
 			}
 
-			int index = id % 10000;
-			int action = id / 10000;
+			int index = id % 100000;
+			int action = id / 100000;
 
 			if ( index < 0 || index >= m_List.Count )
 			{

@@ -14,7 +14,7 @@ Everything under `Scripts/Custom/`, plus the custom config files in `Scripts/Mis
 | FastTurn | Smooth turning | [[FastTurn]] |
 | FieldRules | Field durations, caster immunity, top field wins | [[Field Spells]] |
 | HueBrowser | `[rarehues` | [[Admin Tools#Rare Hues browser]] |
-| LOSSystem | Line-of-sight blockers | [[LOS System]] |
+| LOSSystem | Line-of-sight blockers; cliffs and blockers work like Sphere 0.55i | [[LOS System]], [[Sphere LOS Blockers]] |
 | Metals | Metal table: skill and AR for all 27 ores | [[Metals & Ores]] |
 | BloodyBandage | Bloody bandage left after a successful bandage | [[Bandage Config#Bloody bandages]] |
 | LuckClothing | Hue 68 clothing with 1–5% luck per piece (cap 25%): a bit more gold, better weapon levels, higher rare-drop chances; `[luck` | [[Luck Clothing]] |
@@ -24,7 +24,8 @@ Everything under `Scripts/Custom/`, plus the custom config files in `Scripts/Mis
 | Mounts | Earth & Frost steeds | [[Admin Tools#Earth & Frost Steeds]] |
 | Mounts/Ethereal | The six ethereal mounts (Horse, Llama, Ostard, Zostrich, Polarbear, Beetle) | [[Ethereal Mounts]] |
 | Mounts/HuedMounts | 15 coloured llamas, zos and orns (Snow, Ice, Fire, Desert, Forest), random hue, 15% stronger | [[Hued Mounts]] |
-| Wands/UseWandCommand.cs, Scrolls/UseScrollCommand.cs, `Commands/Handlers.cs` (Where) | `.usewand <type>`, `.usescroll <spell>`, player `.where` | [[Player Commands]] |
+| ArmCommand | `.arm` / `.disarm`: equip saved weapons per hand, put them away | [[Player Commands#.arm and .disarm]] |
+| Bandages/BandageSelfCommand.cs, Wands/UseWandCommand.cs, Scrolls/UseScrollCommand.cs, `Commands/Handlers.cs` (Where) | `.bandageself`, `.usewand <type>`, `.usescroll <spell>`, player `.where` | [[Player Commands]] |
 | OpenDoor | `.opendoor`: opens the door you face, or the nearest within 3 tiles | [[Open Door]] |
 | OnlineList | `[on` / `[online` player list (online A–Z, then offline in grey) and player-to-player messages | [[Online List]] |
 | Potions | Mana potions, Essence Dust | [[Potions]] |

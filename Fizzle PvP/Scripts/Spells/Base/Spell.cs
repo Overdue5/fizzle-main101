@@ -874,6 +874,13 @@ namespace Server.Spells
 		 */
 		public static double NeverFizzleAtSkill = 100.0;
 
+		/// <summary>
+		/// Fizzle: false = a spell that fizzles because its target went out of range,
+		/// out of sight or died during the cast costs no mana. (A failed skill roll
+		/// never costs mana either.) True restores the old mana loss.
+		/// </summary>
+		public static bool LostTargetCostsMana = false;
+
 		public virtual bool CheckFizzle()
 		{
 			if ( m_Scroll is BaseWand )
@@ -1292,15 +1299,18 @@ namespace Server.Spells
 			}
 
 			/* The target moved out of range, broke line of sight, changed facet or
-			 * died while the spell was going off. Mana is still spent -- otherwise
-			 * starting a cast carries no risk and players can safely spam it.
+			 * died while the spell was going off. Fizzle: the spell fizzles but no
+			 * mana is spent (LostTargetCostsMana restores the old mana loss).
 			 */
-			int mana = ScaleMana( GetMana() );
+			if ( LostTargetCostsMana )
+			{
+				int mana = ScaleMana( GetMana() );
 
-			if ( m_Caster.Mana >= mana )
-				m_Caster.Mana -= mana;
-			else
-				m_Caster.Mana = 0;
+				if ( m_Caster.Mana >= mana )
+					m_Caster.Mana -= mana;
+				else
+					m_Caster.Mana = 0;
+			}
 
 			DoFizzle();
 			FinishSequence();

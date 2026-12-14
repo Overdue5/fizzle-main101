@@ -26,8 +26,7 @@ namespace Server.Items
 		/// <summary>Effect shown above the stone when a ghost uses it (0x37B9 = the parry flash).</summary>
 		public static int GlowEffect = 0x37B9;
 		public static int GlowHeight = 10;
-		public static int GlowCount = 3;          // flashes, then it disappears
-		public static double GlowInterval = 0.6;  // seconds between flashes
+		public static double GlowSeconds = 1.8;   // how long it flashes (and can be clicked) before it is gone
 
 		[Constructable]
 		public ResurrectionStone() : base( 0x1183 )
@@ -81,16 +80,9 @@ namespace Server.Items
 			 */
 			from.PlaySound( 0x214 );
 
-			// The parry flash (same as BaseShield / BaseWeapon parry: 0x37B9, speed 10, duration 16),
-			// shown just above the stone GlowCount times, then gone. Nothing is shown on the player.
-			Point3D glow = new Point3D( X, Y, Z + GlowHeight );
-			Map map = Map;
-
-			Timer.DelayCall( TimeSpan.Zero, TimeSpan.FromSeconds( GlowInterval ), GlowCount, delegate
-			{
-				if ( !Deleted && map != null && map != Map.Internal )
-					Effects.SendLocationEffect( glow, map, GlowEffect, 16, 10 );
-			} );
+			// The parry flash just above the stone, then gone. It is a real item rather than a
+			// sent effect, because only an item can be clicked: "a soul of <name>".
+			ResurrectionSoul.Create( from, new Point3D( X, Y, Z + GlowHeight ), Map );
 
 			// Resurrecting near your corpse normally sparkles and animates the body
 			// rejoining you; the stone gathers the corpse without any of that.
@@ -126,6 +118,53 @@ namespace Server.Items
 			base.Deserialize( reader );
 
 			int version = reader.ReadInt();
+		}
+	}
+
+	/// <summary>
+	/// The flash over a resurrection stone. The graphic animates by itself, and clicking it
+	/// shows whose soul it is.
+	/// </summary>
+	public class ResurrectionSoul : Item
+	{
+		public static void Create( Mobile owner, Point3D location, Map map )
+		{
+			if ( map == null || map == Map.Internal )
+				return;
+
+			ResurrectionSoul soul = new ResurrectionSoul( owner );
+			soul.MoveToWorld( location, map );
+
+			Timer.DelayCall( TimeSpan.FromSeconds( ResurrectionStone.GlowSeconds ), new TimerCallback( soul.Delete ) );
+		}
+
+		public ResurrectionSoul( Mobile owner ) : base( ResurrectionStone.GlowEffect )
+		{
+			Movable = false;
+			Name = String.Concat( "a soul of ", owner != null && owner.Name != null ? owner.Name : "someone" );
+		}
+
+		public override bool Decays{ get{ return false; } }
+
+		public ResurrectionSoul( Serial serial ) : base( serial )
+		{
+		}
+
+		public override void Serialize( GenericWriter writer )
+		{
+			base.Serialize( writer );
+
+			writer.Write( (int) 0 ); // version
+		}
+
+		public override void Deserialize( GenericReader reader )
+		{
+			base.Deserialize( reader );
+
+			int version = reader.ReadInt();
+
+			// Never survives a restart.
+			Timer.DelayCall( TimeSpan.Zero, new TimerCallback( Delete ) );
 		}
 	}
 }

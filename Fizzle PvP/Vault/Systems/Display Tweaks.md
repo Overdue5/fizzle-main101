@@ -46,6 +46,17 @@ Party system messages ("Name : joined the party.", "Name has rejoined the party.
 
 Reaching Lord/Lady offers the [[Lord Shield]].
 
+## Staff tags
+`Custom/StaffTag/StaffTag.cs`, called from `PlayerMobile.OnSingleClick`. Single-clicking a staff member shows their level directly above the name. Both the tag and the staff name are pure white, hue 1153 (`StaffTag.Hue`, and `Mobile.StaffNameHue` in Server; stock staff name hue was 11). Staff show this **instead of** the [[Veteran System]] playtime rank. Players are unchanged.
+| Access level | Tag |
+|---|---|
+| Counselor | [Counselor] |
+| GameMaster | [Game Master] |
+| Seer | [Seer] |
+| Administrator | [Admin] |
+| Developer | [Developer] |
+| Owner | [Owner] |
+
 ## Item labels (`ItemName.cs`)
 Equippable items used to answer a single-click with the client-drawn equipment info packet (0xBF.0x10), which can't be styled. Now they send normal labels, with tags stacked above the name:
 ```
@@ -89,3 +100,15 @@ Double-clicking another player turns you to face them, then opens their paperdol
 
 ## Pet control tags
 The stock (summoned) / (tame) / (bonded) tags over controlled creatures are off (`BaseCreature.ShowControlTags = false`). Only **(bonded)** is shown: single-clicking a bonded, commandable pet shows grey (0x3B2) "(bonded)" over it, and it's added to the name tooltip too. Summoned, tame-but-unbonded and wild creatures show no tag. Toggle with `BaseCreature.ShowBondedTag` (default `true`). Code: `OnSingleClick` and `AddNameProperties` in `Scripts/Mobiles/BaseCreature.cs`.
+
+## Startup console banner (`Server/ConsoleUI.cs`, `Server/BannerEyes.cs`)
+Printed when the server starts: the title logo, then an ASCII-art portrait (red eyes under black bangs) beside the shard info panel. The portrait is 58 x 14 characters, drawn from an ink map built into `BannerEyes.cs` (each character is picked to match the shape of the ink under it).
+
+| Animation | Detail |
+|---|---|
+| Blink | every 2.8-6.3 s, 0.4 s long; 1 in 4 is a double blink |
+| Hair | sways sideways, more toward the tips; the eyes and lashes stay still |
+| Irises | red glow pulses slowly |
+| Title crosses | light sweep and sparkle every 4 s |
+
+The animation only runs in a true-colour console that is wide enough (no line wrap). It checks the console before each frame and stops for good if the banner is no longer where it expects, so it never draws over log lines.

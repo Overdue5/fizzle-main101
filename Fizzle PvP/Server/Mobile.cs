@@ -1050,7 +1050,7 @@ namespace Server
 				if( m_NameHue != -1 )
 					hue = m_NameHue;
 				else if( m_AccessLevel > AccessLevel.Player )
-					hue = 11;
+					hue = StaffNameHue; // Fizzle: pure white (stock 11)
 				else
 					hue = Notoriety.GetHue( Notoriety.Compute( from, this ) );
 
@@ -11239,6 +11239,9 @@ namespace Server
 		public static bool GuildClickMessage { get { return m_GuildClickMessage; } set { m_GuildClickMessage = value; } }
 		public static bool OldPropertyTitles { get { return m_OldPropertyTitles; } set { m_OldPropertyTitles = value; } }
 
+		/// <summary>Fizzle: name hue for staff (above Player) on click. 1153 = pure white; stock was 11.</summary>
+		public static int StaffNameHue = 1153;
+
 		public virtual bool ShowFameTitle { get { return true; } }//(m_Player || m_Body.IsHuman) && m_Fame >= 10000; } 
 
 		/// <summary>
@@ -11281,7 +11284,7 @@ namespace Server
 			if( m_NameHue != -1 )
 				hue = m_NameHue;
 			else if( AccessLevel > AccessLevel.Player )
-				hue = 11;
+				hue = StaffNameHue; // Fizzle: pure white (stock 11)
 			else
 				hue = Notoriety.GetHue( Notoriety.Compute( from, this ) );
 

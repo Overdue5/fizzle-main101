@@ -6,6 +6,7 @@
 - [ ] Spell table names Flame Strike "Flamestrike" but the spell is called "Flame Strike", so its timing, mana and 35–50 roll from [[Spell Config]] never apply. One-word fix in `SpellConfig.cs`.
 - [ ] Running in place against NPCs at low stamina. See [[Stamina & Movement]].
 - [ ] Lord shield `[Absorb` drops the corpse's loot on the ground, bypassing loot rights. See [[Lord Shield]].
+- [ ] Reward vendor restock times aren't saved: `LastRestock` resets on every restart. See [[Reward Vendors]].
 - [ ] Lord shield claims live in `Saves/World/LordShield/Claimed.bin`, outside the world save; a restored backup can get out of step. See [[Lord Shield]].
 
 ## Ideas
@@ -45,4 +46,6 @@
 - [ ] Test Silver and Golden weapons in game: `[props` DamageLevel = Silver / Golden, check hue 2337 / 2369, label, extra damage on a skeleton (Silver) and more devastating blows (Golden). Decide if +25% undead and 25% devastating blows feel right. See [[Loot Levels]].
 - [ ] Test Blackthorn's Army in game: gear locked, 25% armor-piece drop, rusty/old copper names and hue 1455. See [[Blackthorn's Army]].
 - [ ] Test the resurrection stone flash in game: looks right, and 1.8 s is long enough to click. See [[Stones#Resurrection Stone]].
+- [ ] Test [[Reward Vendors]] in game: `[add StoneRewardVendor`, add a reward, set each payment type (gold, token item, player property, XML attachment), buy as a player, check restock.
+- [ ] Test `.c` chat in game with a blue, a criminal and a red character; check the three hues look right. See [[Player Commands#.c and .chat]].
 - [ ] Test `.arm` / `.disarm` in game with a real client: target cursor, messages, paperdoll. See [[Player Commands#.arm and .disarm]].

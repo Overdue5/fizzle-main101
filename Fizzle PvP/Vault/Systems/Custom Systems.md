@@ -26,15 +26,19 @@ Everything under `Scripts/Custom/`, plus the custom config files in `Scripts/Mis
 | Mounts/HuedMounts | 15 coloured llamas, zos and orns (Snow, Ice, Fire, Desert, Forest), random hue, 15% stronger | [[Hued Mounts]] |
 | ArmCommand | `.arm` / `.disarm`: equip saved weapons per hand, put them away | [[Player Commands#.arm and .disarm]] |
 | Bandages/BandageSelfCommand.cs, Wands/UseWandCommand.cs, Scrolls/UseScrollCommand.cs, `Commands/Handlers.cs` (Where) | `.bandageself`, `.usewand <type>`, `.usescroll <spell>`, player `.where` | [[Player Commands]] |
+| GlobalChat | `.c` / `.chat`: shard-wide chat, `[Name]: text` in the sender's blue / grey / red | [[Player Commands#.c and .chat]] |
 | OpenDoor | `.opendoor`: opens the door you face, or the nearest within 3 tiles | [[Open Door]] |
 | OnlineList | `[on` / `[online` player list (online A–Z, then offline in grey) and player-to-player messages | [[Online List]] |
 | Potions | Mana potions, Essence Dust | [[Potions]] |
 | Rewards/LordSheild | Chaos / Order shield at 10,000 fame, grows by absorbing souls | [[Lord Shield]] |
+| Rewards/RC2RewardsSystem | Staff-built reward stones and NPCs (`StoneRewardVendor`, `MobileRewardVendor`) with their own currency (gold, item, property or XML attachment), rewards and restock; from Imagine Nation | [[Reward Vendors]] |
 | RegenGump | `[regen` | [[Regen System]] |
 | SaveBanner | World save banner | [[Display Tweaks#Save Banner]] |
+| ConsoleUI / BannerEyes | Startup console banner: animated ASCII eyes (blink, swaying hair) | [[Display Tweaks#Startup console banner]] |
 | ShrinkSystem | Pet statues | [[Shrink System]] |
 | Stones | Bank, resurrection, travel | [[Stones]] |
 | HelpGump | `.help` / `.commands` for players: parchment scroll of their commands; click one for what it does | [[Help Gump]] |
+| StaffTag | `[Owner]`, `[Admin]`, `[Game Master]`... above staff names on single click | [[Display Tweaks#Staff tags]] |
 | StartingItems | Starter items every new character gets: soulbound, once-per-character skill deed (4 skills to 50) and stat ball (stats to 60 / 45 / 35), plus a blessed command list scroll | [[Skill Scroll]], [[Stat Ball]], [[Help Gump]] |
 | NewGate | Animated gate (0x4BCB–0x4BD8) | [[NewGate]] |
 | TargetAssist | No-delay macros | [[Target Assist]] |

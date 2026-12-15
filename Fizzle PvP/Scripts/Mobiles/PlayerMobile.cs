@@ -4092,8 +4092,10 @@ namespace Server.Mobiles
 				}
 			}
 
-			// Playtime rank, e.g. [Newbie], shown directly above the name.
-			Server.Custom.VeteranSystem.VeteranSystem.SendOverheadTitle( this, from );
+			// Fizzle: staff level, e.g. [Owner], shown directly above the name.
+			// Players get their playtime rank there instead, e.g. [Newbie].
+			if ( !Server.Misc.StaffTag.SendOverheadTag( this, from ) )
+				Server.Custom.VeteranSystem.VeteranSystem.SendOverheadTitle( this, from );
 
 			base.OnSingleClick( from );
 		}

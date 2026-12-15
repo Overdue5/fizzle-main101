@@ -51,6 +51,7 @@
     <Compile Include="AggressorInfo.cs" />
     <Compile Include="AssemblyInfo.cs" />
     <Compile Include="Attributes.cs" />
+    <Compile Include="BannerEyes.cs" />
     <Compile Include="BaseVendor.cs" />
     <Compile Include="Body.cs" />
     <Compile Include="ClientVersion.cs" />

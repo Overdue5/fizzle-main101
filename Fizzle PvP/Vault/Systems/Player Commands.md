@@ -69,6 +69,9 @@ Small `.` commands for players. All of them show in the [[Help Gump]]. Others wi
 | str, agi, dex, int | Strength, Agility, Cunning |
 | daemon, summon, meteor, quake, poly | Summon Daemon, Summon Creature, Meteor Swarm, Earthquake, Polymorph |
 
+### .c and .chat
+`.c <message>` (or `.chat <message>`) sends a line to everyone online: `[Name]: text`. The whole line uses the sender's name colour, worked out the same way as [[Fame & Karma]] and notoriety: **red** at 5+ kills or karma red, otherwise **grey** if criminal or karma grey, otherwise **blue**. Squelched players can't use it. Players wait 2 s between messages (staff don't), and messages are cut at 200 characters. Chat is not saved or logged.
+
 ### .where
 `.where` was staff-only (Counselor); players can use it now. Players see one line: `You are at X, Y, Z in <place> (<facet>).` The place is the nearest named region you're in (town, dungeon...), "a house" inside a house, or "the wilderness". Staff still get the stock output with the full region chain.
 
@@ -77,6 +80,8 @@ Small `.` commands for players. All of them show in the [[Help Gump]]. Others wi
 |---|---|---|
 | .where access | Player (stock Counselor) | `Handlers.Initialize` |
 | .where place name | `Handlers.PlaceName` | `Scripts/Commands/Handlers.cs` |
+| .c chat hues | Blue `0x59`, grey `0x3B2`, red `0x21` | `GlobalChatCommand.HueBlue` / `HueGrey` / `HueRed` |
+| .c cooldown / max length | 2 s / 200 characters | `GlobalChatCommand.Cooldown` / `MaxLength` |
 
 ## Files
 - `Scripts/Custom/ArmCommand/ArmCommand.cs` (word list: `m_Kinds`). Choices are per character, in `Saves/World/ArmCommand/Setups.bin`
@@ -84,6 +89,7 @@ Small `.` commands for players. All of them show in the [[Help Gump]]. Others wi
 - `Scripts/Custom/Wands/UseWandCommand.cs`
 - `Scripts/Custom/Scrolls/UseScrollCommand.cs`
 - `Scripts/Commands/Handlers.cs` (`Where_OnCommand`, `PlaceName`)
+- `Scripts/Custom/GlobalChat/GlobalChatCommand.cs` (`.c`, `.chat`)
 
 ## Known issues
 - [ ] 

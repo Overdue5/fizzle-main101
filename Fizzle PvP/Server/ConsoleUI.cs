@@ -1,4 +1,4 @@
-/***************************************************************************
+﻿/***************************************************************************
  *                                ConsoleUI.cs
  *
  *   Styled startup console for Fizzle PvP: gradient logo, neofetch-style
@@ -225,7 +225,7 @@ namespace Server
 
 		// "Sphere Style" in blackletter between two Celtic crosses, drawn in
 		// Braille dots. Monochrome: bright white fading to silver.
-		internal static string[] m_TitleArt, m_CastleArt;
+		internal static string[] m_TitleArt, m_EyesArt;
 		internal static bool TestMode;
 		internal static object[] TestLayout;
 
@@ -233,9 +233,6 @@ namespace Server
 		{
 			return Rgb.Lerp( new Rgb( 255, 255, 255 ), new Rgb( 150, 150, 150 ), (double)row / Math.Max( 1, rows - 1 ) );
 		}
-
-		internal static Rgb InkColor { get { return Ink; } }
-		internal static Rgb InkDimColor { get { return InkDim; } }
 
 		private static List<Row> BuildLogo()
 		{
@@ -260,51 +257,40 @@ namespace Server
 			return rows;
 		}
 
-		// -------------------------------------------------------------- castle
-		// Braille-dot drawing (2x4 dots per character): castle, sun, crescent
-		// moon and stars. Monochrome: white scene, grey ground.
-
-		private static readonly Rgb Ink    = new Rgb( 240, 240, 240 );
-		private static readonly Rgb InkDim = new Rgb( 140, 140, 140 );
+		// ---------------------------------------------------------------- eyes
+		// ASCII-art portrait (see BannerEyes): red eyes under black bangs. The
+		// animator makes the eyes blink and the hair sway.
 
 		private static List<Row> BuildArt()
 		{
-			string[] art = m_CastleArt = new string[]
-			{
-				"     ⡀ ⢸  ⡀      ⡀                                  ",
-				"  ⠻⣦ ⠹ ⠸ ⠸⠁⢠⡾⠃  ⠒⡗⠂   ⠈   ⣶⣶⣶⠖  ⠁       ⢀⠔⢀       ⠁ ",
-				" ⠠⣄⡀⠁⢀⣤⣴⣤⣄ ⠁⣀⡤            ⡏⠉⠁          ⠐⢁⠴⡿         ",
-				"⣀⣀⣀⡀⢀⣿⣿⣿⣿⣿⢇ ⣀⣀⣀⣀    ⢀    ⡠⡮⡀       ⠺⠂ ⢀⠁⣸⣿⣿         ",
-				"  ⣀⡀ ⢿⣿⣿⢟⢕⠅ ⣀⡀          ⡤⡫⡮⡫⡄          ⠄⢸⣯⣽⣷⣄       ",
-				" ⠈⠁⣀⠄ ⠉⠑⠁⠁ ⢄⡀⠉         ⡨⡮⡫⡮⡫⡮⡀ ⠁    ⡀  ⠐⢄⠙⢟⣻⣿⣿⣿⠞⠁   ",
-				"  ⠾⠋ ⡼ ⢸ ⠸⡄⠈⠻⠆⠂       ⠈⢿⣾⣿⣾⣿⢞⠏     ⠈⠋    ⠑ ⠄⢈ ⠄⠐⠁   ",
-				"       ⢸   ⠐⠤⠔   ⡀     ⢸⣿⠁ ⢹⢕⠄     ⡀  ⢀             ",
-				"  ⠐      ⠑⠒⠁    ⡮⡫⡆⡀⢀⡀⢀⣸⣿⣤⣤⣼⢕⡀⢀⡀  ⡮⡫⡆               ",
-				"            ⡀  ⡨⡮⡫⡮⡋⠸⣷⣾⣿⣿⣿⣿⣿⣷⣷⣾⠷ ⡨⡮⡫⡮⡂         ⠠⢼⠤  ",
-				"           ⠒⡗⠂⢬⣫⣮⣫⣮⣫⠆⣿⡿⠻⣿⡿⠻⣿⡿⠻⣗⠅⢬⣫⣮⣫⣮⣫⠆         ⠈   ",
-				" ⢀            ⠈⣿⣿⣿⣟⠍ ⣿⡇ ⣿⡇ ⣿⡇ ⣗⠅⠈⣿⣿⣿⣟⠍              ",
-				"       ⢰⣆⣰⣆⣰⣆⡀ ⣿⡏⠈⣗⠅ ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣗⠅ ⣿⡏⠈⣗⠅ ⣶⣀⣶⣀⣶⣀    ⠐  ",
-				"       ⠈⣿⣿⣿⣿⢝⠁ ⣿⣷⣶⣗⠅ ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣗⠅ ⣿⣷⣶⣗⠅ ⢹⣿⣿⣿⣟⠍       ",
-				"  ⢀     ⣿⡟⠙⣿⢕  ⣿⡟⠙⣗⠅ ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣗⠅ ⣿⡟⠙⣗⠅ ⢸⣿⠋⢻⣗⠅       ",
-				" ⢀⣻⣃    ⣿⣧⣤⣿⢕⢶⡀⣿⣷⣶⣗⠵⡀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣗⠵⡀⣿⣷⣶⣗⠵⣀⢾⣿⣤⣼⣗⠅   ⢐⣗  ",
-				" ⣘⣻⣛⡀   ⣻⣻⣻⣻⢑⢸⡃⢻⣻⣻⢓⠁⡃⣻⣻⣻⠛⡟⢺⠛⣿⣻⣓⠁⡃⣻⢻⣻⣓⠁⣻⢸⣻⣻⣻⣓⠁   ⣛⣟⡃ ",
-				"⢀⣻⣿⣿⣳⡷  ⣻⣻⣻⣻⢑⢸⡃⣸⣻⣻⣐⠁⡃⣻⣻⡋⣉⣏⣹⣉⡏⣻⣓⠁⡃⣻⣸⣻⣓ ⣻⢸⣻⣻⣻⣓⠁ ⠠⣾⣻⣿⣛⡀",
-				"⣚⣿⣿⣿⣿⡿⠇ ⣻⣻⣻⣻⢑⢸⡃⣻⣻⣻⣓⠁⡃⣻⣻⡃⠤⡧⢼⠤⡇⣻⣓⠁⡃⣻⣻⣻⣓⠁⣻⢸⣻⣻⣻⣓⠁ ⢾⣿⣿⣿⣿⣃",
-				"⡛⢛⢻⡻⢿⡿⡿⢀⣻⣻⣻⣻⣑⢸⡃⣻⣻⣻⣓⢁⡃⣻⣻⡃⠒⡗⢺⠒⡇⣻⣓⢁⡃⣻⣻⣻⣓⢁⣻⣸⣻⣻⣻⣓⠁⡰⢿⡿⡿⣟⠛⡛",
-				"⠉⠉⠭⠭⠉⠉⠭⠭⠉⠉⠭⠭⠉⠉⠭⠭⠉⠉⠭⠭⠉⠉⠭⢸⡇⣿⢸⡇⣿⠈⠭⠭⠉⠉⠭⠭⠉⠉⠭⠭⠉⠉⠭⠭⠉⠉⠭⠭⠉⠉⠭⠭",
-				"⣤⡤⣭⡭⣤⡤⣭⡭⣤⡤⣭⡭⣤⡤⣭⡭⣤⡤⣭⡭⣤⡤⣭⡸⣇⡿⣸⡇⣿⡠⣭⡭⣤⡤⣭⡭⣤⡤⣭⡭⣤⡤⣭⡭⣤⡤⣭⡭⣤⡤⣭⡭",
-				"⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔",
-				"⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔⢁⠔",
-			};
-
 			List<Row> rows = new List<Row>();
 
-			for ( int r = 0; r < art.Length; ++r )
-				rows.Add( new Row().Add( art[r], r >= art.Length - 4 ? InkDim : Ink ) );
+			if ( !BannerEyes.Init() )
+			{
+				m_EyesArt = new string[0];
+				return rows;
+			}
+
+			char[,] chars = new char[BannerEyes.Cols, BannerEyes.Rows];
+			int[,] colors = new int[BannerEyes.Cols, BannerEyes.Rows];
+			BannerEyes.Render( 0, 0, 1.0, chars, colors );
+			m_EyesArt = BannerEyes.Text( chars );
+
+			for ( int r = 0; r < BannerEyes.Rows; ++r )
+			{
+				Row row = new Row();
+
+				for ( int c = 0; c < BannerEyes.Cols; ++c )
+				{
+					int v = colors[c, r];
+					row.Add( chars[c, r].ToString(), new Rgb( ( v >> 16 ) & 0xFF, ( v >> 8 ) & 0xFF, v & 0xFF ) );
+				}
+
+				rows.Add( row );
+			}
 
 			return rows;
 		}
-
 		// --------------------------------------------------------------- panel
 
 		private const int PanelWidth = 50;
@@ -449,7 +435,7 @@ namespace Server
 				body.Add( new Row().Add( "      ", Dim ).Add( ShardTagline, SteelDk ) );
 				body.Add( new Row() );
 
-				// Castle on the left, info panel on the right
+				// Eyes on the left, info panel on the right
 				List<Row> art = BuildArt();
 				List<Row> panel = BuildPanel( coreVersion, arguments );
 
@@ -549,7 +535,8 @@ namespace Server
 					}
 
 					TestLayout = new object[] { text, bodyStart + logoBodyIndex, col, bodyStart + artBodyIndex };
-					BannerAnimator.Start( m_Raw, text, m_TitleArt, bodyStart + logoBodyIndex, col, m_CastleArt, bodyStart + artBodyIndex, col );
+					if ( m_EyesArt.Length > 0 )
+						BannerAnimator.Start( m_Raw, text, m_TitleArt, bodyStart + logoBodyIndex, col, bodyStart + artBodyIndex, col );
 				}
 			}
 			catch
@@ -560,8 +547,8 @@ namespace Server
 	}
 
 	/// <summary>
-	/// Animates the banner after it has been printed: twinkling stars, a
-	/// shooting star across the sky, and a light sweep with a sparkle on the
+	/// Animates the banner after it has been printed: the eyes blink, the
+	/// hair sways in the wind, and a light sweep with a sparkle runs over the
 	/// crosses. Before every frame it checks that the banner is still on the
 	/// screen exactly where it expects (by reading the console buffer), and
 	/// stops for good if it is not, so it can never draw over log output.
@@ -579,13 +566,6 @@ namespace Server
 
 		private static readonly int[] BitX = { 0, 0, 0, 1, 1, 1, 0, 1 };
 		private static readonly int[] BitY = { 0, 1, 2, 0, 1, 2, 3, 3 };
-
-		// Star positions in castle-dot coordinates: x, y, size (0 dot, 1 plus, 2 big plus)
-		private static readonly int[,] Stars =
-		{
-			{34,5,2},{41,15,0},{64,4,0},{71,13,1},{28,25,0},{77,31,0},{97,38,2},{5,33,0},{62,20,0},
-			{38,36,1},{100,4,0},{4,5,0},{24,41,2},{99,49,0},{3,47,0},{72,24,1},{45,4,0},{58,30,0}
-		};
 
 		private class Layer
 		{
@@ -621,13 +601,16 @@ namespace Server
 
 		private static TextWriter m_Raw;
 		private static List<string> m_Lines;
-		private static Layer m_Title, m_Castle;
+		private static Layer m_Title;
+		private static int m_ArtLine, m_ArtCol;
+		private static char[,] m_EyeChar, m_EyeLastChar;
+		private static int[,] m_EyeColor, m_EyeLastColor;
 		private static ConsoleUI.Rgb[] m_TitleRowColor;
 		private static int m_Top = -1;
 		private static IntPtr m_Handle;
 		private static Random m_Rng = new Random();
 
-		public static void Start( TextWriter raw, List<string> lines, string[] title, int titleLine, int titleCol, string[] castle, int castleLine, int castleCol )
+		public static void Start( TextWriter raw, List<string> lines, string[] title, int titleLine, int titleCol, int artLine, int artCol )
 		{
 			try
 			{
@@ -635,7 +618,7 @@ namespace Server
 				m_Lines = lines;
 				m_Handle = GetStdHandle( -11 );
 				m_Title = new Layer( title, titleLine, titleCol );
-				m_Castle = new Layer( castle, castleLine, castleCol );
+				InitEyes( artLine, artCol );
 
 				m_TitleRowColor = new ConsoleUI.Rgb[title.Length];
 				for ( int i = 0; i < title.Length; ++i )
@@ -684,7 +667,7 @@ namespace Server
 				if ( top + anchor < 0 )
 					return false;
 
-				if ( LineMatches( top + anchor, anchor ) && LineMatches( top + m_Castle.Line + m_Castle.Text.Length - 1, m_Castle.Line + m_Castle.Text.Length - 1 ) )
+				if ( LineMatches( top + anchor, anchor ) && LineMatches( top + m_ArtLine + BannerEyes.Rows - 1, m_ArtLine + BannerEyes.Rows - 1 ) )
 				{
 					m_Top = top;
 					return true;
@@ -694,9 +677,24 @@ namespace Server
 			return false;
 		}
 
-		private static double nextMeteor = 2.5, meteorStart = -100, mx = 0, my = 0, mdx = 0, mdy = 0;
+		private static double m_NextBlink = 1.6, m_BlinkStart = -10;
+		private static bool m_DoubleBlink;
 
 		private static bool m_Dirty;
+
+		// The eyes as first printed (t = 0, open), so only changes are drawn.
+		private static void InitEyes( int artLine, int artCol )
+		{
+			m_ArtLine = artLine;
+			m_ArtCol = artCol;
+			m_EyeChar = new char[BannerEyes.Cols, BannerEyes.Rows];
+			m_EyeColor = new int[BannerEyes.Cols, BannerEyes.Rows];
+			m_EyeLastChar = new char[BannerEyes.Cols, BannerEyes.Rows];
+			m_EyeLastColor = new int[BannerEyes.Cols, BannerEyes.Rows];
+
+			BannerEyes.Init();
+			BannerEyes.Render( 0, 0, 1.0, m_EyeLastChar, m_EyeLastColor );
+		}
 
 		internal static List<KeyValuePair<int, string>> BuildFrame( double t )
 		{
@@ -705,78 +703,40 @@ namespace Server
 
 				List<KeyValuePair<int, string>> frame = new List<KeyValuePair<int, string>>();
 
-				if ( t >= nextMeteor )
+				// Blink every few seconds, now and then twice in a row.
+				if ( t >= m_NextBlink )
 				{
-					meteorStart = t;
-					bool leftward = m_Rng.Next( 2 ) == 0;
-					mx = leftward ? 60 + m_Rng.Next( 40 ) : 4 + m_Rng.Next( 40 );
-					my = 1 + m_Rng.Next( 6 );
-					double speed = 70 + m_Rng.Next( 25 );
-					double ang = ( 18 + m_Rng.Next( 14 ) ) * Math.PI / 180.0;
-					mdx = ( leftward ? -1 : 1 ) * Math.Cos( ang ) * speed;
-					mdy = Math.Sin( ang ) * speed;
-					nextMeteor = t + 6 + m_Rng.NextDouble() * 7;
+					m_BlinkStart = t;
+					m_DoubleBlink = m_Rng.Next( 4 ) == 0;
+					m_NextBlink = t + 2.8 + m_Rng.NextDouble() * 3.5;
 				}
-
-
 
 				try
 				{
-					// ---------------- castle sky
-					bool[,] d = (bool[,])m_Castle.Dots.Clone();
-					double[,] glow = new double[m_Castle.W, m_Castle.H];
+					// ---------------- eyes: blink + swaying hair
+					double age = t - m_BlinkStart;
+					double blink = BannerEyes.BlinkCurve( age );
 
-					for ( int i = 0; i < Stars.GetLength( 0 ); ++i )
-					{
-						int sx = Stars[i, 0], sy = Stars[i, 1], size = Stars[i, 2];
-						double b = 0.5 + 0.5 * Math.Sin( t * ( 1.3 + ( i * 0.37 ) % 2.2 ) + i * 1.7 );
+					if ( m_DoubleBlink )
+						blink = Math.Max( blink, BannerEyes.BlinkCurve( age - 0.5 ) );
 
-						for ( int k = 1; k <= 2; ++k )
+					BannerEyes.Render( t, blink, 1.0, m_EyeChar, m_EyeColor );
+
+					for ( int r = 0; r < BannerEyes.Rows; ++r )
+						for ( int c = 0; c < BannerEyes.Cols; ++c )
 						{
-							Set( d, m_Castle, sx + k, sy, false ); Set( d, m_Castle, sx - k, sy, false );
-							Set( d, m_Castle, sx, sy + k, false ); Set( d, m_Castle, sx, sy - k, false );
-						}
+							char ch = m_EyeChar[c, r];
+							int v = m_EyeColor[c, r];
 
-						Set( d, m_Castle, sx, sy, true );
-						Glow( glow, m_Castle, sx, sy, 0.25 + 0.75 * b );
-
-						int arms = size == 0 ? 0 : ( b > 0.8 ? size : ( b > 0.45 ? 1 : 0 ) );
-
-						for ( int k = 1; k <= arms; ++k )
-						{
-							Set( d, m_Castle, sx + k, sy, true ); Set( d, m_Castle, sx - k, sy, true );
-							Set( d, m_Castle, sx, sy + k, true ); Set( d, m_Castle, sx, sy - k, true );
-							double g = ( 0.25 + 0.75 * b ) * ( k == 1 ? 0.9 : 0.6 );
-							Glow( glow, m_Castle, sx + k, sy, g ); Glow( glow, m_Castle, sx - k, sy, g );
-							Glow( glow, m_Castle, sx, sy + k, g ); Glow( glow, m_Castle, sx, sy - k, g );
-						}
-					}
-
-					double age = t - meteorStart;
-
-					if ( age >= 0 && age < 1.4 )
-					{
-						double hx = mx + mdx * age, hy = my + mdy * age;
-						double len = Math.Sqrt( mdx * mdx + mdy * mdy );
-						double fade = age > 1.0 ? ( 1.4 - age ) / 0.4 : 1.0;
-
-						for ( int k = 0; k < 22; ++k )
-						{
-							int px = (int)Math.Round( hx - mdx / len * k );
-							int py = (int)Math.Round( hy - mdy / len * k );
-
-							if ( py > 40 || px < 0 || py < 0 || px >= m_Castle.W || m_Castle.Dots[px, py] )
+							if ( !force && ch == m_EyeLastChar[c, r] && v == m_EyeLastColor[c, r] )
 								continue;
 
-							if ( k > 9 && k % 2 == 1 )
-								continue; // sparkly tail
+							m_EyeLastChar[c, r] = ch;
+							m_EyeLastColor[c, r] = v;
 
-							Set( d, m_Castle, px, py, true );
-							Glow( glow, m_Castle, px, py, fade * ( 1.0 - k / 23.0 ) );
+							frame.Add( new KeyValuePair<int, string>( ( ( m_ArtLine + r ) << 12 ) | ( m_ArtCol + c ),
+								String.Format( "\x1b[38;2;{0};{1};{2}m{3}", ( v >> 16 ) & 0xFF, ( v >> 8 ) & 0xFF, v & 0xFF, ch ) ) );
 						}
-					}
-
-					Emit( frame, m_Castle, d, glow, delegate( int r ) { return r >= m_Castle.Text.Length - 4 ? ConsoleUI.InkDimColor : ConsoleUI.InkColor; }, force );
 
 					// ---------------- crosses: light sweep + sparkle
 					bool[,] td = (bool[,])m_Title.Dots.Clone();
@@ -835,11 +795,11 @@ namespace Server
 		}
 
 		/// <summary>Test hook: set up layers without touching the console.</summary>
-		internal static void InitForTest( List<string> lines, string[] title, int titleLine, int titleCol, string[] castle, int castleLine, int castleCol )
+		internal static void InitForTest( List<string> lines, string[] title, int titleLine, int titleCol, int artLine, int artCol )
 		{
 			m_Lines = lines;
 			m_Title = new Layer( title, titleLine, titleCol );
-			m_Castle = new Layer( castle, castleLine, castleCol );
+			InitEyes( artLine, artCol );
 			m_TitleRowColor = new ConsoleUI.Rgb[title.Length];
 			for ( int i = 0; i < title.Length; ++i )
 				m_TitleRowColor[i] = ConsoleUI.TitleColor( i, title.Length );
@@ -894,13 +854,18 @@ namespace Server
 								continue;
 
 							sb.AppendFormat( "\x1b[{0};{1}H{2}", row - winTop + 1, col + 1, kv.Value );
+
+							// remember what is on screen now, so Locate() still recognises the banner
+							string old = m_Lines[line];
+							if ( col < old.Length )
+								m_Lines[line] = old.Substring( 0, col ) + kv.Value[kv.Value.Length - 1] + old.Substring( col + 1 );
 						}
 
 						if ( sb.Length > 0 )
 						{
 							// One atomic write: begin synchronized update, hide + save the cursor,
 							// draw the changed cells, then restore the cursor and show it again.
-							m_Raw.Write( "\x1b[?2026h\x1b[?25l\x1b7" + sb.ToString() + "\x1b[0m\x1b8\x1b[?25h\x1b[?2026l" );
+							m_Raw.Write( "\u001b[?2026h\u001b[?25l\u001b7" + sb.ToString() + "\u001b[0m\u001b8\u001b[?25h\u001b[?2026l" );
 							m_Raw.Flush();
 						}
 

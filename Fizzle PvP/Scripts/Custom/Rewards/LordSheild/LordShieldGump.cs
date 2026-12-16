@@ -45,7 +45,7 @@ namespace Server.Gumps
             AddItem( ( Width / 2 ) - 4, 22, 0x1BC4 );
 
             // Title.
-            AddHtml( 20, 98, Width - 40, 20, Center( Color( "Fizzle PvP: Lord's Shield", "#FFFFFF" ) ), false, false );
+            AddHtml( 20, 98, Width - 40, 20, Center( Color( "The Final Era: Lord's Shield", "#FFFFFF" ) ), false, false );
 
             // The text box (stone background with a scroll bar).
             AddHtml( 24, 122, Width - 48, 214, BuildText( from ), true, true );

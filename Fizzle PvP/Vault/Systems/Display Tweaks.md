@@ -101,8 +101,23 @@ Double-clicking another player turns you to face them, then opens their paperdol
 ## Pet control tags
 The stock (summoned) / (tame) / (bonded) tags over controlled creatures are off (`BaseCreature.ShowControlTags = false`). Only **(bonded)** is shown: single-clicking a bonded, commandable pet shows grey (0x3B2) "(bonded)" over it, and it's added to the name tooltip too. Summoned, tame-but-unbonded and wild creatures show no tag. Toggle with `BaseCreature.ShowBondedTag` (default `true`). Code: `OnSingleClick` and `AddNameProperties` in `Scripts/Mobiles/BaseCreature.cs`.
 
+## Shard name
+The shard is **The Final Era**. The name is set in these places; change all of them together:
+
+| Where players / staff see it | File |
+|---|---|
+| Shard list on the login screen | `Scripts/Misc/ServerList.cs` (`ServerName`) |
+| Startup console: title logo (Old English lettering in Braille between the two crosses), "Shard" line, window title | `Server/ConsoleUI.cs` (`ShardName`, `BuildLogo`) |
+| Server window title | `run.bat` |
+| Online list header ("The Final Era Online List") | `Scripts/Custom/OnlineList/OnlineList.cs` (`ShardName`) |
+| Lord's Shield window title | `Scripts/Custom/Rewards/LordSheild/LordShieldGump.cs` |
+| Welcome message for new characters | `Scripts/Misc/WelcomeTimer.cs` |
+| Web status page title | `Scripts/Misc/WebStatus.cs` |
+
+Not renamed: the folder names, `// Fizzle:` code comments, and the region controller's `FizzlePvP` property (renaming it would change the `[props` name staff use).
+
 ## Startup console banner (`Server/ConsoleUI.cs`, `Server/BannerEyes.cs`)
-Printed when the server starts: the title logo, then an ASCII-art portrait (red eyes under black bangs) beside the shard info panel. The portrait is 58 x 14 characters, drawn from an ink map built into `BannerEyes.cs` (each character is picked to match the shape of the ink under it).
+Printed when the server starts: the title logo (*The Final Era*), then an ASCII-art portrait (red eyes under black bangs) beside the shard info panel. The portrait is 58 x 14 characters, drawn from an ink map built into `BannerEyes.cs` (each character is picked to match the shape of the ink under it).
 
 | Animation | Detail |
 |---|---|

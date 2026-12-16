@@ -26,7 +26,7 @@ namespace Server.Custom.OnlineList
 		// -----------------------------------------------------------------
 
 		/// <summary>Name shown at the top of the list.</summary>
-		public static string ShardName = "Fizzle PvP";
+		public static string ShardName = "The Final Era";
 
 		/// <summary>Shortest gap between two messages from the same player.</summary>
 		public static TimeSpan MessageDelay = TimeSpan.FromSeconds( 3.0 );

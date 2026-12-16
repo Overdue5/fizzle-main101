@@ -1,7 +1,7 @@
 ﻿/***************************************************************************
  *                                ConsoleUI.cs
  *
- *   Styled startup console for Fizzle PvP: gradient logo, neofetch-style
+ *   Styled startup console for The Final Era: gradient logo, neofetch-style
  *   info panel, and a colorizer that timestamps and highlights log lines.
  *
  ***************************************************************************/
@@ -17,7 +17,7 @@ namespace Server
 {
 	public static class ConsoleUI
 	{
-		public const string ShardName = "Fizzle PvP";
+		public const string ShardName = "The Final Era";
 		public const string ShardTagline = "Ultima Online  ·  The Second Age  ·  PvP Shard";
 
 		private static TextWriter m_Raw;
@@ -239,13 +239,13 @@ namespace Server
 			string[] title = m_TitleArt = new string[]
 			{
 				"  ⠐⢶⣶⠖                                                                                      ⠲⣶⡶⠂  ",
-				"   ⢸⣿          ⢀⣠⣴⣦⣄⣀⣀       ⢀ ⣠⠤                         ⣠⣤⣦⣤⣀⣀⡀           ⢀ ⣠⠄             ⣿⡇   ",
-				"⣷⣤⡜⠁⡀⠙⣤⣴⡇    ⢀⡖⠉ ⠈⠉⠛⠛⠁ ⢠⣂  ⡀  ⢻⣿ ⣀    ⣀  ⢀⡀ ⢀   ⢀⡀     ⢀⡴⠋  ⠉⠛⠛⠋   ⣠⠎ ⣴⣀ ⢀⡀  ⢿⡟   ⢀⡀     ⢸⣦⣤⠋⢀⠈⢣⣤⣾",
-				"⠟⠉⠱⢄⣀⠴⠉⠙⠇    ⣿ ⠠⣀⣤⣶⣿⠷⢦⡀⠘⢿⡷⠚⣿⣆ ⢸⣿⠘⢿⣦ ⣰⠏⢻⣧ ⠚⣿⡖⣿⠆⣠⡎⢻⣧     ⣼⡇ ⣀⣠⣴⣾⡿⠶⡄⠐⢺⣿⠛⠂⠙⣿⡆⠻⣷⡄ ⢸⡇ ⢀⡞⠙⣿⡄    ⠸⠋⠉⠦⣀⡠⠎⠉⠻",
-				"   ⢸⣿        ⣿⣆ ⠉⠛⠉   ⡇ ⢸⡇ ⠸⣿ ⢸⣿ ⢸⣿ ⣿⡄⠚⠉  ⣿⡇  ⣿⡆⠒⠉     ⢻⣧⡀⠈⠛⠋⠁  ⢸ ⢸⣿   ⣿⡇ ⢻⣿ ⢸⡇ ⢸⣧⠐⠋⠁        ⣿⡇   ",
-				"   ⢸⣿        ⠈⠿⣿⣶⣤⣤⣤⣴⠞⠁⠴⢾⣷⣄⡸⠋ ⣼⣿⡀⢸⡟ ⢻⣷⣀⣀ ⢠⣿⣧⠄ ⢻⣷⣄⣀     ⠈⠻⣿⣶⣦⣤⣤⣤⡶⠃ ⣸⣿⣄ ⢀⣿⣇ ⣸⠇ ⣼⣧⡠⠸⣿⣄⣀         ⣿⡇   ",
-				"   ⢸⣿          ⠈⠉⠙⠋⠉⠁   ⢸⡏⠉   ⠈⠉⡠⠋   ⠉⠋   ⠈⠉   ⠉⠋         ⠉⠙⠛⠉⠁    ⠙⠃  ⠈⢁⡴⠃   ⠙  ⠈⠛⠁         ⣿⡇   ",
-				"   ⢸⣿                   ⠈⠃     ⠊                                       ⠐⠁                    ⣿⡇   ",
+				"   ⢸⣿           ⣀⣀⣀⣀  ⢀                   ⢀ ⢀                         ⢀⡀                     ⣿⡇   ",
+				"⣷⣤⡜⠁⡀⠙⣤⣴⡇     ⠠⠋⡩⠋⣿⠛⡟⠛⠁⠙⣾⠃             ⢠⡤⢶⡟⠛⠋  ⠊            ⢳⡟⠁   ⢀⡴⣪⡖⡏⢛⠟⠁               ⢸⣦⣤⠋⢀⠈⢣⣤⣾",
+				"⠟⠉⠱⢄⣀⠴⠉⠙⠇      ⣼⠃ ⣿ ⡇   ⣿⡤⢾⡆⢠⣴⠺⣦⡀    ⠶⠛⢻⡇⢸⡟⠛  ⢾⡗ ⢺⣧⠴⣷⡄ ⠰⡚⢳⡶ ⢸⡇    ⣼⠁⣿⡇⡟⠛⠋ ⠐⣿⡖⢷⠄⠰⡚⢳⡶      ⠸⠋⠉⠦⣀⡠⠎⠉⠻",
+				"   ⢸⣿          ⢿⣆ ⡿ ⡇ ⡠ ⣿ ⢸⡇⢸⣿⠖⠁       ⢸⡇⢸⡇   ⢸⡇ ⢸⡇ ⣿⡇ ⣴⠉⢺⡇ ⢸⡇    ⢿⣆⡿⠁⡇    ⣿⡇  ⣴⠉⢺⡇          ⣿⡇   ",
+				"   ⢸⣿          ⠈⠻⢿⣤⣤⡧⠞⠁⠰⣿⠄⢸⡇⠸⠻⣦⠴       ⣸⣃⣿⠃   ⠸⡧⠂⢼⡷ ⢻⡧ ⢿⠖⠸⡷ ⠾⡷⠄   ⠈⠻⢷⣤⣧⡤⠞⠁⠠⢿⡧⠆ ⢿⠖⠸⡷          ⣿⡇   ",
+				"   ⢸⣿                   ⢀⠴⠋        ⠠⠛⠿⠖⠛⠉                                                    ⣿⡇   ",
+				"   ⢸⣿                                                                                        ⣿⡇   ",
 				"  ⠠⠾⠿⠦                                                                                      ⠴⠿⠷⠄  ",
 			};
 

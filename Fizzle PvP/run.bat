@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title Fizzle PvP - RunUO T2A Server
+title The Final Era - RunUO T2A Server
 
 rem ANSI colors (Windows 10+ console)
 for /F "delims=#" %%E in ('"prompt #$E# & for %%a in (1) do rem"') do set "ESC=%%E"

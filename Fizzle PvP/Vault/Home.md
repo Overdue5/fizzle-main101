@@ -1,4 +1,6 @@
-# Fizzle PvP
+# The Final Era
+
+The shard's name is **The Final Era** (it used to be Fizzle PvP; folders and code comments still say Fizzle). See [[Display Tweaks#Shard name]] for every place the name is set.
 
 RunUO 3.0 (.NET 8) shard, **T2A era** (`Expansion.None`, Felucca only), built to play like a **[[Sphere Style|Sphere]]** PvP shard.
 

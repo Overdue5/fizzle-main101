@@ -30,6 +30,7 @@
 - [ ] `BaseCreature.cs` was touched but has no change from its backup; check nothing was lost.
 
 ## Admin
+- [ ] Veteran clothing: check the Cloak of Humility art (0x2B04 is a guess) and decide how players get veteran clothing and dye tubs. See [[Veteran System#Veteran clothing]].
 - [ ] Backup routine for `Saves\`. See [[Running the Server]].
 - [ ] Fill in the empty rows in [[Custom Systems]].
 - [ ] Invisibility: confirm no more unexplained reveals; use `[set RevealDebug true` on a test player to name the cause. Decide if poison ticks should still reveal invisible players. See [[Potions#Invisibility potions]].

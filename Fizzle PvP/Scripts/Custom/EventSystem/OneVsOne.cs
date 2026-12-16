@@ -75,6 +75,29 @@ namespace Server.Events
 
 		private static Dictionary<Mobile, BaseMount> m_Horses = new Dictionary<Mobile, BaseMount>();
 
+		// Every joiner's surcoat gets its own hue from this range, kept for the whole event.
+		public const int SurcoatHueMin = 2, SurcoatHueMax = 500;
+		private static Dictionary<Mobile, int> m_SurcoatHues = new Dictionary<Mobile, int>();
+
+		/// <summary>This joiner's surcoat hue: picked once at random, never shared with another joiner (unless all 499 are taken).</summary>
+		public static int SurcoatHue( Mobile m )
+		{
+			int hue;
+
+			if ( m_SurcoatHues.TryGetValue( m, out hue ) )
+				return hue;
+
+			List<int> free = new List<int>();
+
+			for ( int h = SurcoatHueMin; h <= SurcoatHueMax; ++h )
+				if ( !m_SurcoatHues.ContainsValue( h ) )
+					free.Add( h );
+
+			hue = ( free.Count > 0 ) ? free[Utility.Random( free.Count )] : Utility.RandomMinMax( SurcoatHueMin, SurcoatHueMax );
+			m_SurcoatHues[m] = hue;
+			return hue;
+		}
+
 		// Set when a champion is decided: 1st, 2nd, 3rd... Rewards are handed out when the event ends.
 		private static List<Mobile> m_Placings = new List<Mobile>();
 
@@ -182,6 +205,7 @@ namespace Server.Events
 			m_Joiners.Clear();
 			m_Out.Clear();
 			m_Placings.Clear();
+			m_SurcoatHues.Clear();
 			m_FighterA = m_FighterB = null;
 			m_Fighting = false;
 
@@ -223,6 +247,7 @@ namespace Server.Events
 			}
 
 			m_Horses.Clear();
+			m_SurcoatHues.Clear();
 
 			GiveRewards();
 		}

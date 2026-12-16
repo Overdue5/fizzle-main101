@@ -370,6 +370,14 @@ namespace Server.Events
 			Wear( m, deed, new PlateGorget() );
 			Wear( m, deed, new PlateHelm() );
 
+			// A surcoat in this player's own colour, so everyone can tell fighters apart.
+			Surcoat surcoat = new Surcoat();
+			surcoat.Hue = OneVsOne.SurcoatHue( m );
+			Wear( m, deed, surcoat );
+
+			if ( surcoat.Parent == m )
+				surcoat.Movable = false;	// can't be taken off; deleted with the rest of the kit
+
 			// 100 of each reagent.
 			Bag regs = NewBag( deed, "reagents", 0 );
 			Fill( regs, deed, new BlackPearl( ReagentsEach ) );

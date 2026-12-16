@@ -44,10 +44,10 @@ namespace Server.Misc
 			{
 				op.WriteLine( "<html>" );
 				op.WriteLine( "   <head>" );
-				op.WriteLine( "      <title>RunUO Server Status</title>");
+				op.WriteLine( "      <title>The Final Era Server Status</title>");
 				op.WriteLine( "   </head>" );
 				op.WriteLine( "   <body bgcolor=\"white\">" );
-				op.WriteLine( "      <h1>RunUO Server Status</h1>" );
+				op.WriteLine( "      <h1>The Final Era Server Status</h1>" );
 				op.WriteLine( "      Online clients:<br>" );
 				op.WriteLine( "      <table width=\"100%\">" );
 				op.WriteLine( "         <tr>" );

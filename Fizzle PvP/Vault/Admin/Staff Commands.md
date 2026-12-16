@@ -27,7 +27,7 @@ Prefix is **`.`** (Sphere style). Staff can still use **`[`** as well; players o
 | `[hunger` | Player | Your own hunger and how long until it changes → [[Hunger System]] |
 
 ## Things to `[add`
-`pvpstone` · `fullspellbook` · `worldspawnorb` · `travelstone` · `bankstone` · `resurrectionstone` · `testdummy` · `shrinkpotion` / `greatershrinkpotion` / `advancedshrinkpotion` · `lessermanapotion` / `manapotion` / `totalmanapotion` · `essencedust` · `trashcan` · `pvxboard` · `arenawall` · `tourneyscroll` · `earthsteed` / `froststeed`
+`pvpstone` · `fullspellbook` · `worldspawnorb` · `travelstone` · `bankstone` · `resurrectionstone` · `testdummy` · `shrinkpotion` / `greatershrinkpotion` / `advancedshrinkpotion` · `lessermanapotion` / `manapotion` / `totalmanapotion` · `essencedust` · `trashcan` · `pvxboard` · `arenawall` · `tourneyscroll` · `veteranblackdyetub` / `veteransnowdyetub` / `veteranicedyetub` / `veteranfiredyetub` · `veteranclothing` · `earthsteed` / `froststeed`
 
 ## Everyday RunUO commands
 | Command | Level | Does |

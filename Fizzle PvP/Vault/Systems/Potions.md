@@ -38,7 +38,7 @@ Hue 100, item 0xF09. Restore a fraction of max mana; refused at full mana.
 | Total Mana | 100% |
 
 ## Invisibility potions
-The custom **Invisibility potion** (`InvisPotion`, hue 2266, item 3854 / 0xF0E, brewed at 73.5+ Alchemy from 2 Wyrm's Hearts), the stock `InvisibilityPotion` and the **Invisibility spell** all work the same way. The only difference is that the potion hides you the instant you drink it, while the spell has its cast time.
+The custom **Invisibility potion** (`InvisPotion`, hue 2266, item 3854 / 0xF0E, brewed at 73.5+ Alchemy from 2 Wyrm's Hearts) and the **Invisibility spell** work the same way. It is the **only** invisibility potion: the stock `InvisibilityPotion` is retired (can't be `[add`ed) and any saved in the world turn into `InvisPotion` stacks of the same size, in the same place, when the world loads. The only difference is that the potion hides you the instant you drink it, while the spell has its cast time.
 | Rule | Value |
 |---|---|
 | Time limit | none; you stay hidden until you reveal yourself |

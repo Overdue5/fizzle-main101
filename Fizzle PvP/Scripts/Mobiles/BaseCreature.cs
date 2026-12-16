@@ -4962,6 +4962,8 @@ namespace Server.Mobiles
 
 		public override void OnDeath( Container c )
 		{
+			Server.Custom.PvX.PvXStats.OnCreatureDeath( this ); // PvM kill count for the leaderboard
+
 			MeerMage.StopEffect( this, false );
 
 			if ( IsBonded )

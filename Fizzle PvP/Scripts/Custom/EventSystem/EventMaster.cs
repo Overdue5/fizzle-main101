@@ -10,13 +10,30 @@ namespace Server.Mobiles
 {
 	/* Fizzle: the Event Master. Stands still, can't be hurt, shows
 	 * "(Event Master)" in yellow above a blue name, and opens the event gump
-	 * on double-click. While an event is running it wears gold clothing.
+	 * on double-click. While an event is running it wears gold clothing and
+	 * shoots 2 to 4 fireworks into the air every 5 to 10 seconds.
 	 */
 	public class EventMaster : BaseCreature
 	{
 		public const int TitleHue = 0x35;		// yellow "(Event Master)"
 		public const int GoldHue = 0x8A5;		// event outfit (2213)
 		public const int UseRange = 4;
+
+		// Fireworks while an event is running.
+		public static readonly TimeSpan FireworkMinDelay = TimeSpan.FromSeconds( 5.0 );
+		public static readonly TimeSpan FireworkMaxDelay = TimeSpan.FromSeconds( 10.0 );
+		public const int FireworksMin = 2;	// rockets per volley
+		public const int FireworksMax = 4;
+		public const int FireworkSpread = 5;	// how far (tiles) from the Event Master each one bursts
+
+		private static readonly int[] m_FireworkHues = new int[]
+			{
+				1285, 1288, 1290, 1398, 1391, 1382, 1580, 1584, 1690, 1691,
+				1798, 1800, 1792, 1795, 1950, 1991, 1988, 1970, 2067, 2163,
+				2192, 2169, 2182, 2136, 2148, 2149, 2145, 2143, 2165, 2164
+			};
+
+		private Timer m_FireworkTimer;
 
 		private static readonly string[] m_Names = new string[]
 			{
@@ -117,6 +134,8 @@ namespace Server.Mobiles
 			if ( Deleted )
 				return;
 
+			UpdateFireworks();
+
 			List<Item> old = new List<Item>();
 
 			foreach ( Item item in Items )
@@ -155,6 +174,115 @@ namespace Server.Mobiles
 				Wear( new LongPants( 0x455 ) );
 				Wear( new Boots( 0x455 ) );
 				Wear( new Cloak( 0x455 ) );
+			}
+		}
+
+		// -----------------------------------------------------------------
+		//  FIREWORKS
+		// -----------------------------------------------------------------
+
+		/// <summary>Starts the fireworks when an event is on, stops them when it's over.</summary>
+		private void UpdateFireworks()
+		{
+			if ( EventManager.Active && !Deleted )
+			{
+				if ( m_FireworkTimer == null )
+					ScheduleFirework();
+			}
+			else if ( m_FireworkTimer != null )
+			{
+				m_FireworkTimer.Stop();
+				m_FireworkTimer = null;
+			}
+		}
+
+		private void ScheduleFirework()
+		{
+			double min = FireworkMinDelay.TotalSeconds;
+			double max = FireworkMaxDelay.TotalSeconds;
+
+			m_FireworkTimer = Timer.DelayCall( TimeSpan.FromSeconds( min + ( Utility.RandomDouble() * ( max - min ) ) ), new TimerCallback( FireworkTick ) );
+		}
+
+		private void FireworkTick()
+		{
+			m_FireworkTimer = null;
+
+			if ( Deleted || !EventManager.Active )
+				return;
+
+			LaunchVolley();
+			ScheduleFirework();
+		}
+
+		/// <summary>Raises an arm and sends 2 to 4 rockets up to different spots, a moment apart.</summary>
+		private void LaunchVolley()
+		{
+			Map map = Map;
+
+			if ( map == null || map == Map.Internal )
+				return;
+
+			Animate( 17, 7, 1, true, false, 0 );	// casting motion, arm up
+
+			int count = Utility.RandomMinMax( FireworksMin, FireworksMax );
+			List<Point2D> used = new List<Point2D>();
+
+			for ( int i = 0; i < count; ++i )
+			{
+				// A spot no other rocket in this volley is using.
+				Point2D spot = new Point2D( X, Y );
+
+				for ( int tries = 0; tries < 10; ++tries )
+				{
+					spot = new Point2D( X + Utility.RandomMinMax( -FireworkSpread, FireworkSpread ), Y + Utility.RandomMinMax( -FireworkSpread, FireworkSpread ) );
+
+					if ( !used.Contains( spot ) )
+						break;
+				}
+
+				used.Add( spot );
+
+				Point3D end = new Point3D( spot.X, spot.Y, Z + Utility.RandomMinMax( 36, 50 ) );
+
+				// Stagger them a little so they don't all go up at once.
+				Timer.DelayCall( TimeSpan.FromSeconds( i * 0.3 ), new TimerStateCallback( LaunchRocket ), new object[]{ new Point3D( X, Y, Z + 10 ), end, map } );
+			}
+		}
+
+		private static void LaunchRocket( object state )
+		{
+			object[] states = (object[])state;
+			Point3D start = (Point3D)states[0];
+			Point3D end = (Point3D)states[1];
+			Map map = (Map)states[2];
+
+			Effects.SendMovingEffect( new Entity( Serial.Zero, start, map ), new Entity( Serial.Zero, end, map ), 0x36E4, 5, 0, false, false );
+
+			Timer.DelayCall( TimeSpan.FromSeconds( 1.0 ), new TimerStateCallback( Burst ), new object[]{ end, map } );
+		}
+
+		private static void Burst( object state )
+		{
+			object[] states = (object[])state;
+			Point3D loc = (Point3D)states[0];
+			Map map = (Map)states[1];
+
+			int hue = m_FireworkHues[Utility.Random( m_FireworkHues.Length )];
+			int renderMode = Utility.RandomList( 0, 2, 3, 4, 5, 7 );
+
+			Effects.PlaySound( loc, map, Utility.Random( 0x11B, 4 ) );	// bang
+			Effects.SendLocationEffect( loc, map, 0x373A + ( 0x10 * Utility.Random( 4 ) ), 16, 10, hue, renderMode );
+		}
+
+		public override void OnAfterDelete()
+		{
+			base.OnAfterDelete();
+
+			if ( m_FireworkTimer != null )
+			{
+				m_FireworkTimer.Stop();
+				m_FireworkTimer = null;
 			}
 		}
 

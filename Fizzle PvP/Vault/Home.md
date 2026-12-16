@@ -6,7 +6,7 @@ RunUO 3.0 (.NET 8) shard, **T2A era** (`Expansion.None`, Felucca only), built to
 - [[Sphere Style]]: what the shard should feel like, and which settings make it so
 - [[How RunUO Works]]: the engine in one page
 - [[Running the Server]] · [[Staff Commands]] · [[To-Do]] · [[About This Vault]]
-- Changelog: `Changelog` folder (newest [[2026-12-03]])
+- Changelog: `Changelog` folder (newest [[2026-12-15]])
 
 ## Guides (how things work)
 | | |
@@ -26,7 +26,7 @@ RunUO 3.0 (.NET 8) shard, **T2A era** (`Expansion.None`, Felucca only), built to
 ## Systems (what's on this shard)
 **Combat tuning:** [[Combat Config]] · [[INX Weapon Table]] · [[Spell Config]] · [[Bandage Config]] · [[Regen System]] · [[Spell Range]] · [[Delayed Poison]] · [[Paralysis]] · [[Field Spells]] · [[Fame & Karma]]
 **PvP feel:** [[Target Assist]] · [[FastTurn]] · [[LOS System]] · [[Sphere LOS Blockers]] · [[Stamina & Movement]] · [[Potions]]
-**World:** [[Metals & Ores]] · [[Hunger System]] · [[Stones]] · [[Veteran System]] · [[Shrink System]] · [[Old-Style Menus]] · [[Display Tweaks]] · [[Admin Tools]] · [[House Front Yard]] · [[House Access]] · [[Loot Levels]] · [[Skill Emotes]] · [[Pet Emotes]] · [[Region Controller]] · [[Online List]] · [[Town Guards]] · [[Ethereal Mounts]] · [[Hued Mounts]] · [[Rideable Polar Bears]] · [[Luck Clothing]] · [[NewGate]] · [[Skill Scroll]] · [[Stat Ball]] · [[Help Gump]] · [[Open Door]] · [[Player Commands]]
+**World:** [[Metals & Ores]] · [[Hunger System]] · [[Stones]] · [[Veteran System]] · [[Shrink System]] · [[Old-Style Menus]] · [[Display Tweaks]] · [[Admin Tools]] · [[House Front Yard]] · [[House Access]] · [[Loot Levels]] · [[Skill Emotes]] · [[Pet Emotes]] · [[Region Controller]] · [[Online List]] · [[Town Guards]] · [[Ethereal Mounts]] · [[Hued Mounts]] · [[Rideable Polar Bears]] · [[Luck Clothing]] · [[NewGate]] · [[Skill Scroll]] · [[Stat Ball]] · [[Help Gump]] · [[Open Door]] · [[Player Commands]] · [[Trash Can]] · [[PvX Leaderboard]]
 **Monsters & rewards:** [[Wind Souls]] · [[Lord Shield]] · [[Reward Vendors]] · [[Event System]]
 Index of every custom folder: [[Custom Systems]]
 

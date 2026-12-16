@@ -6,9 +6,11 @@ Everything under `Scripts/Custom/`, plus the custom config files in `Scripts/Mis
 
 | Folder / file | What it does | Note |
 |---|---|---|
-| AdminCommands | AddFence, AddSign, ArmorShow, MultiTele, TestDummy | [[Admin Tools]] |
+| AdminCommands | AddFence, AddSign, ArmorShow, MoveUp/Down/Left/Right, MultiTele, TestDummy | [[Admin Tools]] |
+| PvXSystem | PvP & PvM leaderboard board: top kills, deaths and K/D; `[add pvxboard` | [[PvX Leaderboard]] |
+| TrashCan | `[add trashcan`: hue 1154 barrel with a lid; open from either part (one shared barrel); 30–60 s after something goes in, it eats everything with a burp emote | [[Trash Can]] |
 | CombatRange | Spell range 17 | [[Spell Range]] |
-| EventSystem | Event Master NPC, event gump, `[EventStart` / `[EventStop` (no games yet) | [[Event System]] |
+| EventSystem | 1v1 event: Event Master NPC (join / spectate, fireworks), stored gear + event kit, arena fights to a champion; `[EventStart` / `[EventStop` | [[Event System]] |
 | FoodSystem | Hunger: eat every 24 h online; starving hurts down to half health and halves skill gain; `[HungerTarget`, `[SetHunger`, `[HungerTick`, `[HungerSpeed`, `[HungerStaff` | [[Hunger System]] |
 | FameKarma | Karma name colours, random creature karma, PvP fame/karma | [[Fame & Karma]] |
 | FastTurn | Smooth turning | [[FastTurn]] |

@@ -7,7 +7,8 @@ using Server.Network;
 namespace Server.Gumps
 {
 	/* Fizzle: the Event Master's gumps. A stone frame with a scrolling text
-	 * panel and two buttons along the bottom: Join Game and How to Play (right-click to close).
+	 * panel and three buttons along the bottom: Join Game, Spectate and How to
+	 * Play (right-click to close).
 	 * How to Play opens its own page, with Back to return here.
 	 */
 	public static class EventGumpLayout
@@ -48,6 +49,7 @@ namespace Server.Gumps
 	{
 		private const int ButtonJoin = 1;
 		private const int ButtonHowToPlay = 2;
+		private const int ButtonSpectate = 3;
 
 		private Mobile m_From;
 		private EventMaster m_Master;
@@ -61,8 +63,9 @@ namespace Server.Gumps
 
 			int y = EventGumpLayout.Height - 70;
 
-			EventGumpLayout.AddButton( this, 45, y, 4005, 4007, ButtonJoin, "Join Game" );
-			EventGumpLayout.AddButton( this, 330, y, 4011, 4013, ButtonHowToPlay, "How to Play" );
+			EventGumpLayout.AddButton( this, 30, y, 4005, 4007, ButtonJoin, "Join Game" );
+			EventGumpLayout.AddButton( this, 185, y, 4008, 4010, ButtonSpectate, "Spectate" );
+			EventGumpLayout.AddButton( this, 340, y, 4011, 4013, ButtonHowToPlay, "How to Play" );
 		}
 
 		private static string BuildBody()
@@ -70,16 +73,17 @@ namespace Server.Gumps
 			string status;
 
 			// Status line on its own, then a blank line: light blue while an event runs, light red when none does.
-			if ( EventManager.Active )
-				status = String.Format( "<BASEFONT COLOR=#{0:X6}>Event running now: {1}</BASEFONT><BR><BR>Press Join Game to take part.", EventGumpLayout.RunningColor, EventManager.CurrentEvent );
-			else
+			if ( !EventManager.Active )
 				status = String.Format( "<BASEFONT COLOR=#{0:X6}>There is no event running right now.</BASEFONT><BR><BR>When one starts, the Event Masters dress in gold and it is announced to everyone online.", EventGumpLayout.NoEventColor );
+			else if ( OneVsOne.JoinOpen )
+				status = String.Format( "<BASEFONT COLOR=#{0:X6}>Event running now: {1}</BASEFONT><BR><BR>Joining closes in {2} ({3} joined so far). Press Join Game to fight, or Spectate to watch.", EventGumpLayout.RunningColor, EventManager.CurrentEvent, OneVsOne.FormatTime( OneVsOne.JoinTimeLeft ), OneVsOne.JoinerCount );
+			else
+				status = String.Format( "<BASEFONT COLOR=#{0:X6}>Event running now: {1}</BASEFONT><BR><BR>The fights have started and joining is closed. Press Spectate to watch.", EventGumpLayout.RunningColor, EventManager.CurrentEvent );
 
 			return status +
-				"<BR><BR>If you are new to events, press How to Play below to learn the basic rules." +
+				"<BR><BR>If you are new to events, press How to Play below to learn the rules." +
 				"<BR><BR>Once you join an event, you will not be able to leave until it is complete." +
-				"<BR><BR>You will not lose any items playing in an event. Weapons, clothing and armor take no durability loss." +
-				"<BR><BR>Magic items, such as weapons, armor, jewelry and wands, will not work during an event. They act as if they were plain store-bought items.";
+				"<BR><BR>You will not lose any items playing in an event. Everything you carry and wear is stored when you join, and given back as soon as you are knocked out (or when the event ends). You fight with the event gear instead.";
 		}
 
 		public override void OnResponse( NetState sender, RelayInfo info )
@@ -92,6 +96,7 @@ namespace Server.Gumps
 			switch ( info.ButtonID )
 			{
 				case ButtonJoin:
+				case ButtonSpectate:
 				{
 					if ( !from.InRange( m_Master, EventMaster.UseRange ) )
 					{
@@ -100,11 +105,15 @@ namespace Server.Gumps
 					}
 
 					if ( !EventManager.Active )
+					{
 						m_Master.SayTo( from, "There is no event running right now. Check back soon!" );
-					else if ( EventManager.IsParticipant( from ) )
-						m_Master.SayTo( from, "You have already joined {0}.", EventManager.CurrentEvent );
-					else if ( EventManager.Join( from ) )
-						m_Master.SayTo( from, "You have joined {0}. Good luck!", EventManager.CurrentEvent );
+						break;
+					}
+
+					string problem = ( info.ButtonID == ButtonJoin ) ? OneVsOne.TryJoin( from ) : OneVsOne.TrySpectate( from );
+
+					if ( problem != null )
+						m_Master.SayTo( from, problem );
 
 					break;
 				}
@@ -137,10 +146,11 @@ namespace Server.Gumps
 
 		private static string BuildBody()
 		{
-			return "Joining<BR>Speak to an Event Master while an event is running and press Join Game." +
-				"<BR><BR>During the event<BR>Follow the rules of the game being played. You stay in the event until it ends." +
-				"<BR><BR>Your gear<BR>Nothing you bring can be lost, and nothing takes durability damage. Magic item bonuses are switched off so everyone plays on even ground." +
-				"<BR><BR>Games<BR>Event games are coming soon. Each game will have its own rules listed here.";
+			return "The 1v1 Event<BR>One on one fights on horseback until only one player is left standing." +
+				String.Format( "<BR><BR>Joining<BR>When an event starts you have {0} minutes to speak to an Event Master and press Join Game. After that, joining closes and you can only spectate. Spectate takes you to the spectate room to watch.", (int)OneVsOne.JoinTime.TotalMinutes ) +
+				"<BR><BR>Your gear<BR>Everything you carry and wear is stored safely when you join. Every fighter gets the same gear: full plate armor, 100 of each reagent, a full spellbook, every weapon plus a bow, a crossbow and ammo, 50 bandages, and potions (25 total mana, 25 greater heal, 5 deadly poison, 5 invisibility)." +
+				"<BR><BR>The fights<BR>When joining closes, two players are picked at random and put in the arena on a horse. You can't dismount in the arena. You are frozen for 10 seconds with a countdown over your head, then fight! The winner gets fresh gear and waits for the next fight. The loser gets all their own items back straight away and goes to the spectate room. Leaving or logging out during a fight loses it." +
+				"<BR><BR>The end<BR>The last player standing is the champion. Then everyone who is left goes to the spectate room and gets all their own items back. Nothing is lost.";
 		}
 
 		public override void OnResponse( NetState sender, RelayInfo info )

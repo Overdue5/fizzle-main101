@@ -23,6 +23,9 @@
 ## Add Sign
 `[AddSign` (GameMaster) shows every sign style (all 62: shop, guild, post, bank, theatre...) with its picture and name, 12 to a page with arrows to turn pages. Pick one, then **North** or **West** to place it (via `[Add Sign <type> <facing>`, with the usual target cursor). Back returns to the list. File: `Scripts/Custom/AdminCommands/AddSign.cs`.
 
+## Move Up / Move Down
+`.MoveUp [n]` / `.MoveDown [n]` (GameMaster). Target an item in the world to nudge it up or down by *n* Z (default 1). `.MoveLeft [n]` / `.MoveRight [n]` nudge it west / east by *n* tiles (X - n / X + n). Moves that would go off the map edge are refused. A non-number, 0 or a negative shows the usage line. Items in a container, backpack or worn are refused. Z is kept within -128 to 127, and each move is written to the command log. File: `Scripts/Custom/AdminCommands/MoveZ.cs`.
+
 ## Multi Teleport
 `[MTele` / `[MultiTele` (Counselor). Like `[tele`, but the cursor comes back after every jump. Target yourself to stop (Escape doesn't).
 

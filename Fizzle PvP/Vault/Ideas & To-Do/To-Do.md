@@ -5,6 +5,7 @@
 ## Bugs
 - [ ] Spell table names Flame Strike "Flamestrike" but the spell is called "Flame Strike", so its timing, mana and 35–50 roll from [[Spell Config]] never apply. One-word fix in `SpellConfig.cs`.
 - [ ] Running in place against NPCs at low stamina. See [[Stamina & Movement]].
+- [ ] PvX leaderboard: block PvP kill farming between accounts on the same IP. See [[PvX Leaderboard]].
 - [ ] Lord shield `[Absorb` drops the corpse's loot on the ground, bypassing loot rights. See [[Lord Shield]].
 - [ ] Reward vendor restock times aren't saved: `LastRestock` resets on every restart. See [[Reward Vendors]].
 - [ ] Lord shield claims live in `Saves/World/LordShield/Claimed.bin`, outside the world save; a restored backup can get out of step. See [[Lord Shield]].

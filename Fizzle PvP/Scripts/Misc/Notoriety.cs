@@ -65,6 +65,12 @@ namespace Server.Misc
 			if( from == null || target == null || from.AccessLevel > AccessLevel.Player || target.AccessLevel > AccessLevel.Player )
 				return true;
 
+			// Fizzle: 1v1 event -- joiners only fight their opponent, nobody else can hurt or help them.
+			bool? eventRule = Server.Events.OneVsOne.AllowBeneficial( from, target );
+
+			if ( eventRule.HasValue )
+				return eventRule.Value;
+
 			#region Dueling
 			PlayerMobile pmFrom = from as PlayerMobile;
 			PlayerMobile pmTarg = target as PlayerMobile;
@@ -155,6 +161,12 @@ namespace Server.Misc
 		{
 			if( from == null || target == null || from.AccessLevel > AccessLevel.Player || target.AccessLevel > AccessLevel.Player )
 				return true;
+
+			// Fizzle: 1v1 event -- joiners only fight their opponent, nobody else can hurt or help them.
+			bool? eventRule = Server.Events.OneVsOne.AllowHarmful( from, target );
+
+			if ( eventRule.HasValue )
+				return eventRule.Value;
 
 			#region Dueling
 			PlayerMobile pmFrom = from as PlayerMobile;
@@ -377,6 +389,10 @@ namespace Server.Misc
 		{
 			if ( Core.AOS && ( target.Blessed || ( target is BaseCreature && ( (BaseCreature)target ).IsInvulnerable ) || target is PlayerVendor || target is TownCrier ) )
 				return Notoriety.Invulnerable;
+
+			// Fizzle: 1v1 event fighters are enemies (orange): no criminal flag, no murder counts.
+			if ( Server.Events.OneVsOne.IsEnemy( source, target ) )
+				return Notoriety.Enemy;
 
 			#region Dueling
 			if( source is PlayerMobile && target is PlayerMobile )

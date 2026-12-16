@@ -113,6 +113,12 @@ namespace Server.Custom.Shrink
 
 		public void Release( Mobile from )
 		{
+			Release( from, false );
+		}
+
+		/// <summary>quiet: no "appears beside you" message (the 1v1 event remounts players silently).</summary>
+		public void Release( Mobile from, bool quiet )
+		{
 			BaseCreature pet = m_Pet;
 
 			if ( pet == null || pet.Deleted )
@@ -145,7 +151,8 @@ namespace Server.Custom.Shrink
 					pet.PlaySound( voice );
 			}
 
-			from.SendMessage( "{0} appears beside you.", m_PetName );
+			if ( !quiet )
+				from.SendMessage( "{0} appears beside you.", m_PetName );
 
 			// The statue is spent: the pet is out, and the link goes with it.
 			m_Pet = null;

@@ -2398,6 +2398,14 @@ namespace Server.Mobiles
 					from.Direction = facing;
 			}
 
+			// Fizzle: 1v1 event fighters can't get off their arena horse.
+			if ( this == from && Mount != null && Server.Events.OneVsOne.IsFighter( this ) )
+			{
+				SendMessage( "You can't dismount in the arena." );
+				DisplayPaperdollTo( this );
+				return;
+			}
+
 			if ( this == from && !Warmode )
 			{
 				IMount mount = Mount;

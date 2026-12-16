@@ -36,7 +36,7 @@ When a champion is decided, everyone gets **tourney scrolls** (blank scroll art 
 - Full plate, worn: chest (female chest for women), legs, arms, gloves, gorget, helm. Too weak for a piece? It goes in the pack.
 - *reagents* bag: 100 of each of the 8 reagents.
 - *weapons* bag: one of every weapon (33, weight 1 each) incl. bow, crossbow and heavy crossbow, 200 arrows, 200 bolts.
-- *potions* bag: one stack each of 25 total mana, 25 greater heal, 5 deadly poison, 5 invisibility (the alchemy-crafted `InvisPotion`).
+- *potions* bag: one stack each of 25 total mana, 25 greater heal, 5 deadly poison, 5 invisibility (the alchemy-crafted `InvisPotion`), 25 lesser explosion (throwing one splits it off the stack).
 - A full spellbook and 50 bandages loose in the pack.
 - Bags, reagents, ammo, potions and bandages weigh nothing so nobody is overloaded.
 
@@ -52,7 +52,7 @@ When a champion is decided, everyone gets **tourney scrolls** (blank scroll art 
 | Arena horse | a plain horse named *an arena horse*, controlled by the fighter, deleted when they leave the arena | `OneVsOne.GiveHorse` / `RemoveHorse` |
 | Countdown | 10 s, stoned (hue 1154, frozen) and blessed, red (0x22) overhead | `OneVsOne.CountdownSeconds`, `CountdownHue`, `StoneSystem` |
 | After a fight | 3 s before winner/loser move, next fight 10 s after that; after the final fight, 2 s before everyone goes to the spectate room | `AfterFightDelay`, `BetweenFights`, `ChampionDelay` |
-| Kit amounts | 100 regs each, 200 arrows, 200 bolts, 50 bandages, 25/25/5/5 potions | `EventKit` |
+| Kit amounts | 100 regs each, 200 arrows, 200 bolts, 50 bandages, potions 25 total mana / 25 greater heal / 5 deadly poison / 5 invisibility / 25 lesser explosion | `EventKit` |
 | Event outfit hue | 0x8A5 (2213) | `EventMaster.GoldHue` |
 | Firework delay | random 5–10 s, while an event is running | `EventMaster.FireworkMinDelay` / `FireworkMaxDelay` |
 | Rockets per volley | 2–4, each to a different spot up to 5 tiles away, 0.3 s apart | `FireworksMin` / `FireworksMax`, `FireworkSpread` |

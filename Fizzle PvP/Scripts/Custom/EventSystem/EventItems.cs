@@ -344,6 +344,7 @@ namespace Server.Events
 		public const int GreaterHeals = 25;
 		public const int DeadlyPoisons = 5;
 		public const int Invisibility = 5;
+		public const int LesserExplosions = 25;
 		public const int ReagentsEach = 100;
 		public const int Arrows = 200;
 		public const int Bolts = 200;
@@ -410,6 +411,7 @@ namespace Server.Events
 			AddStack( potions, deed, new GreaterHealPotion(), GreaterHeals );
 			AddStack( potions, deed, new DeadlyPoisonPotion(), DeadlyPoisons );
 			AddStack( potions, deed, new InvisPotion(), Invisibility );	// the alchemy-crafted one
+			AddStack( potions, deed, new LesserExplosionPotion(), LesserExplosions );
 			Put( pack, deed, potions );
 
 			// Spellbook and bandages loose in the pack.

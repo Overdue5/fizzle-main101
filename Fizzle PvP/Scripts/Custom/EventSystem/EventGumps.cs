@@ -148,7 +148,7 @@ namespace Server.Gumps
 		{
 			return "The 1v1 Event<BR>One on one fights on horseback until only one player is left standing." +
 				String.Format( "<BR><BR>Joining<BR>When an event starts you have {0} minutes to speak to an Event Master and press Join Game. After that, joining closes and you can only spectate. Spectate takes you to the spectate room to watch.", (int)OneVsOne.JoinTime.TotalMinutes ) +
-				"<BR><BR>Your gear<BR>Everything you carry and wear is stored safely when you join. Every fighter gets the same gear: full plate armor, 100 of each reagent, a full spellbook, every weapon plus a bow, a crossbow and ammo, 50 bandages, and potions (25 total mana, 25 greater heal, 5 deadly poison, 5 invisibility)." +
+				"<BR><BR>Your gear<BR>Everything you carry and wear is stored safely when you join. Every fighter gets the same gear: full plate armor, 100 of each reagent, a full spellbook, every weapon plus a bow, a crossbow and ammo, 50 bandages, and potions (25 total mana, 25 greater heal, 5 deadly poison, 5 invisibility, 25 lesser explosion)." +
 				"<BR><BR>The fights<BR>When joining closes, two players are picked at random and put in the arena on a horse. You can't dismount in the arena. You are frozen for 10 seconds with a countdown over your head, then fight! The winner gets fresh gear and waits for the next fight. The loser gets all their own items back straight away and goes to the spectate room. Leaving or logging out during a fight loses it." +
 				"<BR><BR>The end<BR>The last player standing is the champion. Then everyone who is left goes to the spectate room and gets all their own items back. Nothing is lost.";
 		}

@@ -7,7 +7,9 @@
 - Code: `Scripts/Misc/CombatConfig.cs` (settings), `Scripts/Gumps/CombatConfigGump.cs` (gump), `Scripts/Misc/CombatPresets.cs` (presets)
 - Any static field tagged `[CombatSetting( category, label, help, step )]` shows up in the gump automatically. That's how [[Spell Config]], [[Bandage Config]] and [[Regen System]] appear in it too.
 - **The XML overrides the code defaults.** See [[Serialization & Saves#Saved config beats code defaults]].
-- **Presets** tab: Shipped Defaults, Overdue5 Casting, Stock Casting, Imagine Nation, INX 2. See [[Sphere Style#Presets in `[combat`]].
+- **INX 2 is the default.** At startup the INX 2 preset's values become the defaults of their settings (`CombatPresets.BasePreset`, `CombatPresets.MakeBase`), before `Data/CombatConfig.xml` is read. So a server with no saved file runs INX 2, green ("default") values in the gump are INX 2, and **Reset** / **Reset All** go back to INX 2. Saved tweaks still load on top and survive restarts. A server that saved other values before this change keeps them until you press Reset All or the INX 2 preset once.
+- Presets still start from the values written in the code (not from INX 2), so each preset means what it always did.
+- **Presets** tab: Stock Values (the values in the code, before INX 2; was *Shipped Defaults*), Overdue5 Casting, Stock Casting, Imagine Nation, INX 2. See [[Sphere Style#Presets in `[combat`]].
 
 ## Swing speed
 | Setting | Default | Meaning |

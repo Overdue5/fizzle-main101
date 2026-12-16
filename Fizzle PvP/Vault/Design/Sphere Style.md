@@ -43,11 +43,11 @@ We don't run Sphere. We **copy its rules** on top of RunUO.
 The [[Combat Config]] gump has a **Presets** tab that sets a whole group of values at once:
 | Preset | What it does |
 |---|---|
-| **Shipped Defaults** | Back to what this server ships with, casting included |
+| **Stock Values** | The values written in the code, before INX 2 is laid over them as the default (was *Shipped Defaults*) |
 | **Overdue5 Casting** | Overdue5's cast times, mana, fizzle window and resist formula (the shipped spell tables *are* theirs) |
 | **Stock Casting** | Hands casting back to stock RunUO, for comparison |
 | **Imagine Nation** | Imagine Nation's swing speed (scalar 1.75, dex band +25/−50, animation discount, no minimum swing) and Sphere hit chance (`0.69 × (skill + tactics×2) / 300`). Damage is left at RunUO defaults. Their dex sign bug is corrected |
-| **INX 2** | Imagine Nation in full: everything in Imagine Nation plus their weapon table ([[INX Weapon Table]]), flat damage with 2.2 × level − 1 damage levels, total-AR armor absorb, 5% armor-ignoring crits and their spell damage (eval vs resist in every damage spell, see [[Spell Config#INX spells]]). Slayers, silver and parry stay at Fizzle's rules. No PvP damage scalar. Dex sign still corrected. See [[Combat Config#Sphere damage (INX)]] |
+| **INX 2** | **The default**: its values are every setting's default, so Reset All returns here. Imagine Nation in full: everything in Imagine Nation plus their weapon table ([[INX Weapon Table]]), flat damage with 2.2 × level − 1 damage levels, total-AR armor absorb, 5% armor-ignoring crits and their spell damage (eval vs resist in every damage spell, see [[Spell Config#INX spells]]). Slayers, silver and parry stay at Fizzle's rules. No PvP damage scalar. Dex sign still corrected. See [[Combat Config#Sphere damage (INX)]] |
 
 ## Design pillars (edit these as you decide)
 - **Skill and timing over gear.** Fast, readable fights, and losing a cast to a hit should be your own fault.

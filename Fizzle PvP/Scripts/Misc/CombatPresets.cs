@@ -40,17 +40,36 @@ namespace Server.Misc
 			return Set( settingName, value ? "true" : "false" );
 		}
 
+		/// <summary>Makes this preset's values the defaults of their settings (no file write).</summary>
+		public void MakeBase()
+		{
+			for ( int i = 0; i < m_Names.Count; ++i )
+			{
+				CombatSettingInfo setting = CombatConfig.GetSetting( m_Names[i] );
+				object parsed;
+
+				if ( setting == null || !setting.TryParse( m_Values[i], out parsed ) )
+				{
+					Console.WriteLine( "CombatPresets: base preset setting '{0}' could not be used.", m_Names[i] );
+					continue;
+				}
+
+				setting.SetBase( parsed );
+			}
+		}
+
 		/// <summary>Applies the preset and writes the file. Returns anything it could not set.</summary>
 		public List<string> Apply()
 		{
 			List<string> problems = new List<string>();
 
-			// Everything goes back to its shipped value first, so switching between
-			// presets never leaves a stray setting from the previous one behind.
+			// Everything goes back to its shipped value (the one in the code, not the
+			// INX 2 base) first, so each preset means exactly what it always did and
+			// switching never leaves a stray setting from the previous one behind.
 			List<CombatSettingInfo> all = CombatConfig.Settings;
 
 			for ( int i = 0; i < all.Count; ++i )
-				all[i].Reset();
+				all[i].ResetToShipped();
 
 			for ( int i = 0; i < m_Names.Count; ++i )
 			{
@@ -87,7 +106,7 @@ namespace Server.Misc
 
 				for ( int i = 0; i < all.Count; ++i )
 				{
-					if ( all[i].IsDefault || m_Names.Contains( all[i].Name ) )
+					if ( all[i].IsShipped || m_Names.Contains( all[i].Name ) )
 						continue;
 
 					return false;
@@ -101,6 +120,24 @@ namespace Server.Misc
 	/// <summary>The presets offered by the [combat gump.</summary>
 	public class CombatPresets
 	{
+		/// <summary>Fizzle: the preset whose values are the defaults of every setting.</summary>
+		public const string BasePreset = "INX 2";
+
+		/// <summary>Lays the base preset (INX 2) over the shipped values as the defaults.</summary>
+		public static void MakeBase()
+		{
+			foreach ( CombatPreset preset in All )
+			{
+				if ( preset.Name == BasePreset )
+				{
+					preset.MakeBase();
+					return;
+				}
+			}
+
+			Console.WriteLine( "CombatPresets: base preset '{0}' not found; shipped values stay the defaults.", BasePreset );
+		}
+
 		private static List<CombatPreset> m_Presets;
 
 		public static List<CombatPreset> All
@@ -129,8 +166,8 @@ namespace Server.Misc
 			m_Presets = new List<CombatPreset>();
 
 			m_Presets.Add( new CombatPreset(
-				"Shipped Defaults",
-				"Back to what this distribution ships with, casting included." ) );
+				"Stock Values",
+				"The values written in the code, before INX 2 (the default) is laid over them." ) );
 
 			/* Overdue5's casting, from their MagerySpell.cs. Their per-circle tables
 			 * are already the shipped defaults of SpellConfig, so this preset only

@@ -345,6 +345,10 @@ namespace Server.Events
 		public const int DeadlyPoisons = 5;
 		public const int Invisibility = 5;
 		public const int LesserExplosions = 25;
+		public const int Refreshes = 10;
+		public const int ScrollsEach = 25;
+		public const ArmorProtectionLevel PlateProtection = ArmorProtectionLevel.Defense;
+		public const WeaponDamageLevel WeaponDamage = WeaponDamageLevel.Power;	// "mid high": Ruin, Might, Force, [Power], Vanq
 		public const int ReagentsEach = 100;
 		public const int Arrows = 200;
 		public const int Bolts = 200;
@@ -363,12 +367,12 @@ namespace Server.Events
 			deed.ClearKit();
 
 			// Full normal plate, worn.
-			Wear( m, deed, m.Female ? (Item)new FemalePlateChest() : (Item)new PlateChest() );
-			Wear( m, deed, new PlateLegs() );
-			Wear( m, deed, new PlateArms() );
-			Wear( m, deed, new PlateGloves() );
-			Wear( m, deed, new PlateGorget() );
-			Wear( m, deed, new PlateHelm() );
+			Wear( m, deed, Plate( m.Female ? (BaseArmor)new FemalePlateChest() : (BaseArmor)new PlateChest() ) );
+			Wear( m, deed, Plate( new PlateLegs() ) );
+			Wear( m, deed, Plate( new PlateArms() ) );
+			Wear( m, deed, Plate( new PlateGloves() ) );
+			Wear( m, deed, Plate( new PlateGorget() ) );
+			Wear( m, deed, Plate( new PlateHelm() ) );
 
 			// A surcoat in this player's own colour, so everyone can tell fighters apart.
 			Surcoat surcoat = new Surcoat();
@@ -379,7 +383,7 @@ namespace Server.Events
 				surcoat.Movable = false;	// can't be taken off; deleted with the rest of the kit
 
 			// 100 of each reagent.
-			Bag regs = NewBag( deed, "reagents", 0 );
+			Bag regs = NewBag( deed, "reagents", 68 );	// green
 			Fill( regs, deed, new BlackPearl( ReagentsEach ) );
 			Fill( regs, deed, new Bloodmoss( ReagentsEach ) );
 			Fill( regs, deed, new Garlic( ReagentsEach ) );
@@ -390,24 +394,34 @@ namespace Server.Events
 			Fill( regs, deed, new SulfurousAsh( ReagentsEach ) );
 			Put( pack, deed, regs );
 
-			// One of every weapon, plus bows and ammo.
+			// 25 each of Flamestrike, Lightning, Greater Heal and Energy Bolt scrolls.
+			Bag scrolls = NewBag( deed, "scrolls", 0 );
+			Fill( scrolls, deed, new FlamestrikeScroll( ScrollsEach ) );
+			Fill( scrolls, deed, new LightningScroll( ScrollsEach ) );
+			Fill( scrolls, deed, new GreaterHealScroll( ScrollsEach ) );
+			Fill( scrolls, deed, new EnergyBoltScroll( ScrollsEach ) );
+			Put( pack, deed, scrolls );
+
+			// A short PvP set (two or three per fighting style), all at Power damage, plus bows, ammo and two shields.
 			Bag weapons = NewBag( deed, "weapons", 0x455 );
-			Item[] arms = new Item[]
+			BaseWeapon[] arms = new BaseWeapon[]
 				{
-					new Katana(), new Longsword(), new Broadsword(), new Cutlass(), new Scimitar(), new VikingSword(),
-					new Kryss(), new Dagger(), new WarFork(), new ShortSpear(), new Spear(), new Pitchfork(),
-					new WarMace(), new Mace(), new Maul(), new WarHammer(), new HammerPick(), new Club(),
-					new QuarterStaff(), new BlackStaff(), new GnarledStaff(),
-					new Halberd(), new Bardiche(), new Axe(), new BattleAxe(), new DoubleAxe(), new ExecutionersAxe(),
-					new LargeBattleAxe(), new TwoHandedAxe(), new WarAxe(),
-					new Bow(), new Crossbow(), new HeavyCrossbow()
+					new Katana(), new Longsword(), new Halberd(), new Bardiche(),	// swords
+					new Kryss(), new WarFork(), new ShortSpear(),					// fencing
+					new WarMace(), new WarHammer(), new QuarterStaff(),			// mace fighting
+					new Bow(), new Crossbow(), new HeavyCrossbow()					// archery
 				};
 
-			foreach ( Item weapon in arms )
+			foreach ( BaseWeapon weapon in arms )
 			{
+				weapon.DamageLevel = WeaponDamage;
+				weapon.Identified = true;
 				weapon.Weight = 1;
 				Fill( weapons, deed, weapon );
 			}
+
+			Fill( weapons, deed, new Buckler() );
+			Fill( weapons, deed, new HeaterShield() );
 
 			Fill( weapons, deed, new Arrow( Arrows ) );
 			Fill( weapons, deed, new Bolt( Bolts ) );
@@ -420,6 +434,7 @@ namespace Server.Events
 			AddStack( potions, deed, new DeadlyPoisonPotion(), DeadlyPoisons );
 			AddStack( potions, deed, new InvisPotion(), Invisibility );	// the alchemy-crafted one
 			AddStack( potions, deed, new LesserExplosionPotion(), LesserExplosions );
+			AddStack( potions, deed, new RefreshPotion(), Refreshes );
 			Put( pack, deed, potions );
 
 			// Spellbook and bandages loose in the pack.
@@ -446,6 +461,14 @@ namespace Server.Events
 				item.Weight = 0;
 
 			deed.AddKit( item );
+		}
+
+		/// <summary>Kit plate is magic: Defense protection, already identified.</summary>
+		private static BaseArmor Plate( BaseArmor armor )
+		{
+			armor.ProtectionLevel = PlateProtection;
+			armor.Identified = true;
+			return armor;
 		}
 
 		private static void Wear( Mobile m, EventItemsDeed deed, Item item )

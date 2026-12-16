@@ -45,7 +45,8 @@ namespace Server.Misc
 	{
 		private FieldInfo m_Field;
 		private CombatSettingAttribute m_Attribute;
-		private object m_Default;
+		private object m_Default;	// the base value: INX 2 where INX 2 sets it (see CombatPresets.BasePreset)
+		private object m_Shipped;	// the value written in the code, before INX 2 was laid over it
 		private int m_Index;
 
 		public FieldInfo Field { get { return m_Field; } }
@@ -56,6 +57,7 @@ namespace Server.Misc
 		public string Description { get { return m_Attribute.Description; } }
 		public double Step { get { return m_Attribute.Step; } }
 		public object Default { get { return m_Default; } }
+		public object Shipped { get { return m_Shipped; } }
 		public int Index { get { return m_Index; } }
 
 		public bool IsBoolean { get { return m_Field.FieldType == typeof( bool ); } }
@@ -66,7 +68,26 @@ namespace Server.Misc
 			m_Field = field;
 			m_Attribute = attribute;
 			m_Index = index;
-			m_Default = field.GetValue( null );
+			m_Default = m_Shipped = field.GetValue( null );
+		}
+
+		/// <summary>Makes this value the setting's default (and its current value).</summary>
+		public void SetBase( object value )
+		{
+			m_Default = value;
+			Value = value;
+		}
+
+		/// <summary>Whether the live value is the one written in the code.</summary>
+		public bool IsShipped
+		{
+			get { return Display == Format( m_Shipped ); }
+		}
+
+		/// <summary>Back to the value written in the code (presets start from here).</summary>
+		public void ResetToShipped()
+		{
+			Value = m_Shipped;
 		}
 
 		public object Value
@@ -711,6 +732,12 @@ namespace Server.Misc
 		public static void Configure()
 		{
 			EnsureBuilt();
+
+			// Fizzle: INX 2 is the base. Its values become every setting's default
+			// before the saved file is read, so a fresh server runs INX 2 and
+			// Reset / Reset All go back to INX 2. Saved tweaks still load on top.
+			CombatPresets.MakeBase();
+
 			Load();
 		}
 

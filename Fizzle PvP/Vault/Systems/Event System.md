@@ -33,11 +33,12 @@ When a champion is decided, everyone gets **tourney scrolls** (blank scroll art 
 - Survives a restart: if someone still has the deed when they're not in an event, their items come back when they log in.
 
 ### The event kit (all blessed)
-- Full plate, worn: chest (female chest for women), legs, arms, gloves, gorget, helm. Too weak for a piece? It goes in the pack.
+- Full plate **of Defense** (identified; `EventKit.PlateProtection`), worn: chest (female chest for women), legs, arms, gloves, gorget, helm. Too weak for a piece? It goes in the pack.
 - A **surcoat** worn over it, in a hue of the player's own: picked at random from **2–500** when they join, never the same as another joiner's (until all 499 are used), and kept for the whole event (the fresh kit after a win has the same colour). It **can't be taken off**; it's deleted with the rest of the kit.
-- *reagents* bag: 100 of each of the 8 reagents.
-- *weapons* bag: one of every weapon (33, weight 1 each) incl. bow, crossbow and heavy crossbow, 200 arrows, 200 bolts.
-- *potions* bag: one stack each of 25 total mana, 25 greater heal, 5 deadly poison, 5 invisibility (the alchemy-crafted `InvisPotion`), 25 lesser explosion (throwing one splits it off the stack).
+- *reagents* bag (green, hue 68): 100 of each of the 8 reagents.
+- *scrolls* bag: 25 each of Flamestrike, Lightning, Greater Heal and Energy Bolt scrolls (`EventKit.ScrollsEach`).
+- *weapons* bag: 13 weapons at **Power** damage (identified, weight 1): katana, longsword, halberd, bardiche (swords); kryss, war fork, short spear (fencing); war mace, war hammer, quarter staff (mace); bow, crossbow, heavy crossbow; plus 200 arrows, 200 bolts and two shields (buckler, heater shield). Damage level is `EventKit.WeaponDamage`.
+- *potions* bag: one stack each of 25 total mana, 25 greater heal, 5 deadly poison, 5 invisibility (the alchemy-crafted `InvisPotion`), 25 lesser explosion (throwing one splits it off the stack), 10 refresh.
 - A full spellbook and 50 bandages loose in the pack.
 - Bags, reagents, ammo, potions and bandages weigh nothing so nobody is overloaded.
 
@@ -54,7 +55,7 @@ When a champion is decided, everyone gets **tourney scrolls** (blank scroll art 
 | Countdown | 10 s, stoned (hue 1154, frozen) and blessed, red (0x22) overhead | `OneVsOne.CountdownSeconds`, `CountdownHue`, `StoneSystem` |
 | After a fight | 3 s before winner/loser move, next fight 10 s after that; after the final fight, 2 s before everyone goes to the spectate room | `AfterFightDelay`, `BetweenFights`, `ChampionDelay` |
 | Surcoat hues | 2–500, one per joiner | `OneVsOne.SurcoatHueMin` / `SurcoatHueMax` |
-| Kit amounts | 100 regs each, 200 arrows, 200 bolts, 50 bandages, potions 25 total mana / 25 greater heal / 5 deadly poison / 5 invisibility / 25 lesser explosion | `EventKit` |
+| Kit amounts | 100 regs each, 200 arrows, 200 bolts, 50 bandages, potions 25 total mana / 25 greater heal / 5 deadly poison / 5 invisibility / 25 lesser explosion / 10 refresh | `EventKit` |
 | Event outfit hue | 0x8A5 (2213) | `EventMaster.GoldHue` |
 | Firework delay | random 5–10 s, while an event is running | `EventMaster.FireworkMinDelay` / `FireworkMaxDelay` |
 | Rockets per volley | 2–4, each to a different spot up to 5 tiles away, 0.3 s apart | `FireworksMin` / `FireworksMax`, `FireworkSpread` |
